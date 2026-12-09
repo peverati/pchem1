@@ -1,11 +1,13 @@
 project:
   type: book
-  output-dir: docs/new   # new edition at /pchem1/new/; docs/ itself keeps the previous (bookdown) edition
+  output-dir: docs   # website and PDF; the previous (bookdown) edition is kept in docs/old
   render:
     - "*.qmd"
   post-render: scripts/sidebar_sections.py
   resources:
     - .nojekyll   # GitHub Pages: serve site_libs/ as is
+    - old/**      # previous (bookdown) edition, served as is at /pchem1/old/
+    - new/**      # redirects from the old /pchem1/new/ address of this edition
     - img/logo-light.png
     - img/logo-dark.png
 
@@ -98,6 +100,7 @@ format:
       - punctuation.html
     include-after-body:
       - sidebar-toc.html
+      - old-edition-banner.html   # temporary link to docs/old; hides itself after 30 June 2027, then remove
     number-depth: 3
     page-layout: full   # no right-hand column: the content uses the space
     fig-align: center

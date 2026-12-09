@@ -1,0 +1,40 @@
+<!-- Temporary notice pointing to the previous edition (docs/old).
+     It hides itself automatically after 30 June 2027; remove this file and its
+     include-after-body line in _quarto.yml after that date. -->
+<style>
+  #old-edition-banner {
+    position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
+    z-index: 2000; width: min(640px, calc(100vw - 32px));
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 12px 14px 12px 18px; border-radius: 8px;
+    background: #b42318; color: #fff; font-size: 0.95rem; line-height: 1.4;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  }
+  #old-edition-banner p { margin: 0; flex: 1; }
+  #old-edition-banner a { color: #fff; font-weight: 600; text-decoration: underline; }
+  #old-edition-banner button {
+    flex: none; border: 0; background: transparent; color: #fff;
+    font-size: 1.4rem; line-height: 1; padding: 0 4px; cursor: pointer;
+  }
+  #old-edition-banner button:hover, #old-edition-banner button:focus-visible { opacity: 0.8; }
+</style>
+<script>
+(function () {
+  var KEY = "pchem1-old-edition-banner-closed";
+  if (new Date() >= new Date("2027-07-01T00:00:00")) return;   // expires after 30 June 2027
+  try { if (localStorage.getItem(KEY)) return; } catch (e) {}
+  var bar = document.createElement("div");
+  bar.id = "old-edition-banner";
+  bar.setAttribute("role", "region");
+  bar.setAttribute("aria-label", "Previous edition");
+  bar.innerHTML =
+    '<p>Looking for the previous edition of this book (as used until Fall 2026)? ' +
+    'It is still available <a href="old/index.html">here</a>.</p>' +
+    '<button type="button" aria-label="Close this notice">&times;</button>';
+  bar.querySelector("button").addEventListener("click", function () {
+    bar.remove();
+    try { localStorage.setItem(KEY, "1"); } catch (e) {}
+  });
+  document.body.appendChild(bar);
+})();
+</script>

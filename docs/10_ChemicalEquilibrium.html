@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Volume 1 — Which Way and How Fast: Thermodynamics, Equilibria, Solutions, and Chemical Kinetics">
+
+<title>10&nbsp; Chemical Equilibrium – The Live Textbook of Physical Chemistry 1</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./11_NonIdealGases.html" rel="next">
+<link href="./09_Gibbs.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-01a495efc5497ac6e3f5457e7ed18e65.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-7e37b2d352f7b62e2d1154366bf60aa6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-01a495efc5497ac6e3f5457e7ed18e65.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<!-- MathJax macros used throughout the book (the PDF defines the same macro in _quarto.yml). -->
+<script type="text/javascript">
+window.MathJax = window.MathJax || {};
+window.MathJax.tex = window.MathJax.tex || {};
+window.MathJax.tex.macros = Object.assign(window.MathJax.tex.macros || {}, {
+  standardstate: "{-\\kern-6pt{\\ominus}\\kern-6pt-}"
+});
+</script>
+<script type="text/javascript">
+// Keep punctuation that immediately follows inline math on the same line as the math
+// (otherwise browsers may start a new line with a comma or a period).
+(function () {
+  function glue(root) {
+    var spans = (root || document).querySelectorAll("span.math.inline:not([data-glued])");
+    for (var i = 0; i < spans.length; i++) {
+      var s = spans[i];
+      s.setAttribute("data-glued", "1");
+      var t = s.nextSibling;
+      if (!t || t.nodeType !== 3) continue;
+      var m = t.nodeValue.match(/^[,.;:!?)\]'’”]+/);
+      if (!m) continue;
+      var rest = t.splitText(m[0].length);
+      var wrap = document.createElement("span");
+      wrap.style.whiteSpace = "nowrap";
+      s.parentNode.insertBefore(wrap, s);
+      wrap.appendChild(s);
+      wrap.appendChild(t);
+    }
+  }
+  if (window.MathJax && MathJax.Hub) {
+    MathJax.Hub.Register.MessageHook("Begin Process", function () { glue(document); });
+  }
+  document.addEventListener("DOMContentLoaded", function () { glue(document); });
+})();
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="quarto.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="https://peverati.github.io" class="navbar-brand navbar-brand-logo">
+    <img src="./img/logo-light.png" alt="Peverati research group logo" class="navbar-logo light-content">
+    <img src="./img/logo-dark.png" alt="Peverati research group logo" class="navbar-logo dark-content">
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">The Live Textbook of Physical Chemistry 1</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools tools-wide">
+    <a href="https://github.com/peverati/pchem1" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <a href="./pchem1.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./07_Thermochemistry.html">Chemical Thermodynamics</a></li><li class="breadcrumb-item"><a href="./10_ChemicalEquilibrium.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chemical Equilibrium</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">The Laws of Thermodynamics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01_Basis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction to Thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02_ZerothLaw.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Temperature, Heat, and Work</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03_FirstLaw.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">First Law of Thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04_ThermodynamicCycles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Thermodynamic Cycles</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05_SecondLaw.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Entropy and the Second Law of Thermodynamics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06_ThirdLaw.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Calculation of Entropy and the Third Law of Thermodynamics</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Chemical Thermodynamics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07_Thermochemistry.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Thermochemistry</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08_Potentials.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Thermodynamic Potentials</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09_Gibbs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Gibbs Energy</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10_ChemicalEquilibrium.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chemical Equilibrium</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Phase Equilibria and Solutions</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11_NonIdealGases.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Ideal and Non-Ideal Gases</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12_PhaseEquilibrium.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Phase Equilibrium</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13_MCPhaseDiagrams.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Multi-Component Phase Diagrams and Solutions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Chemical Kinetics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14_Kinetics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chemical Kinetics</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./A2_References.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Further Reading and References</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./A1_Appendix.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Thermodynamic Data Tables</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#reaction-quotient-and-equilibrium-constant" id="toc-reaction-quotient-and-equilibrium-constant" class="nav-link active" data-scroll-target="#reaction-quotient-and-equilibrium-constant"><span class="header-section-number">10.1</span> Reaction Quotient and Equilibrium Constant</a></li>
+  <li><a href="#sec-extent" id="toc-sec-extent" class="nav-link" data-scroll-target="#sec-extent"><span class="header-section-number">10.2</span> Extent of Reaction and the Minimum of the Gibbs Energy</a></li>
+  <li><a href="#temperature-dependence-of-k_texteq" id="toc-temperature-dependence-of-k_texteq" class="nav-link" data-scroll-target="#temperature-dependence-of-k_texteq"><span class="header-section-number">10.3</span> Temperature Dependence of <span class="math inline">\(K_{\text{eq}}\)</span></a></li>
+  <li><a href="#pressure-and-composition-dependence-of-k_texteq" id="toc-pressure-and-composition-dependence-of-k_texteq" class="nav-link" data-scroll-target="#pressure-and-composition-dependence-of-k_texteq"><span class="header-section-number">10.4</span> Pressure and Composition Dependence of <span class="math inline">\(K_{\text{eq}}\)</span></a></li>
+  <li><a href="#sec-rev10" id="toc-sec-rev10" class="nav-link" data-scroll-target="#sec-rev10"><span class="header-section-number">10.5</span> Chapter Review</a>
+  <ul class="collapse">
+  <li><a href="#key-ideas" id="toc-key-ideas" class="nav-link" data-scroll-target="#key-ideas"><span class="header-section-number">10.5.1</span> Key Ideas</a></li>
+  <li><a href="#sec-quest10" id="toc-sec-quest10" class="nav-link" data-scroll-target="#sec-quest10"><span class="header-section-number">10.5.2</span> Study Questions</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/peverati/pchem1/edit/master/10_ChemicalEquilibrium.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/peverati/pchem1/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content column-body" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./07_Thermochemistry.html">Chemical Thermodynamics</a></li><li class="breadcrumb-item"><a href="./10_ChemicalEquilibrium.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chemical Equilibrium</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-ChemicalEquilibrium" class="quarto-section-identifier"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chemical Equilibrium</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta column-body">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>In <a href="09_Gibbs.html" class="quarto-xref"><span>Chapter 9</span></a>, we learned that the Gibbs energy decreases during a spontaneous process at constant temperature and pressure, and we found how it depends on the composition of a mixture. In this chapter, we will apply these results to chemical reactions. Most reactions do not go all the way to products: they stop at a mixture of reactants and products, the chemical equilibrium. We will see that the composition of this mixture is set by the minimum of the Gibbs energy, which leads us to the equilibrium constant that you know from general chemistry. We will then study how the equilibrium constant changes with temperature and pressure, which gives a mathematical form to Le Chatelier’s principle.</p>
+<section id="reaction-quotient-and-equilibrium-constant" class="level2" data-number="10.1">
+<h2 data-number="10.1" class="anchored" data-anchor-id="reaction-quotient-and-equilibrium-constant"><span class="header-section-number">10.1</span> Reaction Quotient and Equilibrium Constant</h2>
+<p>Let’s consider a prototypical reaction at constant <span class="math inline">\(T,P\)</span>:</p>
+<p><span id="eq-reaction4"><span class="math display">\[
+a\mathrm{A} + b\mathrm{B} \rightarrow c\mathrm{C} + d\mathrm{D}
+\tag{10.1}\]</span></span></p>
+<p>The Gibbs energy of the reaction is defined as:</p>
+<p><span id="eq-chemeq1"><span class="math display">\[
+\Delta_{\text{rxn}} G = G_{\text{products}} - G_{\text{reactants}} = G^{\text{C}} + G^{\text{D}} - G^{\text{A}}-G^{\text{B}},
+\tag{10.2}\]</span></span></p>
+<p>and replacing the absolute Gibbs energies with the chemical potentials <span class="math inline">\(\mu_i\)</span>, we obtain:</p>
+<p><span id="eq-chemeq2"><span class="math display">\[
+\Delta_{\text{rxn}} G = c \mu_{\text{C}} + d \mu_{\text{D}} - a \mu_{\text{A}}- b\mu_{\text{B}}.
+\tag{10.3}\]</span></span></p>
+<p>Assuming the reaction is happening in the gas phase, we can then use <a href="09_Gibbs.html#eq-dgconstn5" class="quarto-xref">Eq.&nbsp;<span>9.24</span></a> to replace the chemical potentials with their value in the reaction mixture, as:</p>
+<p><span id="eq-chemeq3"><span class="math display">\[
+\begin{aligned}
+\mkern-60mu \Delta_{\text{rxn}} G =&amp; \; c (\mu_{\text{C}}^\standardstate +RT \ln P_{\text{C}}) + d (\mu_{\text{D}}^\standardstate +RT \ln P_{\text{D}}) +\\ &amp; - a (\mu_{\text{A}}^\standardstate +RT \ln P_{\text{A}}) - b (\mu_{\text{B}}^\standardstate +RT \ln P_{\text{B}}) \\
+  =&amp; \; \underbrace{c \mu_{\text{C}}^\standardstate + d \mu_{\text{D}}^\standardstate - a \mu_{\text{A}}^\standardstate - b\mu_{\text{B}}^\standardstate}_{\Delta_{\text{rxn}} G^\standardstate}  +RT \ln \frac{P_{\text{C}}^c \cdot P_{\text{D}}^d}{P_{\text{A}}^a \cdot P_{\text{B}}^b}.
+\end{aligned}
+\tag{10.4}\]</span></span></p>
+<p>We can define a new quantity called the <em>reaction quotient</em> as a function of the partial pressures of each substance:<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p><span id="eq-chemeq4"><span class="math display">\[
+Q_P = \frac{P_{\text{C}}^c \cdot P_{\text{D}}^d}{P_{\text{A}}^a \cdot P_{\text{B}}^b},
+\tag{10.5}\]</span></span></p>
+<p>and we can then simply rewrite <a href="#eq-chemeq3" class="quarto-xref">Eq.&nbsp;<span>10.4</span></a> using <a href="#eq-chemeq4" class="quarto-xref">Eq.&nbsp;<span>10.5</span></a> as:</p>
+<p><span id="eq-chemeq5"><span class="math display">\[
+\Delta_{\text{rxn}} G = \Delta_{\text{rxn}} G^\standardstate + RT \ln Q_P.
+\tag{10.6}\]</span></span></p>
+<p>This equation tells us that the sign of <span class="math inline">\(\Delta_{\text{rxn}} G\)</span> is influenced by the reaction quotient <span class="math inline">\(Q_P\)</span>. For a spontaneous reaction at the beginning, the partial pressures of the reactants are much higher than the partial pressures of the products, therefore <span class="math inline">\(Q_P \ll 1\)</span> and <span class="math inline">\(\Delta_{\text{rxn}} G &lt; 0\)</span>, as we expect. As the reaction proceeds, the partial pressures of the products will increase, while the partial pressures of the reactants will decrease. Consequently, both <span class="math inline">\(Q_P\)</span> and <span class="math inline">\(\Delta_{\text{rxn}} G\)</span> will increase. The reaction will completely stop when <span class="math inline">\(\Delta_{\text{rxn}} G = 0\)</span>, which is the chemical equilibrium point. At the reaction equilibrium:</p>
+<p><span id="eq-chemeq6"><span class="math display">\[
+\Delta_{\text{rxn}} G = 0 = \Delta_{\text{rxn}} G^\standardstate + RT \ln K_P,
+\tag{10.7}\]</span></span></p>
+<p>where we have defined a new quantity called <strong>equilibrium constant</strong>, as the value the reaction quotient assumes when the reaction reaches equilibrium, and we have denoted it with the symbol <span class="math inline">\(K_P\)</span>.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> From <a href="#eq-chemeq6" class="quarto-xref">Eq.&nbsp;<span>10.7</span></a> we can derive the following fundamental equation on the standard Gibbs energy of reaction:</p>
+<p><span id="eq-chemeqdg0"><span class="math display">\[
+\Delta_{\text{rxn}} G^\standardstate = - RT \ln K_P.
+\tag{10.8}\]</span></span></p>
+<p>To extend the concept of <span class="math inline">\(K_P\)</span> beyond the four species in the prototypical reaction <a href="#eq-reaction4" class="quarto-xref">Eq.&nbsp;<span>10.1</span></a>, we can use the product of a series symbol <span class="math inline">\(\left( \prod_i \right)\)</span>, and write:</p>
+<p><span id="eq-kpdef"><span class="math display">\[
+K_P=\prod_i P_{i,\text{eq}}^{\nu_i},
+\tag{10.9}\]</span></span></p>
+<p>where <span class="math inline">\(P_{i,\text{eq}}\)</span> are the partial pressures of each species at equilibrium. <a href="#eq-kpdef" class="quarto-xref">Eq.&nbsp;<span>10.9</span></a> is in principle valid for ideal gases only. However, reactions involving ideal gases are pretty rare. As such, we can further extend the concept of equilibrium constant and write:</p>
+<p><span id="eq-kdef"><span class="math display">\[
+K_{\text{eq}} =\prod_i a_{i,\text{eq}}^{\nu_i},
+\tag{10.10}\]</span></span></p>
+<p>where we have replaced the partial pressure at equilibrium, <span class="math inline">\(P_{i,\text{eq}}\)</span>, with a new concept introduced initially by Gilbert Newton Lewis (1875–1946),<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> that he termed <strong>activity</strong>, and represented by the letter <span class="math inline">\(a\)</span>. The activity is a dimensionless “effective concentration” that tells us how much each species contributes to the equilibrium. Its expression depends on the state of the species:</p>
+<ul>
+<li><strong>Ideal gases:</strong> the activity is the partial pressure divided by the standard pressure, <span class="math inline">\(a_i=P_i/P^\standardstate\)</span>, as in <a href="#eq-kpdef" class="quarto-xref">Eq.&nbsp;<span>10.9</span></a>.</li>
+<li><strong>Non-ideal gases:</strong> the pressure is replaced by an “effective pressure,” the fugacity, <span class="math inline">\(a_i=f_i/P^\standardstate\)</span>, which we will introduce in <a href="11_NonIdealGases.html" class="quarto-xref"><span>Chapter 11</span></a>.</li>
+<li><strong>Pure liquids and solids:</strong> the activity is simply <span class="math inline">\(a_i=1\)</span>. This is why pure solids and liquids do not appear in the equilibrium constants that you wrote in general chemistry.</li>
+<li><strong>Solutions:</strong> for dilute solutions, the activity is approximately equal to a measured concentration, such as the mole fraction, or the molar concentration divided by the standard one, <span class="math inline">\([i]/[i]^\standardstate\)</span> with <span class="math inline">\([i]^\standardstate = 1\;\text{mol/L}\)</span>. For concentrated solutions, a correction factor is needed. We will derive the activity of solutions in <a href="13_MCPhaseDiagrams.html" class="quarto-xref"><span>Chapter 13</span></a>.</li>
+</ul>
+<p>For now, it is interesting to use the activity to write the definition of the following two constants:</p>
+<p><span id="eq-kxkcdef"><span class="math display">\[
+K_y =\prod_i \left( y_{i,\text{eq}} \right)^{\nu_i} \qquad \qquad \qquad \qquad K_C =\prod_i \left( [i]_{\text{eq}}/[i]^\standardstate \right)^{\nu_i},
+\tag{10.11}\]</span></span></p>
+<p>which can then be related with <span class="math inline">\(K_P\)</span> for a mixture of ideal gases using:</p>
+<p><span id="eq-kxkcdef2"><span class="math display">\[
+P_i = y_i P \qquad \qquad \qquad P_i=\frac{n_i}{V}RT=[i]RT,
+\tag{10.12}\]</span></span></p>
+<p>which then results in:</p>
+<p><span id="eq-kxkcdef3"><span class="math display">\[
+K_P = K_y\cdot \left(\frac{P}{P^\standardstate}\right)^{\Delta \nu} \qquad \qquad K_P = K_C \left( \frac{[i]^\standardstate RT}{P^\standardstate} \right)^{\Delta \nu},
+\tag{10.13}\]</span></span></p>
+<p>with <span class="math inline">\(\Delta \nu =\sum_i \nu_i\)</span>.</p>
+<p>Using the general equilibrium constant, <span class="math inline">\(K_{\text{eq}}\)</span>, we can also rewrite the fundamental equation on <span class="math inline">\(\Delta_{\text{rxn}} G^\standardstate\)</span> that we derived in <a href="#eq-chemeqdg0" class="quarto-xref">Eq.&nbsp;<span>10.8</span></a> to be applicable at most conditions, as:</p>
+<p><span id="eq-chemeqdgG"><span class="math display">\[
+\Delta_{\text{rxn}} G^\standardstate = - RT \ln K_{\text{eq}},
+\tag{10.14}\]</span></span></p>
+<p>and since <span class="math inline">\(\Delta_{\text{rxn}} G^\standardstate\)</span> depends on <span class="math inline">\(T,P\)</span> and <span class="math inline">\(\{n_i\}\)</span>, it is useful to explore how <span class="math inline">\(K_{\text{eq}}\)</span> depends on those variables as well.</p>
+</section>
+<section id="sec-extent" class="level2" data-number="10.2">
+<h2 data-number="10.2" class="anchored" data-anchor-id="sec-extent"><span class="header-section-number">10.2</span> Extent of Reaction and the Minimum of the Gibbs Energy</h2>
+<p>We said that a reaction stops when <span class="math inline">\(\Delta_{\text{rxn}} G = 0\)</span>. But what exactly is <span class="math inline">\(\Delta_{\text{rxn}} G\)</span> while a reaction is still going? It is not the difference between two finished states, as the <span class="math inline">\(\Delta\)</span> symbol might suggest. To see what it really is, we need a variable that tells us how far a reaction has gone.</p>
+<p>Let’s go back to our prototypical reaction, <a href="#eq-reaction4" class="quarto-xref">Eq.&nbsp;<span>10.1</span></a>. Every time the reaction proceeds, the amounts of all species change together, in the ratios set by the stoichiometric coefficients: if <span class="math inline">\(a\)</span> moles of <span class="math inline">\(\mathrm{A}\)</span> disappear, <span class="math inline">\(c\)</span> moles of <span class="math inline">\(\mathrm{C}\)</span> must appear. We can capture all these changes with a single variable, the <strong>extent of reaction</strong>, <span class="math inline">\(\xi\)</span> (the Greek letter “xi”), defined by:</p>
+<p><span id="eq-extentdef"><span class="math display">\[
+dn_i = \nu_i \, d\xi \qquad \text{or, after integration,} \qquad n_i = n_{i,0} + \nu_i \, \xi,
+\tag{10.15}\]</span></span></p>
+<p>where <span class="math inline">\(n_{i,0}\)</span> is the amount of species <span class="math inline">\(i\)</span> at the start, and <span class="math inline">\(\nu_i\)</span> is its stoichiometric number (negative for reactants, positive for products, as in <a href="06_ThirdLaw.html#def-nui" class="quarto-xref">Definition&nbsp;<span>6.3</span></a>). The extent of reaction is measured in moles, and it is the same number for every species: <span class="math inline">\(\xi=0\)</span> at the start, and <span class="math inline">\(\xi = 1\;\text{mol}\)</span> when the reaction has gone “once” as written, with <span class="math inline">\(a\)</span> moles of <span class="math inline">\(\mathrm{A}\)</span> and <span class="math inline">\(b\)</span> moles of <span class="math inline">\(\mathrm{B}\)</span> turned into <span class="math inline">\(c\)</span> moles of <span class="math inline">\(\mathrm{C}\)</span> and <span class="math inline">\(d\)</span> moles of <span class="math inline">\(\mathrm{D}\)</span>.</p>
+<p>At constant <span class="math inline">\(T\)</span> and <span class="math inline">\(P\)</span>, the change in Gibbs energy of the reacting mixture is given by the last line of <a href="08_Potentials.html#eq-dhagchem1" class="quarto-xref">Eq.&nbsp;<span>8.16</span></a> with <span class="math inline">\(dT=dP=0\)</span>. Replacing <span class="math inline">\(dn_i\)</span> with <a href="#eq-extentdef" class="quarto-xref">Eq.&nbsp;<span>10.15</span></a>, we get:</p>
+<p><span id="eq-dGdxi"><span class="math display">\[
+dG = \sum_i \mu_i \, dn_i = \left( \sum_i \nu_i \mu_i \right) d\xi
+\quad \longrightarrow \quad
+\left( \frac{\partial G}{\partial \xi} \right)_{T,P} = \sum_i \nu_i \mu_i = \Delta_{\text{rxn}} G,
+\tag{10.16}\]</span></span></p>
+<p>where in the last step we recognized the same combination of chemical potentials that appears in <a href="#eq-chemeq2" class="quarto-xref">Eq.&nbsp;<span>10.3</span></a>. This is the meaning of <span class="math inline">\(\Delta_{\text{rxn}} G\)</span>: it is the <strong>slope</strong> of the Gibbs energy of the mixture as a function of the extent of reaction. Its value changes as the reaction proceeds, because the chemical potentials depend on the composition.</p>
+<div id="fig-Gxi" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Plot of the Gibbs energy of the reacting mixture, relative to pure N2O4, against the extent of reaction from 0 to 1 mole. A gray dashed straight line rises from 0 at pure N2O4 to about plus 2.8 kilojoules at pure NO2, labeled no mixing. The blue curve starts at 0, drops steeply, reaches a minimum of about minus 1.4 kilojoules at an extent of reaction of about 0.27 mole, marked in purple as equilibrium where the reaction Gibbs energy is zero, and then rises to plus 2.8 kilojoules at pure NO2. Left of the minimum the curve is labeled reaction Gibbs energy less than zero, forward spontaneous; right of the minimum it is labeled greater than zero, reverse spontaneous. The same Gibbs energy scale is repeated on the right axis.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-Gxi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="img/ch10_G_vs_xi.png" class="img-fluid figure-img" style="width:80.0%" alt="Plot of the Gibbs energy of the reacting mixture, relative to pure N2O4, against the extent of reaction from 0 to 1 mole. A gray dashed straight line rises from 0 at pure N2O4 to about plus 2.8 kilojoules at pure NO2, labeled no mixing. The blue curve starts at 0, drops steeply, reaches a minimum of about minus 1.4 kilojoules at an extent of reaction of about 0.27 mole, marked in purple as equilibrium where the reaction Gibbs energy is zero, and then rises to plus 2.8 kilojoules at pure NO2. Left of the minimum the curve is labeled reaction Gibbs energy less than zero, forward spontaneous; right of the minimum it is labeled greater than zero, reverse spontaneous. The same Gibbs energy scale is repeated on the right axis.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-Gxi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.1: Gibbs energy of the mixture as a function of the extent of reaction for <span class="math inline">\(\mathrm{N_2O_4}_{(g)} \rightleftarrows 2\,\mathrm{NO_2}_{(g)}\)</span> at 298 K and 1 bar, starting from 1 mol of <span class="math inline">\(\mathrm{N_2O_4}\)</span>, computed from the standard Gibbs energies of formation in the appendix. The dashed line is the Gibbs energy if reactants and products were kept separate. Mixing lowers the Gibbs energy and creates a minimum, at the equilibrium extent of reaction.
+</figcaption>
+</figure>
+</div>
+<p>Let’s look at what <a href="#fig-Gxi" class="quarto-xref">Fig.&nbsp;<span>10.1</span></a> tells us about the dissociation of dinitrogen tetroxide into nitrogen dioxide:</p>
+<ol type="1">
+<li><strong>The slope decides the direction.</strong> To the left of the minimum, the slope is negative, <span class="math inline">\(\Delta_{\text{rxn}} G&lt;0\)</span>, and the Gibbs energy decreases if the reaction moves forward. To the right of the minimum, the slope is positive, and the reaction runs spontaneously in reverse. Either way, the mixture slides downhill toward the bottom of the curve.</li>
+<li><strong>Equilibrium is the bottom of the curve.</strong> At the minimum, the slope is zero, <span class="math inline">\(\Delta_{\text{rxn}} G = 0\)</span>, and the reaction has no reason to go in either direction. This is the chemical equilibrium of <a href="#eq-chemeq6" class="quarto-xref">Eq.&nbsp;<span>10.7</span></a>, and its position, <span class="math inline">\(\xi_{\text{eq}}\)</span>, gives the equilibrium composition.</li>
+<li><strong>Mixing is what makes a minimum.</strong> If reactants and products stayed separate, the Gibbs energy would follow the dashed straight line, and the reaction would go either all the way or not at all, depending on the sign of <span class="math inline">\(\Delta_{\text{rxn}} G^\standardstate\)</span>. Because the gases mix, the Gibbs energy drops below this line by the Gibbs energy of mixing, which is always negative (<a href="09_Gibbs.html#eq-dgconstn9" class="quarto-xref">Eq.&nbsp;<span>9.29</span></a>). This is why some products always form, even when <span class="math inline">\(\Delta_{\text{rxn}} G^\standardstate&gt;0\)</span>, as in this case, and why most reactions stop at a mixture instead of going to completion.</li>
+<li><strong><span class="math inline">\(\Delta_{\text{rxn}} G^\standardstate\)</span> is the slope of the dashed line,</strong> that is, the Gibbs energy difference between the pure products and the pure reactants, each at standard pressure. It decides <em>where</em> the minimum falls, through <span class="math inline">\(K_{\text{eq}}\)</span>, but it is not the quantity that drives the reaction at a given moment: that is <span class="math inline">\(\Delta_{\text{rxn}} G\)</span>.</li>
+</ol>
+<div id="exm-N2O4" class="theorem example">
+<p><span class="theorem-title"><strong>Example 10.1 (Equilibrium composition of dinitrogen tetroxide)</strong></span> One mole of <span class="math inline">\(\mathrm{N_2O_4}_{(g)}\)</span> is kept at <span class="math inline">\(298\;\text{K}\)</span> and a total pressure of <span class="math inline">\(1\;\text{bar}\)</span>, where it partially dissociates into <span class="math inline">\(\mathrm{NO_2}_{(g)}\)</span>. Using <span class="math inline">\(\Delta_{\text{f}} G^\standardstate = 99.8\;\text{kJ/mol}\)</span> for <span class="math inline">\(\mathrm{N_2O_4}_{(g)}\)</span> and <span class="math inline">\(51.3\;\text{kJ/mol}\)</span> for <span class="math inline">\(\mathrm{NO_2}_{(g)}\)</span>, find the extent of reaction and the composition at equilibrium.</p>
+<p><em>Solution:</em> The standard Gibbs energy of reaction is:</p>
+<p><span class="math display">\[
+\Delta_{\text{rxn}} G^\standardstate = 2(51.3) - 99.8 = 2.8\;\text{kJ/mol},
+\]</span></p>
+<p>and from <a href="#eq-chemeqdg0" class="quarto-xref">Eq.&nbsp;<span>10.8</span></a>:</p>
+<p><span class="math display">\[
+K_P = \exp\left(-\frac{\Delta_{\text{rxn}} G^\standardstate}{RT}\right) = \exp\left(-\frac{2\,800}{8.314 \times 298}\right) = 0.323.
+\]</span></p>
+<p>Using <a href="#eq-extentdef" class="quarto-xref">Eq.&nbsp;<span>10.15</span></a> with <span class="math inline">\(n_{\mathrm{N_2O_4},0}=1\;\text{mol}\)</span> and <span class="math inline">\(n_{\mathrm{NO_2},0}=0\)</span>, at a generic extent of reaction we have <span class="math inline">\(n_{\mathrm{N_2O_4}} = 1-\xi\)</span>, <span class="math inline">\(n_{\mathrm{NO_2}} = 2\xi\)</span>, and a total of <span class="math inline">\(1+\xi\)</span> moles of gas. With a total pressure of <span class="math inline">\(1\;\text{bar}\)</span>, the partial pressures are equal to the mole fractions, and the equilibrium constant becomes:</p>
+<p><span class="math display">\[
+K_P = \frac{P_{\mathrm{NO_2}}^2}{P_{\mathrm{N_2O_4}}} = \frac{\left(\frac{2\xi}{1+\xi}\right)^2}{\frac{1-\xi}{1+\xi}} = \frac{4\xi^2}{1-\xi^2}.
+\]</span></p>
+<p>Solving for <span class="math inline">\(\xi\)</span> gives:</p>
+<p><span class="math display">\[
+\xi_{\text{eq}} = \sqrt{\frac{K_P}{4+K_P}} = \sqrt{\frac{0.323}{4.323}} = 0.273\;\text{mol}.
+\]</span></p>
+<p>At equilibrium, we have <span class="math inline">\(0.727\;\text{mol}\)</span> of <span class="math inline">\(\mathrm{N_2O_4}\)</span> and <span class="math inline">\(0.546\;\text{mol}\)</span> of <span class="math inline">\(\mathrm{NO_2}\)</span>, with mole fractions <span class="math inline">\(y_{\mathrm{N_2O_4}} = 0.571\)</span> and <span class="math inline">\(y_{\mathrm{NO_2}}=0.429\)</span>. This is exactly the position of the minimum in <a href="#fig-Gxi" class="quarto-xref">Fig.&nbsp;<span>10.1</span></a>. Even though <span class="math inline">\(\Delta_{\text{rxn}} G^\standardstate\)</span> is positive, more than a quarter of the <span class="math inline">\(\mathrm{N_2O_4}\)</span> dissociates, thanks to the Gibbs energy of mixing.</p>
+</div>
+</section>
+<section id="temperature-dependence-of-k_texteq" class="level2" data-number="10.3">
+<h2 data-number="10.3" class="anchored" data-anchor-id="temperature-dependence-of-k_texteq"><span class="header-section-number">10.3</span> Temperature Dependence of <span class="math inline">\(K_{\text{eq}}\)</span></h2>
+<p>To study the temperature dependence of <span class="math inline">\(K_{\text{eq}}\)</span> we can use <a href="#eq-chemeqdgG" class="quarto-xref">Eq.&nbsp;<span>10.14</span></a> for the general equilibrium constant and write:</p>
+<p><span id="eq-kptemp1"><span class="math display">\[
+\ln K_{\text{eq}} = -\frac{\Delta G^\standardstate}{RT},
+\tag{10.17}\]</span></span></p>
+<p>which we can then differentiate with respect to temperature at constant <span class="math inline">\(P,\{n_i\}\)</span> on both sides:</p>
+<p><span id="eq-kptemp2"><span class="math display">\[
+\left( \frac{\partial \ln K_{\text{eq}}}{\partial T} \right)_{P,\{n_i\}} = -\frac{1}{R}  \left[ \frac{\partial \left( \frac{\Delta G^\standardstate}{T} \right)}{\partial T} \right]_{P,\{n_i\}},
+\tag{10.18}\]</span></span></p>
+<p>and, using the Gibbs–Helmholtz equation (<a href="09_Gibbs.html#eq-gibbshelm" class="quarto-xref">Eq.&nbsp;<span>9.9</span></a>) to simplify the right-hand side, becomes:</p>
+<p><span id="eq-kptemp3"><span class="math display">\[
+\left( \frac{\partial \ln K_{\text{eq}}}{\partial T} \right)_{P,\{n_i\}} = -\frac{1}{R} \left( -\frac{\Delta H^\standardstate}{T^2} \right) = \frac{\Delta H^\standardstate}{RT^2},
+\tag{10.19}\]</span></span></p>
+<p>which gives the dependence of <span class="math inline">\(\ln K_{\text{eq}}\)</span> on <span class="math inline">\(T\)</span> that we were looking for. <a href="#eq-kptemp3" class="quarto-xref">Eq.&nbsp;<span>10.19</span></a> is also called <strong>van ’t Hoff equation</strong>,<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> and it is the mathematical expression of Le Chatelier’s principle. The simplest interpretation is as follows:</p>
+<ul>
+<li>For an exothermic reaction (<span class="math inline">\(\Delta H^\standardstate &lt; 0\)</span>): <span class="math inline">\(K_{\text{eq}}\)</span> will decrease as the temperature increases.</li>
+<li>For an endothermic reaction (<span class="math inline">\(\Delta H^\standardstate &gt; 0\)</span>): <span class="math inline">\(K_{\text{eq}}\)</span> will increase as the temperature increases.</li>
+</ul>
+<p>If we integrate the van ’t Hoff equation between two arbitrary points at constant <span class="math inline">\(P\)</span>, and assuming constant <span class="math inline">\(\Delta H^\standardstate\)</span>, we obtain the following:</p>
+<p><span id="eq-kptemp4"><span class="math display">\[
+\int_1^2 d \ln K_{\text{eq}} = \frac{\Delta H^\standardstate}{R} \int_1^2 \frac{dT}{T^2},
+\tag{10.20}\]</span></span></p>
+<p>which leads to the linear equation:</p>
+<p><span id="eq-vthoffeqI"><span class="math display">\[
+\ln K_{\text{eq}}(2) = \ln K_{\text{eq}}(1) - \frac{\Delta H^\standardstate}{R} \left( \frac{1}{T_2}-\frac{1}{T_1} \right),
+\tag{10.21}\]</span></span></p>
+<p>which is the equation that produces the so-called <strong>van ’t Hoff plots</strong>, from which <span class="math inline">\(\Delta H^\standardstate\)</span> can be experimentally determined:</p>
+<div id="fig-vthoffplt" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two van 't Hoff plots of ln K versus 1 over T, each with two points labeled 1 and 2. Left, endothermic reaction: a blue line with negative slope, equal to minus the standard reaction enthalpy over R. Right, exothermic reaction: a red line with positive slope.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-vthoffplt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="img/ch10_vanthoff.png" class="img-fluid figure-img" style="width:85.0%" alt="Two van 't Hoff plots of ln K versus 1 over T, each with two points labeled 1 and 2. Left, endothermic reaction: a blue line with negative slope, equal to minus the standard reaction enthalpy over R. Right, exothermic reaction: a red line with positive slope.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-vthoffplt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.2: Van ’t Hoff Plots for an Endothermic (Left, Blue) and an Exothermic (Right, Red) Reaction at Constant P.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="pressure-and-composition-dependence-of-k_texteq" class="level2" data-number="10.4">
+<h2 data-number="10.4" class="anchored" data-anchor-id="pressure-and-composition-dependence-of-k_texteq"><span class="header-section-number">10.4</span> Pressure and Composition Dependence of <span class="math inline">\(K_{\text{eq}}\)</span></h2>
+<p>While <span class="math inline">\(K_P\)</span> is independent of both total pressure and number of moles for an ideal gas, the same is not necessarily true for the other equilibrium constants.</p>
+<p><span id="eq-kppni"><span class="math display">\[
+\left( \frac{\partial K_P}{\partial P} \right)_{T,\{n_i\}} = 0 \qquad \qquad \left( \frac{\partial K_P}{\partial n_i} \right)_{T,P} =0.
+\tag{10.22}\]</span></span></p>
+<p>For example, it is easy to look at <a href="#eq-kxkcdef3" class="quarto-xref">Eq.&nbsp;<span>10.13</span></a> and determine that <span class="math inline">\(K_y\)</span> usually depends on <span class="math inline">\(P\)</span>.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> Using Dalton’s Law, <a href="09_Gibbs.html#eq-daltonlaw" class="quarto-xref">Eq.&nbsp;<span>9.25</span></a>, we can also notice that the equilibrium partial pressures of the reactants and products in a gas-phase reaction can be expressed in terms of their equilibrium mole fractions <span class="math inline">\(y_i\)</span> and the total pressure <span class="math inline">\(P\)</span>. As such, we can use <span class="math inline">\(K_y\)</span> to demonstrate that the equilibrium mole fractions will change when <span class="math inline">\(P\)</span> changes,<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> as it is demonstrated by the following exercise.</p>
+<div id="exm-kpkx" class="theorem example">
+<p><span class="theorem-title"><strong>Example 10.2 (Dissociation of chlorine under pressure)</strong></span> Calculate the mole fraction change for the dissociation of <span class="math inline">\(\mathrm{Cl}_{2(g)}\)</span> when the pressure is increased from <span class="math inline">\(P^\standardstate\)</span> to <span class="math inline">\(P_f=2.5 \;\text{bar}\)</span> at constant <span class="math inline">\(T=2\,298\;\mathrm{K}\)</span>, knowing that <span class="math inline">\(\Delta_{\mathrm{f}} G^\standardstate_{\mathrm{Cl}_{(g)}} = 105.3 \;\text{kJ/mol}\)</span> and <span class="math inline">\(\Delta_{\mathrm{f}} H^\standardstate_{\mathrm{Cl}_{(g)}} = 121.3 \;\text{kJ/mol}\)</span>, and remembering that both of these values are tabulated at <span class="math inline">\(T=298\;\text{K}\)</span>.</p>
+<p><em>Solution:</em> Let’s consider the reaction: <span class="math display">\[
+\mathrm{Cl}_{2(g)} \rightleftarrows 2 \mathrm{Cl}_{(g)}
+\]</span></p>
+<p>We can divide the exercise into two parts. In the first one, we will deal with calculating the equilibrium constant at <span class="math inline">\(T=2\,298\;\mathrm{K}\)</span> from the data at <span class="math inline">\(T=298\;\mathrm{K}\)</span>. In the second one, we will calculate the change in mole fraction when the pressure is increased from <span class="math inline">\(P^\standardstate=1\;\text{bar}\)</span> to <span class="math inline">\(P_f=2.5 \;\text{bar}\)</span>.</p>
+<ul>
+<li><p>Let’s begin the first part by calculating <span class="math inline">\(\Delta_{\text{rxn}} G^\standardstate\)</span> and <span class="math inline">\(\Delta_{\text{rxn}} H^\standardstate\)</span> from: <span class="math display">\[
+\begin{aligned}
+\Delta_{\text{rxn}} G^\standardstate &amp;= 2 \Delta_{\text{f}} G^\standardstate_{\text{Cl}_{(g)}} - \Delta_{\text{f}} G^\standardstate_{\text{Cl}_{2(g)}} \\
+\Delta_{\text{rxn}} H^\standardstate &amp;= 2 \Delta_{\text{f}} H^\standardstate_{\text{Cl}_{(g)}} - \Delta_{\text{f}} H^\standardstate_{\text{Cl}_{2(g)}},
+\end{aligned}
+\]</span> and since <span class="math inline">\(\text{Cl}_{2(g)}\)</span> is an element in its most stable form at <span class="math inline">\(T=298\;\mathrm{K}\)</span>, its standard enthalpy and Gibbs energy of formation are <span class="math inline">\(\Delta_{\text{f}} H^\standardstate_{\text{Cl}_{2(g)}} = \Delta_{\text{f}} G^\standardstate_{\text{Cl}_{2(g)}} = 0\)</span>. Therefore:<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a> <span class="math display">\[
+\begin{aligned}
+\Delta_{\text{rxn}} G^\standardstate &amp;= 2 \cdot 105.3 - 0 = 210.6 \;\text{kJ/mol} \\
+\Delta_{\text{rxn}} H^\standardstate &amp;= 2 \cdot 121.3 - 0 = 242.6\;\text{kJ/mol}.
+\end{aligned}
+\]</span> Using <a href="#eq-chemeqdg0" class="quarto-xref">Eq.&nbsp;<span>10.8</span></a> to calculate <span class="math inline">\(K_P (P^\standardstate,298\;\text{K})\)</span>, we obtain:<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a> <span class="math display">\[
+\ln [ K_P (P^\standardstate,298\;\text{K}) ] =  \frac{ - \Delta_{\text{rxn}} G^\standardstate}{RT}  =  \frac{-210.6\times10^3}{8.31 \cdot 298} = - 85.0.
+\]</span> We can now use the integrated van ’t Hoff equation, <a href="#eq-vthoffeqI" class="quarto-xref">Eq.&nbsp;<span>10.21</span></a>, to calculate <span class="math inline">\(K_P\)</span> at <span class="math inline">\(T=2\,298\;\text{K}\)</span>: <span class="math display">\[
+\begin{aligned}
+\ln [K_P (P^\standardstate,&amp;2\,298\;\text{K})] = \ln [K_P (P^\standardstate,298\;\text{K})] \;+ \\ &amp;-\frac{\Delta_{\text{rxn}} H^\standardstate}{R} \left(\frac{1}{2\,298}-\frac{1}{298} \right),
+\end{aligned}
+\]</span> which becomes: <span class="math display">\[
+\begin{aligned}
+\ln [K_P (P^\standardstate,&amp;2\,298\;\text{K})] = - 85.0 \;+\\&amp;-\frac{242.6\times 10^{3}}{8.31} \left(\frac{1}{2\,298}-\frac{1}{298} \right) = 0.262\;,
+\end{aligned}
+\]</span> which corresponds to: <span class="math display">\[
+K_P (P^\standardstate,2\,298\;\text{K}) = \exp (0.262)=1.30.
+\]</span></p></li>
+<li><p>Let’s now move to the second part of the exercise, where we increase the pressure from <span class="math inline">\(1\;\text{bar}\)</span> to <span class="math inline">\(2.5\;\text{bar}\)</span> at constant <span class="math inline">\(T=2\,298\;\text{K}\)</span>. We start by writing the definition of <span class="math inline">\(K_P\)</span> and <span class="math inline">\(K_y\)</span>: <span class="math display">\[
+K_P=\frac{P_\mathrm{Cl_{(g)}}^2}{P_{\mathrm{Cl}_{2(g)}}} \qquad \qquad  K_y=\frac{y_\mathrm{Cl_{(g)}}^2}{y_{\mathrm{Cl}_{2(g)}}},
+\]</span> and using <a href="#eq-kxkcdef3" class="quarto-xref">Eq.&nbsp;<span>10.13</span></a>: <span class="math display">\[
+\begin{aligned}
+\Delta \nu &amp;= 2 - 1 = 1 \\
+K_P &amp;= K_y \cdot \frac{P}{P^\standardstate} \quad \xrightarrow \qquad K_y=K_P \left( \frac{P}{P^\standardstate} \right)^{-1},
+\end{aligned}
+\]</span> we can calculate the initial <span class="math inline">\(K_y\)</span> at <span class="math inline">\(P_i=P^\standardstate\)</span>, using: <span class="math display">\[
+K_y (P^\standardstate,2\,298\;\text{K}) = 1.30 =\frac{1.30}{1}.
+\]</span> and calculate the initial concentration of <span class="math inline">\(\mathrm{Cl}_{2(g)}\)</span> and <span class="math inline">\(\mathrm{Cl}_{(g)}\)</span> at <span class="math inline">\(P^\standardstate\)</span>, recalling that <span class="math inline">\(y_{\mathrm{Cl}_{2(g)}}=1-y_{\mathrm{Cl}_{(g)}}:\)</span> <span class="math display">\[
+K_y (P_i,2\,298\;\text{K})=\frac{\left(y^i_{\mathrm{Cl}_{(g)}}\right)^2}{1-y^i_{\mathrm{Cl}_{(g)}}} = 1.30.
+\]</span> Solving the quadratic equation, we obtain one negative answer—which is unphysical—,<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a> and: <span class="math display">\[
+y_{\mathrm{Cl}_{(g)}}^i= 0.662 \quad \xrightarrow \qquad y_{\mathrm{Cl}_{2(g)}}^i=1-0.662 = 0.338.
+\]</span> At the end of the process, <span class="math inline">\(P_f=2.5\;\text{bar}\)</span>, and we obtain: <span class="math display">\[
+K_y (P_f,2\,298\;\text{K}) = 0.520 = K_P \frac{P^\standardstate}{P_f} = \frac{1.30}{2.5},
+\]</span> and, using the same technique used before to solve the quadratic equation: <span class="math display">\[
+K_y (P_f,2\,298\;\text{K})=\frac{\left(y^f_{\mathrm{Cl}_{(g)}}\right)^2}{1-y^f_{\mathrm{Cl}_{(g)}}} = 0.520,
+\]</span> gives: <span class="math display">\[
+y_{\mathrm{Cl}_{(g)}}^f=0.507 \quad \xrightarrow \qquad y_{\mathrm{Cl}_{2(g)}}^f=1-0.507 = 0.493.
+\]</span> To summarize, when we increase the pressure from <span class="math inline">\(1\;\text{bar}\)</span> to <span class="math inline">\(2.5\;\text{bar}\)</span> at <span class="math inline">\(T=2\,298\;\text{K}\)</span>, the equilibrium constant in terms of the mole fraction decreases from <span class="math inline">\(K_y(P^\standardstate,2\,298\;\text{K})=1.30\)</span> to <span class="math inline">\(K_y(P_f=2.5\;\text{bar},2\,298\;\text{K})=0.520\)</span>. This reduction is causing a shift of the equilibrium towards the reactants, with the concentration of <span class="math inline">\(\text{Cl}_{2(g)}\)</span> increasing from <span class="math inline">\(y_{\text{Cl}_{2(g)}}^i = 0.338\)</span> to <span class="math inline">\(y_{\text{Cl}_{2(g)}}^f = 0.493\)</span> and the concentration of <span class="math inline">\(\text{Cl}_{(g)}\)</span> decreasing from <span class="math inline">\(y_{\text{Cl}_{(g)}}^i = 0.662\)</span> to <span class="math inline">\(y_{\text{Cl}_{(g)}}^f = 0.507\)</span>.</p></li>
+</ul>
+</div>
+<p>The dependence of <span class="math inline">\(K_{\text{eq}}\)</span> on <span class="math inline">\(P\)</span> highlighted above is another mathematical expression of Le Chatelier’s principle, on this occasion, for changes in pressure. The interpretation for a reaction happening in the gas phase is as follows:</p>
+<ul>
+<li>If the total pressure increases, the equilibrium will shift towards the side of the chemical equation that contains the smallest total number of moles of gas (the equilibrium in <a href="#exm-kpkx" class="quarto-xref">Example&nbsp;<span>10.2</span></a> shifts toward the reactant).</li>
+</ul>
+</section>
+<section id="sec-rev10" class="level2" data-number="10.5">
+<h2 data-number="10.5" class="anchored" data-anchor-id="sec-rev10"><span class="header-section-number">10.5</span> Chapter Review</h2>
+<section id="key-ideas" class="level3" data-number="10.5.1">
+<h3 data-number="10.5.1" class="anchored" data-anchor-id="key-ideas"><span class="header-section-number">10.5.1</span> Key Ideas</h3>
+<ul>
+<li><strong>Reaction Gibbs energy:</strong> <span class="math inline">\(\Delta_{\text{rxn}}G = \Delta_{\text{rxn}}G^\standardstate + RT\ln Q\)</span>, which changes as the reaction proceeds.</li>
+<li><strong>Extent of reaction:</strong> <span class="math inline">\(\Delta_{\text{rxn}}G = \left(\frac{\partial G}{\partial \xi}\right)_{T,P}\)</span> is the slope of the Gibbs energy of the mixture; equilibrium is the minimum, where <span class="math inline">\(\Delta_{\text{rxn}}G = 0\)</span>. Mixing is what creates the minimum.</li>
+<li><strong>Equilibrium constant:</strong> <span class="math inline">\(\Delta_{\text{rxn}}G^\standardstate = -RT\ln K_{\text{eq}}\)</span>, with <span class="math inline">\(K_{\text{eq}} = \prod_i a_{i,\text{eq}}^{\nu_i}\)</span>; pure liquids and solids have <span class="math inline">\(a=1\)</span>.</li>
+<li><strong>Temperature:</strong> the van ’t Hoff equation, <span class="math inline">\(\frac{d\ln K_{\text{eq}}}{dT} = \frac{\Delta_{\text{rxn}}H^\standardstate}{RT^2}\)</span>, says that <span class="math inline">\(K\)</span> increases with <span class="math inline">\(T\)</span> for endothermic reactions and decreases for exothermic ones.</li>
+<li><strong>Pressure:</strong> <span class="math inline">\(K_P\)</span> does not depend on the pressure, but the composition does, through <span class="math inline">\(K_P = K_y \left(P/P^\standardstate\right)^{\Delta\nu}\)</span>. This is Le Chatelier’s principle in mathematical form.</li>
+</ul>
+</section>
+<section id="sec-quest10" class="level3" data-number="10.5.2">
+<h3 data-number="10.5.2" class="anchored" data-anchor-id="sec-quest10"><span class="header-section-number">10.5.2</span> Study Questions</h3>
+<div class="question">
+<p><strong>1. How is the Gibbs energy of a reaction related to the reaction quotient?</strong></p>
+</div>
+<ol type="a">
+<li><span class="math inline">\(\Delta_{\text{rxn}}G = \Delta_{\text{rxn}}G^{\standardstate} + RT\ln Q\)</span>.</li>
+<li><span class="math inline">\(\Delta_{\text{rxn}}G = \Delta_{\text{rxn}}G^{\standardstate} - RT\ln Q\)</span>.</li>
+<li><span class="math inline">\(\Delta_{\text{rxn}}G = RTQ\)</span>.</li>
+<li><span class="math inline">\(\Delta_{\text{rxn}}G = \Delta_{\text{rxn}}G^{\standardstate}\,Q\)</span>.</li>
+<li><span class="math inline">\(\Delta_{\text{rxn}}G = -RT\ln K\)</span>.</li>
+</ol>
+<div class="question">
+<p><strong>2. What is true at chemical equilibrium?</strong></p>
+</div>
+<ol type="a">
+<li><span class="math inline">\(\Delta_{\text{rxn}}G^{\standardstate} = 0\)</span>.</li>
+<li><span class="math inline">\(Q = 1\)</span>.</li>
+<li><span class="math inline">\(\Delta_{\text{rxn}}G = 0\)</span>, and the reaction quotient equals the equilibrium constant.</li>
+<li>The reaction stops because the reactants are used up.</li>
+<li><span class="math inline">\(K = 0\)</span>.</li>
+</ol>
+<div class="question">
+<p><strong>3. How is the standard Gibbs energy of reaction related to the equilibrium constant?</strong></p>
+</div>
+<ol type="a">
+<li><span class="math inline">\(\Delta_{\text{rxn}}G^{\standardstate} = RT\ln K_{\text{eq}}\)</span>.</li>
+<li><span class="math inline">\(\Delta_{\text{rxn}}G^{\standardstate} = K_{\text{eq}}/RT\)</span>.</li>
+<li><span class="math inline">\(\Delta_{\text{rxn}}G^{\standardstate} = RTK_{\text{eq}}\)</span>.</li>
+<li><span class="math inline">\(\Delta_{\text{rxn}}G^{\standardstate} = 0\)</span> at equilibrium.</li>
+<li><span class="math inline">\(\Delta_{\text{rxn}}G^{\standardstate} = -RT\ln K_{\text{eq}}\)</span>.</li>
+</ol>
+<div class="question">
+<p><strong>4. The dissociation of <span class="math inline">\(\mathrm{Cl}_{2(g)}\)</span> has a large positive <span class="math inline">\(\Delta_{\text{rxn}}G^{\standardstate}\)</span> at 298 K. What does this tell us about its equilibrium constant?</strong></p>
+</div>
+<ol type="a">
+<li>It is very large.</li>
+<li>It is very small.</li>
+<li>It is equal to 1.</li>
+<li>It is negative.</li>
+<li>It cannot be defined.</li>
+</ol>
+<div class="question">
+<p><strong>5. What is the activity of a pure liquid or solid?</strong></p>
+</div>
+<ol type="a">
+<li>Its mole fraction.</li>
+<li>Its molar concentration.</li>
+<li>Its vapor pressure.</li>
+<li><ol type="1">
+<li></li>
+</ol></li>
+<li><ol start="0" type="1">
+<li></li>
+</ol></li>
+</ol>
+<div class="question">
+<p><strong>6. What is the meaning of <span class="math inline">\(\Delta_{\text{rxn}}G\)</span> in terms of the extent of reaction, <span class="math inline">\(\xi\)</span>?</strong></p>
+</div>
+<ol type="a">
+<li>It is the slope of the Gibbs energy of the reacting mixture, <span class="math inline">\(\left(\frac{\partial G}{\partial \xi}\right)_{T,P}\)</span>, which is zero at equilibrium.</li>
+<li>It is the difference between the Gibbs energies of the pure products and the pure reactants, which never changes during the reaction.</li>
+<li>It is the total Gibbs energy of the mixture at the end of the reaction.</li>
+<li>It is equal to <span class="math inline">\(\xi\)</span> multiplied by <span class="math inline">\(RT\)</span>.</li>
+<li>It is the Gibbs energy of mixing, which is always positive.</li>
+</ol>
+<div class="question">
+<p><strong>7. What is the van ’t Hoff equation?</strong></p>
+</div>
+<ol type="a">
+<li><span class="math inline">\(\left(\frac{\partial \ln K_{\text{eq}}}{\partial T}\right)_P = -\frac{\Delta H^{\standardstate}}{RT^2}\)</span>.</li>
+<li><span class="math inline">\(\left(\frac{\partial \ln K_{\text{eq}}}{\partial T}\right)_P = \frac{\Delta S^{\standardstate}}{R}\)</span>.</li>
+<li><span class="math inline">\(\left(\frac{\partial \ln K_{\text{eq}}}{\partial T}\right)_P = \frac{\Delta H^{\standardstate}}{RT^2}\)</span>.</li>
+<li><span class="math inline">\(\left(\frac{\partial K_{\text{eq}}}{\partial P}\right)_T = 0\)</span>.</li>
+<li><span class="math inline">\(\ln K_{\text{eq}} = -\frac{\Delta G^{\standardstate}}{R}\)</span>.</li>
+</ol>
+<div class="question">
+<p><strong>8. How does the equilibrium constant of an exothermic reaction change when the temperature increases?</strong></p>
+</div>
+<ol type="a">
+<li>It increases.</li>
+<li>It stays constant.</li>
+<li>It becomes negative.</li>
+<li>It first increases, then decreases.</li>
+<li>It decreases.</li>
+</ol>
+<div class="question">
+<p><strong>9. In a van ’t Hoff plot of <span class="math inline">\(\ln K\)</span> versus <span class="math inline">\(1/T\)</span>, what is the slope of the line?</strong></p>
+</div>
+<ol type="a">
+<li><span class="math inline">\(\frac{\Delta H^{\standardstate}}{R}\)</span>.</li>
+<li><span class="math inline">\(-\frac{\Delta H^{\standardstate}}{R}\)</span>.</li>
+<li><span class="math inline">\(\frac{\Delta S^{\standardstate}}{R}\)</span>.</li>
+<li><span class="math inline">\(-\Delta G^{\standardstate}\)</span>.</li>
+<li><span class="math inline">\(RT\)</span>.</li>
+</ol>
+<div class="question">
+<p><strong>10. What happens when the total pressure of a gas-phase reaction at equilibrium is increased, if the number of moles of gas changes in the reaction?</strong></p>
+</div>
+<ol type="a">
+<li><span class="math inline">\(K_P\)</span> increases, and the equilibrium shifts towards the products.</li>
+<li><span class="math inline">\(K_P\)</span> decreases, and the equilibrium shifts towards the reactants.</li>
+<li>Nothing changes.</li>
+<li><span class="math inline">\(K_P\)</span> does not change, but the equilibrium shifts towards the side with fewer moles of gas.</li>
+<li>The equilibrium shifts towards the side with more moles of gas.</li>
+</ol>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Answers
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>1.a, 2.c, 3.e, 4.b, 5.d, 6.a, 7.c, 8.e, 9.b, 10.d</p>
+</div>
+</div>
+</div>
+
+
+</section>
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>Notice that since we used <a href="09_Gibbs.html#eq-dgconstn4" class="quarto-xref">Eq.&nbsp;<span>9.23</span></a> to derive the reaction quotient, the partial pressures inside it are always dimensionless since they are divided by <span class="math inline">\(P^\standardstate\)</span>.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>The subscript <span class="math inline">\(P\)</span> refers to the fact that the equilibrium constant is measured in terms of partial pressures.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Gilbert Lewis is the same scientist who invented the concept of Lewis Structures.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>named after Jacobus Henricus “Henry” van ’t Hoff Jr.&nbsp;(1852–1911).<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p><span class="math inline">\(K_y\)</span> becomes independent of <span class="math inline">\(P\)</span> in the particular case where <span class="math inline">\(\Delta \nu=0\)</span>, i.e., for reactions where the total number of moles of reactants is the same as the total number of moles of the products.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>Keep in mind that <span class="math inline">\(K_P\)</span> will <em>not</em> change.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>Notice how a positive <span class="math inline">\(\Delta_{\text{rxn}} G^\standardstate\)</span> indicates that the dissociation of <span class="math inline">\(\mathrm{Cl}_{2(g)}\)</span> is non-spontaneous at <span class="math inline">\(T=298\;\text{K}\)</span> and <span class="math inline">\(P=1\;\text{bar}\)</span>. As such, we should expect a very small value for <span class="math inline">\(K_P\)</span>.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>The result corresponds to <span class="math inline">\(K_P=1.2\times 10^{-37}\)</span>, an incredibly minuscule number, as we should expect given the data of <span class="math inline">\(\Delta_{\text{rxn}} G^\standardstate\)</span>.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>Concentration cannot be negative.<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<!-- Left sidebar: an arrow next to each chapter expands its sections.
+     The current chapter starts open; the others start closed.
+     Section lists come from sidebar-sections.json (written by scripts/sidebar_sections.py). -->
+<style>
+#quarto-sidebar .sidebar-item-container { display: flex; align-items: flex-start; }
+#quarto-sidebar .sidebar-item-container > a { flex: 1 1 auto; min-width: 0; }
+.chapter-toggle { flex: none; border: 0; background: none; color: inherit; opacity: 0.6; padding: 0 0.25rem; margin-left: 0.2rem; line-height: 1.4; cursor: pointer; }
+.chapter-toggle:hover, .chapter-toggle:focus-visible { opacity: 1; }
+.chapter-toggle .bi { display: inline-block; transition: transform 0.15s; }
+.chapter-toggle[aria-expanded="true"] .bi { transform: rotate(90deg); }
+.sidebar-chapter-toc { list-style: none; padding-left: 1.1rem; margin: 0.15rem 0 0.4rem; font-size: 0.85em; }
+.sidebar-chapter-toc[hidden] { display: none; }
+.sidebar-chapter-toc ul { list-style: none; padding-left: 0.9rem; margin: 0; }
+.sidebar-chapter-toc a { display: block; padding: 0.1rem 0; color: inherit; opacity: 0.8; text-decoration: none; }
+.sidebar-chapter-toc a:hover { opacity: 1; text-decoration: underline; }
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  fetch("sidebar-sections.json").then(function (r) { return r.json(); }).then(function (sections) {
+    var here = location.pathname.split("/").pop() || "index.html";
+    document.querySelectorAll("#quarto-sidebar .sidebar-item-container > a.sidebar-link").forEach(function (a, i) {
+      var page = new URL(a.href, location.href).pathname.split("/").pop() || "index.html";
+      if (!sections[page]) return;
+      var li = a.closest("li");
+      var holder = document.createElement("div");
+      holder.innerHTML = sections[page];
+      var list = holder.firstElementChild;
+      list.className = "sidebar-chapter-toc";
+      list.id = "sidebar-sections-" + i;
+      var open = page === here;
+      list.hidden = !open;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chapter-toggle";
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.setAttribute("aria-controls", list.id);
+      btn.setAttribute("aria-label", "Show sections of " + a.textContent.trim().replace(/\s+/g, " "));
+      btn.innerHTML = '<i class="bi bi-chevron-right" aria-hidden="true"></i>';
+      btn.addEventListener("click", function () {
+        var nowOpen = list.hidden;
+        list.hidden = !nowOpen;
+        btn.setAttribute("aria-expanded", nowOpen ? "true" : "false");
+      });
+      a.parentElement.appendChild(btn);
+      li.appendChild(list);
+    });
+    // section titles with math (e.g., "Temperature Dependence of ΔG") need MathJax after insertion
+    var lists = Array.prototype.slice.call(document.querySelectorAll(".sidebar-chapter-toc"));
+    (function typeset(tries) {
+      if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise(lists).catch(function () {});
+      else if (tries > 0) setTimeout(function () { typeset(tries - 1); }, 300);
+    })(20);
+  }).catch(function () {});
+});
+</script>
+<script>
+// Wide screens keep the top bar visible (see quarto.css): measure its height for the sidebar offset.
+(function () {
+  function setHeight() {
+    var h = document.querySelector("#quarto-header");
+    if (h) document.documentElement.style.setProperty("--header-height", h.offsetHeight + "px");
+  }
+  setHeight();
+  window.addEventListener("resize", setHeight);
+})();
+</script>
+<!-- Temporary notice pointing to the previous edition (docs/old).
+     It hides itself automatically after 30 June 2027; remove this file and its
+     include-after-body line in _quarto.yml after that date. -->
+<style>
+  #old-edition-banner {
+    position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
+    z-index: 2000; width: min(640px, calc(100vw - 32px));
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 12px 14px 12px 18px; border-radius: 8px;
+    background: #b42318; color: #fff; font-size: 0.95rem; line-height: 1.4;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  }
+  #old-edition-banner p { margin: 0; flex: 1; }
+  #old-edition-banner a { color: #fff; font-weight: 600; text-decoration: underline; }
+  #old-edition-banner button {
+    flex: none; border: 0; background: transparent; color: #fff;
+    font-size: 1.4rem; line-height: 1; padding: 0 4px; cursor: pointer;
+  }
+  #old-edition-banner button:hover, #old-edition-banner button:focus-visible { opacity: 0.8; }
+</style>
+<script>
+(function () {
+  var KEY = "pchem1-old-edition-banner-closed";
+  if (new Date() >= new Date("2027-07-01T00:00:00")) return;   // expires after 30 June 2027
+  try { if (localStorage.getItem(KEY)) return; } catch (e) {}
+  var bar = document.createElement("div");
+  bar.id = "old-edition-banner";
+  bar.setAttribute("role", "region");
+  bar.setAttribute("aria-label", "Previous edition");
+  bar.innerHTML =
+    '<p>Looking for the previous edition of this book (as used until Fall 2026)? ' +
+    'It is still available <a href="old/index.html">here</a>.</p>' +
+    '<button type="button" aria-label="Close this notice">&times;</button>';
+  bar.querySelector("button").addEventListener("click", function () {
+    bar.remove();
+    try { localStorage.setItem(KEY, "1"); } catch (e) {}
+  });
+  document.body.appendChild(bar);
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation column-body" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./09_Gibbs.html" class="pagination-link" aria-label="Gibbs Energy">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Gibbs Energy</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./11_NonIdealGases.html" class="pagination-link" aria-label="Ideal and Non-Ideal Gases">
+        <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Ideal and Non-Ideal Gases</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Text and figures: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>, except third-party images as credited · Scripts: <a href="https://github.com/peverati/pchem1/blob/master/scripts/LICENSE">MIT</a></p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/peverati/pchem1/edit/master/10_ChemicalEquilibrium.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/peverati/pchem1/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
