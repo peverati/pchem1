@@ -127,6 +127,8 @@ format:
       - text: |
           \usepackage{cancel}
           \usepackage{booktabs}
+          \usepackage{newunicodechar}
+          \newunicodechar{đ}{\ifmmode\mathit{\text{đ}}\else đ\fi}  % inexact differential: STIX Two Math has no đ, take it from the text font
           \usepackage{pdfpages}
           \usepackage[version=4]{mhchem}
           \newcommand*{\standardstate}{{-\kern-6pt{\ominus}\kern-6pt-}}
