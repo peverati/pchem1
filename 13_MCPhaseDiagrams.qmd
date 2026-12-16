@@ -5,9 +5,9 @@ aliases:
 
 # Multi-Component Phase Diagrams and Solutions {#sec-MCPhaseDiagrams}
 
-In @sec-PhaseEquilibrium, we used chemical potentials to map out phase boundaries for a single pure substance. Most practical chemistry, however, happens in mixtures—salts dissolved in water, blends of organic solvents, gases dissolved in liquids. Adding a second component changes the thermodynamics of every phase boundary, giving rise to phenomena that range from fractional distillation and eutectic melting to the reason salt clears icy roads in winter.
+In @sec-PhaseEquilibrium, we studied what happens when a single substance is split between two or more phases, and we used the chemical potential to understand when, for example, a liquid boils or a solid melts. Most of the chemistry we do in the lab, however, does not involve pure substances, but mixtures: we dissolve salts in water, we mix solvents, we bubble gases through liquids. In this chapter, we will extend the ideas of the previous chapter to systems that contain two or more chemical species. As we will see, the presence of a second component opens up a whole new set of phenomena that are extremely useful in practice, from the separation of liquids by distillation and the low melting points of eutectic mixtures, to the reason why we spread salt on icy roads in winter.
 
-A single-phase mixture of two or more chemical species is called a *solution*. The component present in the largest amount is the *solvent*, and the remaining components are *solutes*. Solutions occur in all three states of matter:
+Systems that include two or more chemical species in the same phase are usually called *solutions*. The species present in the largest amount is usually called the *solvent*, and the others are called *solutes*. Solutions are possible for all three states of matter:
 
 \scriptsize
 | Type:             | Solvent | Solute | Examples:                    |
@@ -25,60 +25,66 @@ A single-phase mixture of two or more chemical species is called a *solution*. T
 
 ## Describing a Two-Component System
 
-For a two-component (*binary*) mixture, the Gibbs phase rule (@eq-Gibbsrule) with $c = 2$ gives:
+Let's start by counting how many variables we need to describe a solution of two components (a *binary* solution). Recalling the Gibbs phase rule, @eq-Gibbsrule, the number of degrees of freedom for $c=2$ components is:
 
 $$
 f=2-p+2=4-p.
 $$ {#eq-mcgibbs}
 
-When the mixture forms a single phase ($p = 1$, such as a liquid), specifying its state requires $f = 3$ independent variables—ordinarily temperature $T$, pressure $P$, and composition. Because the mole fractions sum to one ($x_{\text{A}} + x_{\text{B}} = 1$), a single mole fraction fixes the composition; throughout this chapter we write $x_i$ for mole fractions in the liquid phase and $y_i$ for those in the vapor phase. Plotting all three variables at once would require a three-dimensional $T\text{–}P\text{–}x$ diagram, so in practice we always hold either $T$ constant (giving a $Px$ diagram) or $P$ constant (giving a $Tx$ diagram).
+What does @eq-mcgibbs mean?
 
-When two phases coexist ($p = 2$, such as a liquid and its vapor), @eq-mcgibbs leaves $f = 2$ degrees of freedom. Fixing the temperature therefore leaves just one free variable: choosing the composition of the liquid uniquely determines both the equilibrium pressure and the composition of the vapor above it.
+1. **One phase needs three variables.** When the solution is in a single phase (e.g., a liquid), we need $4-1=3$ variables to describe it. These are usually the temperature, $T$, the pressure, $P$, and the composition. For two components, the composition is given by a single mole fraction, since the other one is obtained from $x_{\text{A}}+x_{\text{B}}=1$. We will use $x_i$ for the mole fractions in the liquid phase and $y_i$ for those in the gas phase.
+2. **Three variables would require a 3D plot.** To represent all states of a single-phase binary system, we would need a three-dimensional $T,P,x$ diagram. Since 3D plots are hard to draw and to read, we will always keep one of the variables constant: either the temperature (obtaining a $Px$ diagram) or the pressure (obtaining a $Tx$ diagram).
+3. **Two phases leave two variables.** When a liquid and its vapor coexist, $f=4-2=2$. If we also fix the temperature, only one variable remains free. In other words, at a given temperature, once we choose the composition of the liquid, the pressure and the composition of the vapor are fixed by nature. This is what makes the diagrams in this chapter so useful: they tell us exactly what vapor will form above a given liquid.
 
 ## Ideal Solutions and Raoult's Law
 
-In @sec-RealGases, we simplified gases by ignoring intermolecular forces altogether. That approximation cannot work for liquids, because intermolecular attractions are what hold a liquid together in the first place. The natural liquid-phase counterpart is instead a model in which all intermolecular interactions have equal strength:
+In @sec-RealGases, we simplified the treatment of gases by introducing the ideal gas, a model where molecules do not interact with each other. For liquids, this assumption is simply impossible, since the interactions between molecules are what keeps a liquid together in the first place. We need, therefore, a different kind of simplification, where all the interactions have the same strength:
 
 ::: {#def-idealsolution}
 *Ideal solution:* A solution where the interactions between molecules of different species ($\mathrm{A}$–$\mathrm{B}$) are, on average, the same as the interactions between molecules of the same species ($\mathrm{A}$–$\mathrm{A}$ and $\mathrm{B}$–$\mathrm{B}$).
 :::
 
-In an ideal solution, an $\mathrm{A}$ molecule experiences the same average environment whether its neighbors are $\mathrm{A}$ or $\mathrm{B}$. Mixing two ideal components therefore neither absorbs nor releases heat ($\Delta_{\text{mix}}H = 0$) and produces no volume change ($\Delta_{\text{mix}}V = 0$). Only the number of molecular arrangements increases, so $\Delta_{\text{mix}}S > 0$ (@sec-SecondLaw) and mixing is spontaneous purely because of entropy. Chemically similar liquids—such as benzene and toluene, or hexane and heptane—come very close to this ideal limit. At the modest pressures considered here, we also treat the vapor above the solution as a mixture of ideal gases.
+In an ideal solution, a molecule of $\mathrm{A}$ does not "notice" whether its neighbors are molecules of $\mathrm{A}$ or $\mathrm{B}$. This has two immediate consequences: mixing the two liquids releases or absorbs no heat ($\Delta_{\text{mix}}H=0$), and the volume of the mixture is the sum of the volumes of the two liquids ($\Delta_{\text{mix}}V=0$). The only thing that changes upon mixing is the number of ways in which we can arrange the molecules, which increases. As we saw in @sec-SecondLaw, this means that the entropy increases, and that mixing in an ideal solution is a spontaneous process driven entirely by entropy. Mixtures of chemically similar molecules, such as benzene and toluene, or hexane and heptane, behave as ideal solutions to a very good approximation. We will also assume that the vapor above the solution behaves as a mixture of ideal gases, which is reasonable at the low pressures that we usually deal with.
 
-Because an $\mathrm{A}$ molecule at the surface of an ideal solution is held just as tightly by its neighbors as in pure liquid $\mathrm{A}$, its individual tendency to escape into the vapor is unchanged. Only a fraction $x_{\text{A}}$ of the surface molecules are $\mathrm{A}$, however, so the rate at which $\mathrm{A}$ molecules escape—and thus the equilibrium partial pressure $P_{\text{A}}$—drops in direct proportion to $x_{\text{A}}$. This relationship was established experimentally by François-Marie Raoult (1830–1901) and is known as **Raoult's law**:
+What is the vapor pressure of an ideal solution? Let's think about a molecule of $\mathrm{A}$ at the surface of the liquid. Its tendency to escape into the gas phase depends on how strongly it is held by its neighbors. In an ideal solution, the neighbors hold it exactly as strongly as in the pure liquid, so each molecule of $\mathrm{A}$ at the surface escapes as easily as it would from pure $\mathrm{A}$. However, only a fraction $x_{\text{A}}$ of the molecules at the surface are molecules of $\mathrm{A}$. It is then reasonable to expect that the partial pressure of $\mathrm{A}$ above the solution is the vapor pressure of pure $\mathrm{A}$, reduced by this fraction. This plausibility argument is confirmed experimentally, and it was formulated by François-Marie Raoult (1830–1901) in what is known as **Raoult's law**:
 
 $$
 P_i=x_i P_i^*,
 $$ {#eq-mc1}
 
-where $P_i$ is the partial pressure of component $i$ above the solution, $x_i$ is its mole fraction in the liquid, and $P_i^*$ is the vapor pressure of pure $i$ at the same temperature. Raoult's law also serves as an operational definition: a solution is ideal if every component obeys @eq-mc1 across the entire composition range.
+where $P_i$ is the partial pressure of component $i$ above the solution, $x_i$ is its mole fraction in the liquid, and $P_i^*$ is the vapor pressure of pure $i$ at the same temperature. Raoult's law can also be used as an alternative definition of an ideal solution: a solution is ideal if all of its components follow @eq-mc1 at all compositions.
 
 ### One Volatile Component
 
-Consider first a solution in which only component $\mathrm{A}$ is volatile—like sugar dissolved in water, where the solute has no measurable vapor pressure. The total pressure above the solution is just $P_{\text{A}} = (1 - x_{\text{B}})P_{\text{A}}^*$, which traces a straight line on a $Px_{\text{B}}$ diagram from $P_{\text{A}}^*$ at pure $\mathrm{A}$ ($x_{\text{B}} = 0$) down to zero at pure $\mathrm{B}$ ($x_{\text{B}} = 1$), as shown in @Fig-FigMC1.
+Let's first consider a solution where only one of the two components, $\mathrm{A}$, is volatile. This is the case, for example, of a solution of sugar in water, since sugar has no measurable vapor pressure. In this case, the pressure above the solution is entirely due to $\mathrm{A}$, $P = P_{\text{A}} = (1 - x_{\text{B}})P_{\text{A}}^*$, and Raoult's law describes a straight line in the $Px_{\text{B}}$ diagram, going from $P_{\text{A}}^*$ for pure $\mathrm{A}$ ($x_{\text{B}}=0$) to zero for pure $\mathrm{B}$ ($x_{\text{B}}=1$), as in @Fig-FigMC1.
 
 ![The pressure–composition phase diagram of a solution of toluene (A) with a nonvolatile solute (B) at 25 °C.](img/ch13_Px_one_volatile.png){#fig-FigMC1 fig-alt="Pressure versus mole fraction of B, from 0 (pure A, toluene) to 1 (pure B, a nonvolatile solute), at 25 degrees Celsius. A straight line goes from the vapor pressure of pure toluene, about 0.038 bar, down to zero. The liquid region is above the line and the vapor region is below it." width="60%"}
 
-Above the line, the external pressure exceeds the solution's vapor pressure and only the liquid is stable; below it, the liquid evaporates and only the vapor is stable (each single-phase area represents two of the system's $f = 3$ degrees of freedom at fixed $T$). Along the line itself, liquid and vapor coexist ($f = 2$): with $T$ fixed, specifying $x_{\text{B}}$ fixes $P$ and vice versa. Moving left to right along the line also shows directly that dissolving a nonvolatile solute lowers the solvent's vapor pressure—our first example of a *colligative property*, which we return to at the end of this chapter.
+Notice three things in @Fig-FigMC1:
+
+1. **The line separates two regions.** Above the line, the pressure is higher than the vapor pressure of the solution, and only the liquid is stable. Below the line, the pressure is lower, the liquid evaporates, and only the vapor is stable. Each region has $f=3$ degrees of freedom, but only two of them are visible in the diagram, since the temperature is kept constant.
+2. **Along the line, liquid and vapor coexist.** Raoult's law acts as an additional constraint for the points on the line, which have only two degrees of freedom. Since the temperature is fixed, choosing the composition of the liquid determines the pressure, and vice versa.
+3. **Adding a nonvolatile solute lowers the vapor pressure.** Moving from left to right along the line, the vapor pressure decreases. This is the first example of a *colligative property*, which we will discuss in detail at the end of this chapter.
 
 ### Two Volatile Components
 
-When both components are volatile, each obeys Raoult's law and contributes to the vapor. Treating the vapor as an ideal-gas mixture, Dalton's law (@eq-daltonlaw) gives the total vapor pressure as:
+When both components are volatile, each of them follows Raoult's law, and both contribute to the vapor. Since we are treating the vapor as a mixture of ideal gases, the total pressure is simply the sum of the two partial pressures, according to Dalton's law, @eq-daltonlaw:
 
 $$
 P_{\text{TOT}}=P_{\text{A}}+P_{\text{B}}=x_{\text{A}}P_{\text{A}}^*+x_{\text{B}}P_{\text{B}}^*=P_{\text{A}}^*+x_{\text{B}}\left(P_{\text{B}}^*-P_{\text{A}}^*\right),
 $$ {#eq-mcdalton}
 
-using $x_{\text{A}} = 1 - x_{\text{B}}$. @Eq-mcdalton is a straight line connecting $P_{\text{A}}^*$ to $P_{\text{B}}^*$, drawn in red in @Fig-FigMC2 alongside the two individual partial-pressure lines (dotted black).
+where in the last step we used $x_{\text{A}}=1-x_{\text{B}}$. @Eq-mcdalton is the equation of a straight line that goes from $P_{\text{A}}^*$ to $P_{\text{B}}^*$, as reported in red in @Fig-FigMC2. The partial pressures of each of the two components are also reported, using black dotted lines.
 
 ![The pressure–composition phase diagram of an ideal solution of toluene (A) and benzene (B) at 25 °C, computed with Raoult's law.](img/ch13_Px_ideal.png){#fig-FigMC2 fig-alt="Pressure versus mole fraction of benzene for the ideal toluene-benzene solution at 25 degrees Celsius. Two dotted straight lines show the partial pressures of toluene, decreasing from 0.038 bar, and of benzene, increasing to 0.127 bar. Their sum, the total pressure, is a red straight line between the two vapor pressures, with liquid above it and vapor below it." width="60%"}
 
 ::: {#exm-xaya}
 ## Vapor composition above a toluene–benzene solution
 
-Calculate the mole fraction in the vapor phase above a liquid solution composed of 67% toluene ($\mathrm{A}$) and 33% benzene ($\mathrm{B}$) by moles, given the pure-component vapor pressures $P_{\text{A}}^* = 0.03\;\text{bar}$ and $P_{\text{B}}^* = 0.10\;\text{bar}$.
+Calculate the mole fraction in the vapor phase of a liquid solution composed of 67% of toluene ($\mathrm{A}$) and 33% of benzene ($\mathrm{B}$) (in moles), given the vapor pressures of the pure substances: $P_{\text{A}}^*=0.03\;\text{bar}$, and $P_{\text{B}}^*=0.10\;\text{bar}$.
 
-*Solution:* Summarizing the known and unknown quantities:
+*Solution:* The data available for the system are summarized as follows:
 $$
 \begin{aligned}
 x_{\text{A}}=0.67  \qquad & \qquad x_{\text{B}}=0.33 \\
@@ -87,7 +93,7 @@ P_{\text{A}}^* = 0.03\;\text{bar} \qquad & \qquad P_{\text{B}}^* = 0.10\;\text{b
 y_{\text{A}}=? \qquad & \qquad y_{\text{B}}=?
 \end{aligned}
 $$ {#eq-mc2}
-From Raoult's and Dalton's laws, the partial pressures and total vapor pressure are:
+The partial pressures and the total pressure of the vapors can be calculated combining Raoult's and Dalton's laws:
 $$
 \begin{aligned}
 P_{\text{A}} &= x_{\text{A}} P_{\text{A}}^* = 0.67\cdot 0.03 = 0.020\;\text{bar} \\
@@ -95,23 +101,28 @@ P_{\text{B}} &= x_{\text{B}} P_{\text{B}}^* = 0.33\cdot 0.10 = 0.033\;\text{bar}
 P_{\text{TOT}} &= P_{\text{A}}+P_{\text{B}} = 0.053 \;\text{bar}.
 \end{aligned}
 $$ {#eq-mc3}
-Dividing each partial pressure by $P_{\text{TOT}}$ gives the vapor-phase mole fractions:
+Since each partial pressure is proportional to the number of moles of that component in the vapor, we can calculate the mole fractions in the vapor phase as:
 $$
 \begin{aligned}
 y_{\text{A}}=\frac{P_{\text{A}}}{P_{\text{TOT}}} & \qquad y_{\text{B}}=\frac{P_{\text{B}}}{P_{\text{TOT}}} \\
 y_{\text{A}}=\frac{0.020}{0.053}=0.38 & \qquad y_{\text{B}}=\frac{0.033}{0.053}=0.62.
 \end{aligned}
 $$ {#eq-mc4}
-The vapor is substantially richer in benzene ($y_{\text{B}} = 0.62$) than the liquid ($x_{\text{B}} = 0.33$). Because benzene has the higher vapor pressure (it is more *volatile*), its molecules escape into the gas phase more readily.
+Notice how the vapor is much richer in benzene ($y_{\text{B}}=0.62$) than the liquid ($x_{\text{B}}=0.33$). Benzene has the higher vapor pressure (it is more *volatile*), so its molecules escape more easily into the gas phase.
 :::
 
-@Exm-xaya illustrates a general rule: *the vapor above an ideal solution is always richer in the more volatile component than the liquid it comes from.* Plotting both the liquid composition $x_{\text{B}}$ and the vapor composition $y_{\text{B}}$ on the same diagram produces @Fig-FigMC3. The upper straight line giving $x_{\text{B}}$ is the *liquidus line* (or bubble-point line), and the lower curve giving $y_{\text{B}}$ is the *dew-point line*.
+The result of @Exm-xaya is completely general: *the vapor above an ideal solution is always richer in the more volatile component than the liquid it comes from.* Since the compositions of the liquid and of the vapor are different, we can report both of them in the same diagram, as in @Fig-FigMC3. The line that gives the composition of the liquid, $x_{\text{B}}$, is called the *liquidus line* (or bubble point line), while the line that gives the composition of the vapor, $y_{\text{B}}$, is called the *dew point line*.
 
 ![The pressure–composition phase diagram of an ideal solution of toluene (A) and benzene (B) at 25 °C, with both the liquidus and the dew point lines.](img/ch13_Px_liquidus_dew.png){#fig-FigMC3 fig-alt="Pressure versus mole fraction of benzene at 25 degrees Celsius. The upper red straight line is the liquidus line and the lower blue curve is the dew point line, with a gray liquid plus vapor region between them. A purple arrow goes down from a liquid of composition x B i equal to 0.4 to the liquidus line, and a dashed tie line connects it to the dew point line at a vapor composition y B f of about 0.69. A second purple arrow goes down from that point into the vapor region, to the final state f." width="60%"}
 
-Between the liquidus and dew-point lines lies a two-phase coexistence region. Follow the path marked in @Fig-FigMC3 to see how the diagram works: starting from a high-pressure liquid of composition $x_{\text{B}}^i$ (point $i$), lowering the pressure at constant temperature moves straight down until we hit the liquidus line, where the first bubble of vapor forms. Because vapor and liquid coexist at the same pressure, we find the vapor's composition by moving horizontally across the two-phase region to the dew-point line, which gives $y_{\text{B}}^f$—richer in the more volatile component $\mathrm{B}$. If we draw off this vapor and continue lowering its pressure, it moves straight down from the dew-point line into the single-phase vapor region (state $f$). Any horizontal line spanning the two-phase region is called a *tie line*; because $f = 2$ inside this region and $T$ is fixed, choosing the pressure uniquely fixes the compositions at both ends of the tie line.
+The liquidus and dew point lines enclose a new region of the diagram, where the liquid and the vapor coexist. Let's follow the arrow in @Fig-FigMC3 to understand how to read this diagram:
 
-A tie line gives the compositions of the two coexisting phases, and simple mass balance gives their relative amounts. Let $z_{\text{B}}$ be the overall mole fraction of $\mathrm{B}$ in the closed system, $n_{\text{l}}$ and $n_{\text{v}}$ the total moles of liquid and vapor, and $x_{\text{B}}$ and $y_{\text{B}}$ the compositions read from the two ends of the tie line. Conservation of moles of $\mathrm{B}$ requires:
+1. **We start from a liquid** with composition $x^i_{\text{B}}$ at high pressure (point $i$). Here only the liquid is stable.
+2. **We lower the pressure** at constant temperature and composition, moving straight down, until we hit the liquidus line. At this pressure, the liquid starts to boil.
+3. **The first bubble of vapor** that forms does not have the same composition as the liquid. Its composition is found by moving horizontally (at the same pressure) until we hit the dew point line, which gives $y^f_{\text{B}}$. As expected, the vapor is richer in the more volatile component, $\mathrm{B}$. If we separate this vapor from the liquid and keep lowering its pressure, it moves straight down from the dew point line into the vapor region, to the final state $f$.
+4. **Inside the coexistence region**, any horizontal line (called a *tie line*) connects a liquid and a vapor in equilibrium with each other. Since there are only two degrees of freedom inside this region, and the temperature is fixed, once we fix the pressure, the compositions of both phases are determined.
+
+A tie line tells us *what* the two phases are, but not *how much* of each we have. To find the amounts, we can use a simple bookkeeping argument. Let's call $z_{\text{B}}$ the overall mole fraction of $\mathrm{B}$ in the whole system (the composition we started with), $n_{\text{l}}$ and $n_{\text{v}}$ the total moles of liquid and vapor, and $x_{\text{B}}$ and $y_{\text{B}}$ their compositions, read at the two ends of the tie line. The total amount of $\mathrm{B}$ does not change when the system splits into two phases, so:
 
 $$
 \left( n_{\text{l}} + n_{\text{v}} \right) z_{\text{B}} = n_{\text{l}}\, x_{\text{B}} + n_{\text{v}}\, y_{\text{B}}
@@ -119,171 +130,168 @@ $$
 n_{\text{l}} \left( z_{\text{B}} - x_{\text{B}} \right) = n_{\text{v}} \left( y_{\text{B}} - z_{\text{B}} \right).
 $$ {#eq-leverrule}
 
-@Eq-leverrule is the **lever rule**, named by analogy with a mechanical lever balanced on a fulcrum at $z_{\text{B}}$: the amount of each phase multiplied by its distance from $z_{\text{B}}$ is equal on both sides, so the phase whose boundary lies *closer* to the overall composition is always the more abundant one. The lever rule holds on any tie line in any binary phase diagram, including the $Tx_{\text{B}}$ diagrams we examine next.
+@Eq-leverrule is called the **lever rule**, because it has the same form as the balance of a lever: if we think of the tie line as a seesaw resting on a pivot at $z_{\text{B}}$, the amount of each phase times its distance from the pivot is the same on both sides. The phase whose end of the tie line is *closer* to the overall composition is the more abundant one. The lever rule is valid on any tie line, in any two-component phase diagram, including the $Tx_{\text{B}}$ diagrams that we will see next.
 
 ::: {#exm-lever}
 ## How much liquid and how much vapor?
 
-A solution with overall composition $z_{\text{B}} = 0.40$ of the same two components as in @exm-xaya ($P_{\text{A}}^* = 0.03\;\text{bar}$, $P_{\text{B}}^* = 0.10\;\text{bar}$) is brought to $0.05\;\text{bar}$ at constant temperature. What fraction of the moles is in the liquid phase?
+A solution with $z_{\text{B}}=0.40$ of the same two components as in @exm-xaya ($P_{\text{A}}^* = 0.03\;\text{bar}$, $P_{\text{B}}^* = 0.10\;\text{bar}$) is brought to a pressure of $0.05\;\text{bar}$ at constant temperature. What fraction of the moles is in the liquid?
 
-*Solution:* At $0.05\;\text{bar}$, the liquid at the left end of the tie line has total vapor pressure $P_{\text{TOT}} = 0.05\;\text{bar}$. Solving @eq-mcdalton for $x_{\text{B}}$ gives:
+*Solution:* At $0.05\;\text{bar}$, the liquid at the left end of the tie line has a total vapor pressure equal to $0.05\;\text{bar}$. Solving @eq-mcdalton for $x_{\text{B}}$, we obtain:
 
 $$
 P_{\text{TOT}} = (1-x_{\text{B}})P_{\text{A}}^* + x_{\text{B}}P_{\text{B}}^* \quad \rightarrow \quad x_{\text{B}} = \frac{P_{\text{TOT}}-P_{\text{A}}^*}{P_{\text{B}}^*-P_{\text{A}}^*} = \frac{0.05-0.03}{0.10-0.03} = 0.286,
 $$
 
-and Dalton's law gives the vapor composition at the right end of the tie line:
+and the vapor at the right end of the tie line has, from Dalton's law:
 
 $$
 y_{\text{B}} = \frac{x_{\text{B}} P_{\text{B}}^*}{P_{\text{TOT}}} = \frac{0.286 \times 0.10}{0.05} = 0.571.
 $$
 
-Since $z_{\text{B}} = 0.40$ lies between $0.286$ and $0.571$, the system splits into liquid and vapor. Applying the lever rule (@eq-leverrule):
+The overall composition, $z_{\text{B}}=0.40$, falls between the two, so the system is indeed split into two phases. Using the lever rule, @eq-leverrule:
 
 $$
 \frac{n_{\text{l}}}{n_{\text{v}}} = \frac{y_{\text{B}} - z_{\text{B}}}{z_{\text{B}} - x_{\text{B}}} = \frac{0.571-0.40}{0.40-0.286} = 1.50,
 $$
 
-meaning $60\%$ of the moles are liquid and $40\%$ are vapor—more liquid than vapor, since $x_{\text{B}}$ sits closer to $z_{\text{B}}$ than $y_{\text{B}}$ does.
+which means that $60\%$ of the moles are in the liquid, and $40\%$ in the vapor. The liquid is the more abundant phase, because its end of the tie line is closer to the overall composition.
 :::
 
 ### $Tx_{\text{B}}$ Phase Diagrams and Fractional Distillation
 
-In the laboratory, we usually boil mixtures at constant atmospheric pressure by raising the temperature rather than dropping the pressure, making the constant-pressure $Tx_{\text{B}}$ diagram (@Fig-FigMC4) the more practical tool. As before, benzene ($\mathrm{B}$) is the more volatile component and therefore has the lower boiling point, $T_{\text{b}}^{\text{B}}$.
+In the lab, we usually boil liquids at constant (atmospheric) pressure by increasing the temperature, rather than by reducing the pressure. It is therefore more useful to look at the phase diagram of a 2-component ideal solution as a function of temperature at constant pressure. The $Tx_{\text{B}}$ diagram for two volatile components is reported in @Fig-FigMC4. As in the previous diagrams, the more volatile component is $\mathrm{B}$ (benzene), which has the lower boiling point, $T_{\text{b}}^{\text{B}}$.
 
 ![The temperature–composition phase diagram of an ideal solution of toluene (A) and benzene (B) at 1 atm.](img/ch13_Tx_ideal.png){#fig-FigMC4 fig-alt="Temperature versus mole fraction of benzene at 1 atmosphere. A lens-shaped liquid plus vapor region lies between the lower red liquidus line and the upper blue dew point line, which meet at the boiling points of toluene, about 111 degrees Celsius, and benzene, about 80 degrees Celsius. A purple arrow shows a liquid with x B i equal to 0.3 heated until it boils at about 99 degrees Celsius, producing vapor with y B f of about 0.51. A second purple arrow goes up from that point into the vapor region, to the final state f." width="60%"}
 
-Compared to @Fig-FigMC3, the phases are inverted: liquid lies at the bottom (lower temperatures) and vapor at the top (higher temperatures), separated by a lens-shaped two-phase coexistence region where fixing $T$ at constant $P$ fixes both $x_{\text{B}}$ and $y_{\text{B}}$. When a liquid of composition $x_{\text{B}}^i$ is heated, it begins to boil upon reaching the lower (liquidus) curve, producing vapor of composition $y_{\text{B}}^f$ on the upper (dew-point) curve—again richer in the more volatile component $\mathrm{B}$. If this vapor is removed and heated further, it rises vertically into the vapor region to state $f$. Meanwhile, losing $\mathrm{B}$-rich vapor leaves the remaining liquid enriched in $\mathrm{A}$, pushing its boiling temperature steadily upward: unlike a pure substance, a binary mixture boils over a range of temperatures.
+Let's compare @Fig-FigMC4 with the pressure diagram:
 
-This enrichment of the vapor is the basis of **fractional distillation**. Condensing the $\mathrm{B}$-rich vapor produces a new liquid richer in $\mathrm{B}$ than the original mixture; boiling that condensate produces vapor richer still. On the $Tx_{\text{B}}$ diagram, each evaporation–condensation cycle traces one horizontal step across the lens (from liquidus to dew point) followed by one vertical drop (from dew point back down to liquidus), forming the staircase in @Fig-FigMC5. Each step is called a *theoretical plate*, and enough steps yield virtually pure $\mathrm{B}$.
+1. **The phases are in reversed order.** Compared to the $Px_{\text{B}}$ diagram of @Fig-FigMC3, the liquid is now at the bottom (low temperature), and the vapor is on top (high temperature).
+2. **The two lines form a lens.** The liquidus and dew point lines are curved, and they enclose a lens-shaped region where liquid and vapor coexist. Inside the lens there are only two degrees of freedom, and since the pressure is kept constant, only one of them is visible in the plot: if we choose the temperature, the compositions of both phases are fixed, and vice versa.
+3. **A mixture boils over a range of temperatures.** If we heat a liquid of composition $x_{\text{B}}^i$, it starts boiling when it hits the liquidus line. The first vapor that forms has composition $y_{\text{B}}^f$, which is richer in the more volatile component $\mathrm{B}$. If we separate this vapor and keep heating it, it moves straight up into the vapor region, to the final state $f$. As the vapor leaves, the remaining liquid becomes richer in $\mathrm{A}$, and its boiling temperature increases. Unlike a pure substance, a mixture does not have a single boiling point.
+
+The difference in composition between the liquid and the vapor can be exploited to separate the two components. If we collect the vapor and condense it, we obtain a liquid that is richer in $\mathrm{B}$ than the one we started from. If we boil this new liquid again, its vapor will be even richer in $\mathrm{B}$. Each evaporation and condensation step corresponds to a horizontal line (from the liquidus line to the dew point line) followed by a vertical line (from the dew point line down to the liquidus line), as in the staircase of @Fig-FigMC5. Each of these steps is called a *theoretical plate*, and by repeating it enough times we can obtain almost pure $\mathrm{B}$. This is the principle of **fractional distillation**.
 
 ![The fractional distillation process: theoretical plates drawn on the temperature–composition phase diagram of toluene and benzene (left), and a schematic distillation column (right).](img/ch13_distillation.png){#fig-FigMC5 fig-alt="Left: the toluene-benzene temperature-composition lens with a purple staircase of six numbered steps, each made of a horizontal line from the liquidus to the dew point line and a vertical line back down to the liquidus, moving the composition from 0.15 towards pure benzene. Right: a schematic distillation column with horizontal trays, a feed entering on the left, heat at the bottom, vapor rich in benzene leaving at the top towards the condenser, and liquid rich in toluene leaving at the bottom." width="60%"}
 
-Rather than using separate flasks, industrial and laboratory distillations carry out these repeated steps inside a vertical column packed with trays (right panel of @Fig-FigMC5). The mixture is heated at the bottom so temperature decreases upward along the column; on each tray, rising vapor partially condenses and descending liquid partially evaporates, so each tray functions as a theoretical plate. Vapor enriched in the most volatile component exits at the top, while liquid enriched in the least volatile component collects at the bottom. Stepping off theoretical plates on the $Tx_{\text{B}}$ diagram tells chemical engineers how many trays a column needs to hit a target purity.
+In practice, the evaporations and condensations do not happen in separate flasks, but along a tall column filled with trays, as schematically depicted on the right of @Fig-FigMC5. The mixture is heated at the bottom, and the temperature decreases with the height of the column. On each tray, the rising vapor partially condenses and the liquid partially evaporates, so that each tray works as one theoretical plate. The vapor collected at the top is rich in the most volatile component, while the liquid collected at the bottom is rich in the least volatile one. Counting the theoretical plates on the $Tx_{\text{B}}$ diagram tells chemical engineers how many trays a column needs to reach the desired purity, which is how industrial distillation columns are sized.
 
 ## Phase Diagrams of Non-Ideal Solutions
 
-In most real mixtures, $\mathrm{A}$–$\mathrm{B}$ interactions differ from $\mathrm{A}$–$\mathrm{A}$ and $\mathrm{B}$–$\mathrm{B}$ interactions, so Raoult's law holds only near the pure-solvent limit. @Fig-FigMC6 shows a typical $Px_{\text{B}}$ curve for a non-ideal solution in which only component $\mathrm{A}$ is volatile.
+In most real solutions, the $\mathrm{A}$–$\mathrm{B}$ interactions are not the same as the $\mathrm{A}$–$\mathrm{A}$ and $\mathrm{B}$–$\mathrm{B}$ ones, and Raoult's law is followed only over a small range of compositions. Let's start again from a solution with a single volatile component, $\mathrm{A}$, whose typical behavior is reported in the $Px_{\text{B}}$ plot of @Fig-FigMC6.
 
 ![The pressure–composition phase diagram of a non-ideal solution where only A is volatile (model mixture with a positive deviation).](img/ch13_Px_henry.png){#fig-FigMC6 fig-alt="Pressure versus mole fraction of B for a model non-ideal mixture where only A is volatile. The black curve starts at the vapor pressure of pure A and lies above the dotted blue Raoult's law line, which it follows near x B equal to 0. Near x B equal to 1, where A is dilute, the curve follows a steeper dotted green line labeled Henry's law." width="60%"}
 
-At the two ends of the composition range, the curve approaches two different straight lines. When $\mathrm{A}$ is abundant ($x_{\text{B}} \rightarrow 0$), almost every $\mathrm{A}$ molecule is surrounded by other $\mathrm{A}$ molecules just as in the pure liquid, so $\mathrm{A}$ obeys **Raoult's law** (dotted blue line). At the opposite extreme, when $\mathrm{A}$ is dilute ($x_{\text{B}} \rightarrow 1$), every $\mathrm{A}$ molecule is surrounded almost entirely by $\mathrm{B}$ molecules. Its partial pressure is still proportional to its mole fraction $x_{\text{A}}$, but with a different proportionality constant governed by $\mathrm{A}$–$\mathrm{B}$ interactions (dotted green line). At intermediate compositions, neither limiting line applies and the vapor pressure must be measured experimentally.
+What does @Fig-FigMC6 tell us?
 
-That dilute-solute limit was discovered by William Henry (1774–1836) while studying dissolved gases. **Henry's law** states that the partial pressure of a dilute solute $i$ is proportional to its liquid-phase mole fraction:
+1. **When $\mathrm{A}$ is abundant ($x_{\text{B}} \rightarrow 0$), Raoult's law holds.** In this region, $\mathrm{A}$ is the solvent, and almost every molecule of $\mathrm{A}$ is surrounded by other molecules of $\mathrm{A}$, as in the pure liquid. Its escaping tendency is therefore the same as in pure $\mathrm{A}$, as Raoult's law assumes (blue dotted line).
+2. **When $\mathrm{A}$ is dilute ($x_{\text{B}} \rightarrow 1$), Henry's law holds.** In this region, $\mathrm{A}$ is the solute, and each molecule of $\mathrm{A}$ is surrounded almost exclusively by molecules of $\mathrm{B}$. Its escaping tendency is now determined by the $\mathrm{A}$–$\mathrm{B}$ interactions, which are different from the $\mathrm{A}$–$\mathrm{A}$ ones. The partial pressure is still proportional to the mole fraction, but with a different proportionality constant, as shown by the green dotted line.
+3. **In between, neither law holds**, and the curve must be measured experimentally.
+
+The law that describes the dilute region was found by William Henry (1774–1836), who extensively studied the behavior of gases dissolved in liquids. **Henry's law** states that the partial pressure of a dilute solute $i$ is proportional to its mole fraction in the solution:
 
 $$
 P_i=k_{\text{H},i}\, x_i \qquad \text{(for } x_i \rightarrow 0\text{)},
 $$ {#eq-mc1b}
 
-where the *Henry's law constant*, $k_{\text{H},i}$, depends on the identities of both solute and solvent as well as the temperature. Henry's law explains why carbonated drinks go flat once opened: the concentration of dissolved $\mathrm{CO}_2$ is proportional to the $\mathrm{CO}_2$ partial pressure above the liquid, which drops sharply as soon as the bottle is unsealed. Thus, in any dilute real solution, the solvent obeys Raoult's law while the solute obeys Henry's law.
+where the *Henry's law constant*, $k_{\text{H},i}$, depends on the chemical nature of both the solute and the solvent, and on the temperature. Henry's law is commonly used for gases dissolved in liquids. For example, the amount of $\mathrm{CO}_2$ dissolved in a carbonated drink is proportional to the pressure of $\mathrm{CO}_2$ above it, which is why the drink goes flat when we open the bottle and the pressure drops. In a dilute solution, the solvent follows Raoult's law, while the solute follows Henry's law.
 
-When both components are volatile, the total vapor pressure is still the sum of the two partial pressures, and non-ideal mixtures fall into two classes depending on the relative strength of $\mathrm{A}$–$\mathrm{B}$ attractions (@Fig-FigMC7):
+When both components are volatile, the total pressure is once again the sum of the two partial pressures. Two different behaviors are possible, depending on the strength of the $\mathrm{A}$–$\mathrm{B}$ interactions, as reported in @Fig-FigMC7:
 
-- **Positive deviation** (left panel): $\mathrm{A}$–$\mathrm{B}$ interactions are weaker than $\mathrm{A}$–$\mathrm{A}$ and $\mathrm{B}$–$\mathrm{B}$ interactions. Molecules escape into the vapor more easily than in an ideal solution, raising the vapor pressure above Raoult's line; mixing is typically endothermic ($\Delta_{\text{mix}}H > 0$). Acetone/carbon disulfide is a classic example.
-- **Negative deviation** (right panel): $\mathrm{A}$–$\mathrm{B}$ interactions are stronger than $\mathrm{A}$–$\mathrm{A}$ and $\mathrm{B}$–$\mathrm{B}$ interactions (for instance, because $\mathrm{A}$ and $\mathrm{B}$ hydrogen-bond with each other). Molecules are held more tightly in the liquid, depressing the vapor pressure below Raoult's line; mixing is typically exothermic ($\Delta_{\text{mix}}H < 0$). Examples include acetone/chloroform and hydrochloric acid/water. Negative deviations are somewhat less common than positive ones.
+- **Positive deviation** (left panel): the $\mathrm{A}$–$\mathrm{B}$ interactions are weaker than the $\mathrm{A}$–$\mathrm{A}$ and $\mathrm{B}$–$\mathrm{B}$ ones. The molecules are held less strongly in the mixture than in the pure liquids, they escape more easily, and the vapor pressure is higher than the one predicted by Raoult's law. Mixing these liquids typically absorbs heat ($\Delta_{\text{mix}}H>0$). An example is the acetone/carbon disulfide mixture.
+- **Negative deviation** (right panel): the $\mathrm{A}$–$\mathrm{B}$ interactions are stronger than the $\mathrm{A}$–$\mathrm{A}$ and $\mathrm{B}$–$\mathrm{B}$ ones (for example, because $\mathrm{A}$ and $\mathrm{B}$ form hydrogen bonds with each other). The molecules are held more strongly, and the vapor pressure is lower than the one predicted by Raoult's law. Mixing these liquids typically releases heat ($\Delta_{\text{mix}}H<0$). Examples are the acetone/chloroform and the hydrochloric acid/water mixtures. Negative deviations are slightly less common than positive ones.
 
 ![The pressure–composition phase diagrams of non-ideal solutions containing two volatile components at constant temperature (model mixtures).](img/ch13_Px_nonideal.png){#fig-FigMC7 fig-alt="Two pressure-composition diagrams for model non-ideal mixtures of two volatile components. Left, positive deviation: the red total pressure curve bulges above the dashed straight line of Raoult's law, with a maximum. Right, negative deviation: the red total pressure curve sags below it, with a minimum. Dotted curves show the partial pressures of A and B." width="80%"}
 
-Translating @Fig-FigMC7 into constant-pressure $Tx_{\text{B}}$ diagrams produces @Fig-FigMC8. Because a higher vapor pressure lowers the boiling temperature, a pressure maximum becomes a boiling-point minimum, and a pressure minimum becomes a boiling-point maximum.
+If we move from the $Px_{\text{B}}$ diagram to the $Tx_{\text{B}}$ diagram, the behaviors observed in @Fig-FigMC7 correspond to the diagrams in @Fig-FigMC8. Since a higher vapor pressure means that the mixture boils at a lower temperature, a maximum in the $Px_{\text{B}}$ diagram becomes a minimum in the $Tx_{\text{B}}$ diagram, and vice versa.
 
 ![The temperature–composition phase diagrams of non-ideal solutions containing two volatile components at constant pressure (model mixtures).](img/ch13_Tx_azeotropes.png){#fig-FigMC8 fig-alt="Two temperature-composition diagrams for model non-ideal mixtures. Left: the red liquidus and blue dew point lines dip to a common minimum, marked in purple as the azeotrope, a minimum-boiling azeotrope. Right: the two lines rise to a common maximum, a maximum-boiling azeotrope." width="80%"}
 
-Where the liquidus and dew-point curves touch at a minimum or maximum, the mixture forms an **azeotrope**. At the azeotropic composition, liquid and vapor have identical compositions, so the mixture boils at a single constant temperature as if it were a pure substance. Fractional distillation can drive a mixture *toward* an azeotrope, but cannot cross past it:
+The minimum (left plot) and maximum (right plot) points in @Fig-FigMC8 are called **azeotropes**. At an azeotrope, the liquidus and dew point lines touch, so the liquid and the vapor have the same composition. If we boil a mixture with the azeotropic composition, the vapor has the same composition as the liquid, and distillation cannot change it. The mixture boils at a single temperature, as if it was a pure substance. In practice, distillation can bring us *to* the azeotrope, but not past it. Two types of azeotropes exist, corresponding to the two types of deviation:
 
-- **Positive (minimum-boiling) azeotrope** (left panel of @Fig-FigMC8): at atmospheric pressure, ethanol and water form an azeotrope at $95.6\%$ ethanol by mass that boils at $78.2\;^\circ\text{C}$—lower than both pure ethanol ($78.4\;^\circ\text{C}$) and pure water ($100\;^\circ\text{C}$). This is why simple distillation of fermented mixtures stops at $95.6\%$ ethanol.
-- **Negative (maximum-boiling) azeotrope** (right panel of @Fig-FigMC8): at atmospheric pressure, hydrochloric acid and water form an azeotrope at $20.2\%$ $\mathrm{HCl}$ by mass that boils around $110\;^\circ\text{C}$—higher than both pure $\mathrm{HCl}$ ($-84\;^\circ\text{C}$) and pure water ($100\;^\circ\text{C}$).
+- **Positive (minimum-boiling) azeotrope** (left plot in @Fig-FigMC8). A well-known example is the ethanol/water mixture at atmospheric pressure, with composition 95.6% ethanol by mass. This azeotrope boils at $T=78.2\;^\circ \text{C}$, a temperature that is lower than the boiling points of both pure constituents (ethanol boils at $T=78.4\;^\circ \text{C}$ and water at $T=100\;^\circ \text{C}$). This is why we cannot obtain pure ethanol from fermented mixtures by simple distillation.
+- **Negative (maximum-boiling) azeotrope** (right plot in @Fig-FigMC8). An example is the hydrochloric acid/water mixture at atmospheric pressure, with composition 20.2% hydrochloric acid by mass. This azeotrope boils at about $T=110\;^\circ \text{C}$, a temperature that is higher than the boiling points of both pure constituents (hydrochloric acid boils at $T=-84\;^\circ \text{C}$ and water at $T=100\;^\circ \text{C}$).
 
 ## Activity
 
-To handle non-ideal solutions quantitatively without rewriting our thermodynamic formulas, we replace the mole fraction with an *effective mole fraction* called the **activity**—just as we replaced pressure with fugacity for real gases in @sec-RealGases.
+To treat non-ideal solutions quantitatively, we need a quantity that plays the same role that the mole fraction plays in Raoult's law. We did something very similar for non-ideal gases in @sec-RealGases, where we replaced the pressure with the fugacity, an *effective pressure*. For solutions, we will replace the mole fraction with an *effective mole fraction*, called the **activity**. Let's derive it step by step, using the vapor above the solution as a "probe" of what happens in the liquid.
 
-Assuming the vapor above the solution behaves as an ideal gas, the chemical potential of component $i$ in the vapor is given by @eq-dcpig:
-
+1. **The vapor.** Assuming that the vapor behaves as an ideal gas, the chemical potential of component $i$ in the vapor is given by @eq-dcpig:
 $$
 \mu_i^{\text{vapor}} = \mu_i^{\standardstate} + RT \ln \frac{P_i}{P^{\standardstate}}.
 $$ {#eq-act2}
-
-When liquid and vapor are in equilibrium, their chemical potentials are equal (@eq-muequal):
-
+2. **Equilibrium with the solution.** If the vapor is in equilibrium with the solution, the chemical potential of $i$ must be the same in both phases (@eq-muequal):
 $$
 \mu_i^{\text{solution}} = \mu_i^{\text{vapor}} = \mu_i^{\standardstate} + RT \ln \frac{P_i}{P^{\standardstate}}.
 $$ {#eq-act3}
-
-The exact same relation holds for pure liquid $i$ in equilibrium with its own vapor at pressure $P_i^*$, giving its chemical potential $\mu_i^*$:
-
+3. **The pure liquid as a reference.** The same reasoning applies to the pure liquid $i$, which is in equilibrium with its vapor at the pressure $P_i^*$. Its chemical potential, $\mu_i^*$, is therefore:
 $$
 \mu_i^* = \mu_i^{\standardstate} + RT \ln \frac{P_i^*}{P^{\standardstate}}.
 $$ {#eq-act3b}
-
-Subtracting @eq-act3b from @eq-act3 eliminates both $\mu_i^{\standardstate}$ and $P^{\standardstate}$:
-
+4. **Subtracting** @eq-act3b from @eq-act3, the standard chemical potential of the gas and the standard pressure cancel out, and we obtain:
 $$
 \mu_i^{\text{solution}} = \mu_i^* + RT \ln \frac{P_i}{P^*_i}.
 $$ {#eq-act4}
 
-The dimensionless pressure ratio $P_i / P_i^*$ measures how the chemical potential of $i$ in the mixture differs from that of pure liquid $i$. Defining this ratio as the **activity** $a_i$ gives:
+@Eq-act4 tells us that the ratio $P_i/P_i^*$ measures how much the chemical potential of $i$ in the solution differs from that of the pure liquid. We call this ratio the **activity** of component $i$:
 
 $$
 a_i = \frac{P_i}{P_i^*} \qquad \Rightarrow \qquad \mu_i^{\text{solution}} = \mu_i^* + RT \ln a_i.
 $$ {#eq-act1}
 
-For an ideal solution, Raoult's law (@eq-mc1) sets $P_i / P_i^* = x_i$, so $a_i = x_i$ and @eq-act1 simplifies to:
+Let's look at what @eq-act1 means:
 
+1. **For an ideal solution, the activity is the mole fraction.** Using Raoult's law, @eq-mc1, $a_i=x_i$, and @eq-act1 becomes:
 $$
 \mu_i^{\text{solution}} = \mu_i^* + RT \ln x_i.
 $$ {#eq-act5}
-
-Since $x_i < 1$, $\ln x_i < 0$ and the chemical potential of every component in an ideal solution is strictly lower than in the pure liquid—mirroring our result for ideal-gas mixtures in @sec-GibbsFree and explaining why ideal solutions form spontaneously.
-
-For a non-ideal solution, we write the activity as the mole fraction scaled by an **activity coefficient**, $\gamma_i$:
-
+Since $x_i<1$, the logarithm is negative, and the chemical potential of a component in an ideal solution is always lower than that of the pure liquid. This is the same result we found for mixtures of ideal gases in @sec-GibbsFree, and it is the reason why ideal solutions form spontaneously.
+2. **For a non-ideal solution, the activity is an effective mole fraction.** We can write it as the mole fraction multiplied by a correction factor, called the **activity coefficient**, $\gamma_i$:
 $$
 a_i = \gamma_i x_i \qquad \Rightarrow \qquad \mu_i^{\text{solution}} = \mu_i^* + RT \ln \left(\gamma_i x_i\right).
 $$ {#eq-act6}
-
-Combining @eq-act1 and @eq-act6 gives a direct experimental route to $\gamma_i$ from vapor-pressure measurements (@Fig-FigSol1):
-
+3. **The activity coefficient is measured from the vapor pressure.** Combining @eq-act1 and @eq-act6:
 $$
 \gamma_i = \frac{P_i}{x_i P_i^*} = \frac{P_i}{P_i^{\text{R}}},
 $$ {#eq-act9}
-
-where $P_i^{\text{R}} = x_i P_i^*$ is the partial pressure predicted by Raoult's law. Ideal solutions have $\gamma_i = 1$, positive deviations have $\gamma_i > 1$, and negative deviations have $0 < \gamma_i < 1$. Because activity compares a component's escaping tendency against a chosen reference state—here the pure liquid at the same $T$ and $P$, where $a_i = 1$—its numerical value depends on that reference convention (*standard state*), though physical predictions do not. (For gases, the standard state is the ideal gas at $P^{\standardstate} = 1\;\text{bar}$, where $a_i = f_i / P^{\standardstate}$.)
+where $P_i^{\text{R}}=x_i P_i^*$ is the partial pressure predicted by Raoult's law. For a positive deviation, the measured pressure is higher than the Raoult one, and $\gamma_i>1$. For a negative deviation, it is lower, and $0<\gamma_i<1$. For an ideal solution, $\gamma_i=1$. This procedure is illustrated in @Fig-FigSol1.
+4. **The activity is a relative quantity.** It measures the "escaping tendency" of a component *relative* to a reference state, which in this case is the pure liquid at the same temperature and pressure, for which $a_i=1$. This choice of reference (*standard state*) is a convention. We could choose a different one, and the values of the activities would change accordingly, but the physics would not. For gases, the standard state is the ideal gas at $P^{\standardstate}=1\;\text{bar}$, and the activity is $a_i=f_i/P^{\standardstate}$.
 
 ![Activity coefficients from the vapor pressure: positive (left) and negative (right) deviation from Raoult's law (model mixtures).](img/ch13_activity.png){#fig-FigSol1 fig-alt="Two plots of the vapor pressure of component A versus mole fraction of B for model non-ideal mixtures. In both, a dotted blue line is Raoult's law. Left, gamma greater than 1: at x B equal to 0.6 the measured pressure, a red dot, lies above the Raoult value, a blue dot. Right, gamma between 0 and 1: the measured pressure lies below the Raoult value." width="80%"}
 
-As noted in @sec-ChemicalEquilibrium, activities provide the most general way to write equilibrium constants and reaction quotients because they apply uniformly to ideal and non-ideal gases, liquid solutions, and solid phases alike.^[Because activity is defined relative to a standard state, equilibrium constants expressed in terms of activities are also relative to that standard state—consistent with $\Delta_{\text{rxn}}G^{\standardstate} = -RT\ln K$. That is why the [International Union of Pure and Applied Chemistry (IUPAC)](https://en.wikipedia.org/wiki/International_Union_of_Pure_and_Applied_Chemistry) maintains a universal definition of the [standard state](https://en.wikipedia.org/wiki/Standard_state).]
+As we already discussed in @sec-ChemicalEquilibrium, the activity is the most general quantity that we can use to define the equilibrium constant of a reaction (or the reaction quotient). The advantage of using the activity is that it's defined for ideal and non-ideal gases and mixtures of gases, as well as for ideal and non-ideal solutions in both the liquid and the solid phase.^[Notice that, since the activity is a relative measure, the equilibrium constant expressed in terms of the activities is also a relative concept. In other words, it measures equilibrium relative to a standard state. This fact, however, should not surprise us, since the equilibrium constant is also related to $\Delta_{\text{rxn}} G^{\standardstate}$ through $\Delta_{\text{rxn}}G^{\standardstate} = -RT\ln K$. This is why the definition of a universally agreed-upon [standard state](https://en.wikipedia.org/wiki/Standard_state) is such an essential concept in chemistry, and why it is defined by the [International Union of Pure and Applied Chemistry (IUPAC)](https://en.wikipedia.org/wiki/International_Union_of_Pure_and_Applied_Chemistry) and followed systematically by chemists around the globe.]
 
 ## Colligative Properties
 
-**Colligative properties** are properties of a solvent that depend only on the *number* of dissolved solute particles, not on their chemical identity. They arise whenever a nonvolatile solute (such as sugar or salt) is dissolved in a volatile liquid solvent (such as water). We examine four of them: vapor pressure lowering, boiling point elevation, melting point depression, and osmotic pressure.
+**Colligative properties** are properties of solutions that depend on the *number* of solute particles in the solution, and not on their chemical nature. They usually appear when we dissolve a nonvolatile solute (such as sugar or salt) in a volatile liquid solvent (such as water), and they are properties of the solvent, modified by the presence of the solute. We will discuss four of them: the lowering of the vapor pressure, the elevation of the boiling point, the depression of the melting point, and the osmotic pressure.
 
-All four stem from @eq-act5. In an ideal solution, the solvent's chemical potential is:
+All four of them have the same origin, which we have already found in @eq-act5. In an ideal solution, the chemical potential of the solvent is:
 
 $$
 \mu_{\text{solvent}}^{\text{solution}} = \mu_{\text{solvent}}^* + RT \ln x_{\text{solvent}} < \mu_{\text{solvent}}^*.
 $$ {#eq-collA}
 
-Dissolving a solute always lowers the chemical potential of the solvent. Because no solute–solvent attractions are invoked in an ideal solution, this lowering is purely entropic—it reflects the greater number of ways to arrange molecules in a mixture—which is why only the mole fraction matters, not the identity of the solute. Meanwhile, the pure vapor (since the solute is nonvolatile) and the pure solid (assuming the solute is excluded from the crystal lattice upon freezing) remain untouched. Lowering only the liquid line stabilizes the liquid relative to both solid and vapor (@Fig-FigSol2). Although the formulas below assume ideal behavior, they remain accurate for most dilute real solutions.
+In other words, *dissolving a solute always lowers the chemical potential of the solvent.* This lowering is not due to any special interaction between solute and solvent. In an ideal solution there is none: it is a purely entropic effect, due to the increased number of ways in which the molecules can be arranged in the mixture. This is also why the result depends only on the mole fraction, and not on what the solute is. At the same time, the phases that contain only pure solvent (the vapor above the solution, since the solute is nonvolatile, and the solid, since the solute usually does not dissolve in the solid solvent) are not affected at all. The liquid is therefore stabilized with respect to both the vapor and the solid, as shown in @Fig-FigSol2. For non-ideal solutions, the formulas that we will derive below are only valid approximately, but they work well for dilute solutions.
 
 ![Reduction of the chemical potential of the liquid phase due to the addition of a solute.](img/ch13_colligative.png){#fig-FigSol2 fig-alt="Chemical potential of the solvent versus temperature for the solid, liquid, and gas phases. Adding a solute lowers the liquid line from the gray pure solvent line to the purple solution line, while the solid and gas lines do not change. The solution line crosses the solid line at a lower temperature, a melting point decrease, and the gas line at a higher temperature, a boiling point increase. The melting point shift is larger than the boiling point shift. The four crossings are marked by dots, and the temperature axis is labeled T m and T b for the solution and T m star and T b star for the pure solvent." width="60%"}
 
-For dilute solutions, it is convenient to measure concentration using **molality**, $m$, defined as moles of solute per kilogram of solvent:^[Molality is preferred over molarity in temperature-dependent experiments because mass does not change with temperature, whereas solution volume does.]
+For dilute solutions, the most useful measure of concentration is the **molality**, $m$, defined as the number of moles of solute divided by the mass of the solvent in kilograms:^[Molality is preferred over molarity because it does not depend on the temperature, since masses, unlike volumes, do not change when the solution is heated or cooled.]
 
 $$
 m = \frac{n_{\text{solute}}}{m_{\text{solvent}}}.
 $$ {#eq-coll1}
 
-When $n_{\text{solute}} \ll n_{\text{solvent}}$, the solute mole fraction is directly proportional to molality:
+For a dilute solution, the mole fraction of the solute is related to the molality by a simple approximation. Since $n_{\text{solute}} \ll n_{\text{solvent}}$:
 
 $$
 x_{\text{solute}}=\frac{n_{\text{solute}}}{n_{\text{solute}}+n_{\text{solvent}}} \approx \frac{n_{\text{solute}}}{n_{\text{solvent}}} = \frac{n_{\text{solute}}}{m_{\text{solvent}}/M} = mM,
 $$ {#eq-collxm}
 
-where $M$ is the molar mass of the solvent in $\text{kg/mol}$.
+where $M$ is the molar mass of the solvent, in $\text{kg/mol}$.
 
 ### Vapor Pressure Lowering
 
-For a nonvolatile solute obeying Raoult's law (@Fig-FigMC1), the drop in vapor pressure relative to the pure solvent is:
+As we have already seen in @Fig-FigMC1, the vapor pressure above a solution of a nonvolatile solute follows Raoult's law. Its difference with respect to the vapor pressure of the pure solvent is:
 
 $$
 \begin{aligned}
@@ -292,99 +300,98 @@ P_{\text{solvent}}^* &- P_{\text{solution}} = P_{\text{solvent}}^* - x_{\text{so
 \end{aligned}
 $$ {#eq-coll2}
 
-which depends solely on $x_{\text{solute}}$ and the pure solvent's vapor pressure.
+which shows that the vapor pressure lowering depends only on the mole fraction of the solute, and not on its nature. As such, it is a colligative property.
 
 ### Boiling Point Elevation and Melting Point Depression
 
-In @Fig-FigSol2, shifting the liquid line downward pushes its intersection with the gas line to a higher temperature (raising the boiling point) and its intersection with the solid line to a lower temperature (lowering the melting point). To calculate the boiling-point shift for a dilute solution,^[The derivation uses two dilute-solution approximations ($\ln(1 - x) \approx -x$ and $T_{\text{b}} T_{\text{b}}^* \approx (T_{\text{b}}^*)^2$), so it is accurate only at low concentrations.] we start from liquid–vapor equilibrium at the solution's boiling point $T_{\text{b}}$, where the chemical potential of pure vapor equals @eq-collA:
+Let's now look at @Fig-FigSol2 again. Since the chemical potential of the liquid is lowered, its line crosses the line of the gas at a higher temperature, and the line of the solid at a lower temperature. Therefore, the boiling point increases, and the melting point decreases. To find out by how much, let's follow the boiling point step by step.^[This is a plausibility argument rather than a rigorous proof, since we will use two approximations that are valid only for dilute solutions.]
 
+1. **The equilibrium condition.** At the boiling point of the solution, $T_{\text{b}}$, the chemical potential of the pure vapor equals that of the solvent in the solution, @eq-collA:
 $$
 \begin{aligned}
 &\mu_{\text{gas}}^*(T_{\text{b}}) = \mu_{\text{liquid}}^*(T_{\text{b}}) + RT_{\text{b}}\ln x_{\text{solvent}} \\
 \Rightarrow\quad &\ln x_{\text{solvent}} = \frac{\mu_{\text{gas}}^*-\mu_{\text{liquid}}^*}{RT_{\text{b}}}=\frac{\Delta_{\text{vap}}G(T_{\text{b}})}{RT_{\text{b}}},
 \end{aligned}
 $$ {#eq-coll4}
-
-with $\Delta_{\text{vap}}G$ the molar Gibbs energy of vaporization of the *pure* solvent. Because $\Delta_{\text{vap}}G = 0$ at the pure solvent's boiling point $T_{\text{b}}^*$, integrating the Gibbs–Helmholtz equation (@eq-gibbshelm) from $T_{\text{b}}^*$ to $T_{\text{b}}$ (treating $\Delta_{\text{vap}}H$ as constant over the small temperature interval) yields:
-
+where $\Delta_{\text{vap}}G$ is the molar Gibbs energy of vaporization of the *pure* solvent.
+2. **The Gibbs–Helmholtz equation.** We know that $\Delta_{\text{vap}}G=0$ at the boiling point of the pure solvent, $T_{\text{b}}^*$. We can find its value at $T_{\text{b}}$ by integrating the Gibbs–Helmholtz equation, @eq-gibbshelm, between $T_{\text{b}}^*$ and $T_{\text{b}}$, assuming that $\Delta_{\text{vap}}H$ is constant:
 $$
 \begin{aligned}
 &\frac{\Delta_{\text{vap}}G(T_{\text{b}})}{T_{\text{b}}} = \Delta_{\text{vap}}H \left(\frac{1}{T_{\text{b}}}-\frac{1}{T_{\text{b}}^*}\right) \\
 \Rightarrow\quad &\ln x_{\text{solvent}} = \frac{\Delta_{\text{vap}}H}{R}\left(\frac{1}{T_{\text{b}}}-\frac{1}{T_{\text{b}}^*}\right).
 \end{aligned}
 $$ {#eq-coll4b}
-
-For a dilute solution, $\ln x_{\text{solvent}} = \ln(1 - x_{\text{solute}}) \approx -x_{\text{solute}}$, and because $T_{\text{b}} \approx T_{\text{b}}^*$, $\frac{1}{T_{\text{b}}} - \frac{1}{T_{\text{b}}^*} = \frac{T_{\text{b}}^* - T_{\text{b}}}{T_{\text{b}} T_{\text{b}}^*} \approx -\frac{\Delta T_{\text{b}}}{(T_{\text{b}}^*)^2}$. Substituting both approximations and @eq-collxm into @eq-coll4b gives:
-
+3. **The dilute-solution approximations.** For a dilute solution, $\ln x_{\text{solvent}}=\ln (1-x_{\text{solute}}) \approx -x_{\text{solute}}$, and since $T_{\text{b}}$ and $T_{\text{b}}^*$ are very close to each other, $\frac{1}{T_{\text{b}}}-\frac{1}{T_{\text{b}}^*}=\frac{T_{\text{b}}^*-T_{\text{b}}}{T_{\text{b}}T_{\text{b}}^*} \approx -\frac{\Delta T_{\text{b}}}{\left(T_{\text{b}}^*\right)^2}$. Replacing both into @eq-coll4b, and using @eq-collxm for the mole fraction of the solute:
 $$
 \Delta T_{\text{b}} = \frac{R\left(T_{\text{b}}^*\right)^2}{\Delta_{\text{vap}}H}\, x_{\text{solute}} = \underbrace{\frac{RM\left(T_{\text{b}}^*\right)^2}{\Delta_{\text{vap}}H}}_{K_{\text{b}}}\, m.
 $$ {#eq-coll5}
 
-The proportionality factor $K_{\text{b}}$ is the solvent's *ebullioscopic constant*, determined purely by properties of the solvent. For water ($M = 0.018\;\text{kg/mol}$, $T_{\text{b}}^* = 373\;\text{K}$, $\Delta_{\text{vap}}H = 40.7\;\text{kJ/mol}$), @eq-coll5 predicts $K_{\text{b}} = 0.51\;\frac{\text{K kg}}{\text{mol}}$, matching the experimental value of $0.512\;\frac{\text{K kg}}{\text{mol}}$.
+The constant $K_{\text{b}}$ is called the *ebullioscopic constant* of the solvent, and it depends only on the properties of the pure solvent. For example, for water, using $M=0.018\;\text{kg/mol}$, $T_{\text{b}}^*=373\;\text{K}$, and $\Delta_{\text{vap}}H=40.7\;\text{kJ/mol}$, we obtain $K_{\text{b}}=0.51\;\frac{\text{K kg}}{\text{mol}}$, in excellent agreement with the experimental value of $0.512\;\frac{\text{K kg}}{\text{mol}}$.
 
-Because colligative effects count dissolved *particles*, an electrolyte that dissociates into ions produces a proportionally larger shift. Including the *van 't Hoff factor* $i$ (the number of particles formed per formula unit of solute) gives:
+So far, we have assumed that each unit of solute produces one particle in solution. Since colligative properties depend on the *number* of particles, if a solute dissociates into ions, its effect is multiplied. We account for this with the *van 't Hoff factor*, $i$, which counts the number of particles produced by each formula unit of solute. The final formula for the **boiling point elevation** is:
 
 $$
 \Delta T_{\text{b}}=T_{\text{b}}^{\text{solution}}-T_{\text{b}}^{\text{solvent}}=iK_{\text{b}}m.
 $$ {#eq-coll3}
 
-A non-electrolyte such as sugar has $i = 1$, whereas a strong electrolyte like $\mathrm{CaCl}_2$ dissociates into one $\mathrm{Ca}^{2+}$ and two $\mathrm{Cl}^-$ ions, giving $i = 3$; weak acids, weak bases, and partially dissociated salts have non-integer values of $i$.
+For a solute that does not dissociate in solution, such as sugar, $i=1$. For example, the strong electrolyte $\mathrm{Ca}\mathrm{Cl}_2$ completely dissociates into three particles in solution, one $\mathrm{Ca}^{2+}$ and two $\mathrm{Cl}^-$, and $i=3$. For cases of partial dissociation, such as weak acids, weak bases, and their salts, $i$ can assume non-integer values.
 
-Repeating the exact same derivation for equilibrium between pure solid solvent and the liquid solution gives the **melting point depression**:
+The **melting point depression** is obtained with exactly the same procedure, using the equilibrium between the pure solid and the solution instead of the one between the pure vapor and the solution. The result is:
 
 $$
 \Delta T_{\text{m}}=T_{\text{m}}^{\text{solution}}-T_{\text{m}}^{\text{solvent}}=-iK_{\text{m}}m, \qquad \text{with} \qquad K_{\text{m}}=\frac{RM\left(T_{\text{m}}^*\right)^{2}}{\Delta_{\mathrm{fus}}H},
 $$ {#eq-coll6}
 
-where $K_{\text{m}}$ is the *cryoscopic constant* and the minus sign reflects the drop in freezing temperature ($\Delta T_{\text{m}} < 0$ while $i, K_{\text{m}}, m > 0$). For water, $K_{\text{m}} = 1.86\;\frac{\text{K kg}}{\text{mol}}$, which is why spreading salt melts ice on winter roads.
+where $K_{\text{m}}$ is the *cryoscopic constant* of the solvent, and the minus sign accounts for the fact that the melting temperature decreases ($\Delta T_{\text{m}}$ is negative, while $i$, $K_{\text{m}}$, and $m$ are all positive). For water, $K_{\text{m}} = 1.86\; \frac{\text{K kg}}{\text{mol}}$. This is why we spread salt on icy roads: a salt solution freezes at a lower temperature than pure water.
 
-Notice in @Fig-FigSol2 that the melting-point depression is much larger than the boiling-point elevation. Since each phase line has slope $-S$ (@eq-muequal2), shifting the liquid curve downward moves an intersection further when the two intersecting lines have similar slopes. Solid and liquid differ only by the modest entropy of fusion, whereas liquid and gas differ by the large entropy of vaporization. Using $\Delta H = T^*\Delta S$, we can rewrite both constants as $K = RMT^* / \Delta S$: for water, $\Delta_{\text{fus}}S = 22\;\text{J}\,\text{mol}^{-1}\,\text{K}^{-1}$ versus $\Delta_{\text{vap}}S = 109\;\text{J}\,\text{mol}^{-1}\,\text{K}^{-1}$, which is why $K_{\text{m}}$ is nearly four times larger than $K_{\text{b}}$.
+Notice from @Fig-FigSol2 how the depression of the melting point is much larger than the elevation of the boiling point. To understand why, we can recall that the slope of each line in @Fig-FigSol2 is $-S$ (@eq-muequal2). When we lower the liquid line, the new crossing point moves more if the two crossing lines have similar slopes, and less if their slopes are very different. The slopes of the liquid and the solid lines differ by the entropy of fusion, which is small, while the slopes of the liquid and gas lines differ by the entropy of vaporization, which is large. Mathematically, since $\Delta H = T^*\Delta S$ at the transition, we can rewrite the two constants as $K=RMT^*/\Delta S$, where $\Delta S$ is the entropy of the corresponding transition. For water, $\Delta_{\text{fus}}S=22\;\text{J}\,\text{mol}^{-1}\,\text{K}^{-1}$ and $\Delta_{\text{vap}}S=109\;\text{J}\,\text{mol}^{-1}\,\text{K}^{-1}$, which explains why $K_{\text{m}}$ is almost four times larger than $K_{\text{b}}$.
 
 ### Osmotic Pressure
 
-**Osmotic pressure** is the colligative property with the widest reach in biology and medicine. In the U-tube of @Fig-FigSol3, a solution and pure solvent are separated by a *semi-permeable* membrane that lets solvent molecules pass freely while blocking solute particles.
+The **osmotic pressure** is probably the most important colligative property for biology and medicine. Consider the apparatus in @Fig-FigSol3, where a solution and the pure solvent are separated by a *semi-permeable* (osmotic) membrane. This membrane is made of a material that lets the solvent molecules through, but blocks the solute ones.
 
 ![Osmotic pressure of a solution.](img/OEP_Figures.035.jpeg){#fig-FigSol3 fig-alt="U-shaped tube with a semi-permeable membrane at the bottom, before and after. Before: the left arm contains solution with solute particles, the right arm contains pure solvent, and the levels are equal under the same external pressure. After: solvent has moved into the left arm, whose level is higher by a height delta h, matching the osmotic pressure pi." width="80%"}
 
-Because the solvent has a lower chemical potential in the solution than in the pure state (@eq-collA), pure solvent spontaneously flows across the membrane into the solution. As the liquid column rises on the solution side, its hydrostatic pressure increases until the extra pressure—the osmotic pressure $\pi$—raises the solvent's chemical potential back to match that of the pure solvent at pressure $P$:
+Since the chemical potential of the solvent in the solution is lower than that of the pure solvent, @eq-collA, the solvent spontaneously flows from the pure side into the solution, across the membrane. As a consequence, the level of the solution rises, and its pressure increases. The flow stops when the extra pressure on the solution side raises the chemical potential of its solvent back to that of the pure solvent. This extra pressure, $\pi$, is called the osmotic pressure. We can calculate it step by step:
 
+1. **The equilibrium condition.** At equilibrium, the chemical potential of the pure solvent at pressure $P$ equals that of the solvent in the solution at pressure $P+\pi$:
 $$
 \mu_{\text{solvent}}^*(P) = \mu_{\text{solvent}}^*(P+\pi) + RT\ln x_{\text{solvent}}.
 $$ {#eq-coll8a}
-
-Since liquids are nearly incompressible, integrating $d\mu = \overline{V}dP$ (@eq-muequal1) across the pressure difference gives $\mu_{\text{solvent}}^*(P + \pi) - \mu_{\text{solvent}}^*(P) = \overline{V}\pi$, where $\overline{V}$ is the solvent's molar volume. Substituting this into @eq-coll8a yields:
-
+2. **The effect of pressure.** As we saw in @sec-GibbsFree, the chemical potential of a liquid increases with pressure as $d\mu=\overline{V}dP$, and, since liquids are essentially incompressible, $\mu_{\text{solvent}}^*(P+\pi)-\mu_{\text{solvent}}^*(P)=\overline{V}\pi$, where $\overline{V}$ is the molar volume of the solvent. Replacing into @eq-coll8a:
 $$
 \overline{V}\pi = -RT\ln x_{\text{solvent}}.
 $$ {#eq-coll8b}
-
-In a dilute solution, $-\ln x_{\text{solvent}} \approx x_{\text{solute}} \approx n_{\text{solute}} / n_{\text{solvent}}$ and $n_{\text{solvent}}\overline{V} \approx V$ (the total solution volume). Adding the van 't Hoff factor $i$ for dissociating solutes gives the **van 't Hoff equation**:
-
+3. **The dilute-solution approximation.** Using again $-\ln x_{\text{solvent}} \approx x_{\text{solute}} \approx n_{\text{solute}}/n_{\text{solvent}}$, and noticing that $n_{\text{solvent}}\overline{V}$ is essentially the volume of the solution, $V$:
 $$
 \pi = \frac{n_{\text{solute}}}{V}RT = i\,cRT,
 $$ {#eq-coll8}
+where $c$ is the molar concentration of the solute, and we have introduced again the van 't Hoff factor, $i$, to account for dissociation.
 
-where $c$ is the molar concentration of the solute.
-
-@Eq-coll8 has the exact algebraic form of the ideal gas law; Morse later improved its accuracy at higher concentrations by substituting molality for molarity.^[The Morse equation reads $\pi = i m R T$; for dilute aqueous solutions, molarity and molality are nearly identical because $1\;\text{kg}$ of water occupies roughly $1\;\text{L}$.] Osmotic pressures are surprisingly large: even a $0.10\;\text{mol/L}$ sugar solution at room temperature generates $\pi \approx 2.5\;\text{bar}$, enough to support a $25\;\text{m}$ column of water. Intravenous fluids must therefore be matched carefully to the osmotic pressure of blood—too dilute, and water rushes into red blood cells until they burst. Applying an external pressure greater than $\pi$ on the solution side reverses the flow, driving pure solvent back across the membrane; this *reverse osmosis* process is widely used to desalinate seawater.
+@Eq-coll8 was proposed by van 't Hoff, and it is remarkably similar to the ideal gas law. Morse later refined it by using the molality instead of the molar concentration, which gives better results at higher concentrations.^[The Morse equation reads $\pi = imRT$. For dilute aqueous solutions, molality and molarity are nearly equal, since 1 kg of water occupies about 1 L.] Osmotic pressures can be surprisingly large: a solution with $c=0.10\;\text{mol/L}$ of sugar at room temperature has $\pi \approx 2.5\;\text{bar}$, enough to push a column of water up by about 25 m. This is why intravenous fluids must have the same osmotic pressure as blood: if the solution were too dilute, water would flow into the red blood cells, making them swell and burst. If we apply to the solution side a pressure higher than $\pi$, we can reverse the flow and push pure solvent out of the solution. This process, called *reverse osmosis*, is widely used to obtain drinkable water from seawater.
 
 ## Solid–Liquid Phase Diagrams {#sec-eutectic}
 
-The same thermodynamic tools apply to equilibria between a liquid mixture and solid phases. A common case is two components that are completely miscible as liquids but completely immiscible as solids, so freezing always precipitates either pure solid $\mathrm{A}$ or pure solid $\mathrm{B}$—as in mixtures of naphthalene ($\mathrm{A}$, the compound in mothballs) and benzene ($\mathrm{B}$), shown in @fig-eutectic.
+So far, we have looked at the equilibrium between a liquid solution and its vapor. The same ideas apply to the equilibrium between a liquid solution and a solid. The simplest, and very common, case is that of two substances that mix completely as liquids, but do not mix at all as solids: when the liquid freezes, each solid that forms is pure $\mathrm{A}$ or pure $\mathrm{B}$. An example is the mixture of naphthalene ($\mathrm{A}$, the molecule of mothballs) and benzene ($\mathrm{B}$), whose $Tx_{\text{B}}$ diagram is reported in @fig-eutectic.
 
-Both curves in @fig-eutectic are simply melting-point depression curves extended across the whole composition range: adding $\mathrm{B}$ to pure $\mathrm{A}$ lowers the freezing point of $\mathrm{A}$, and adding $\mathrm{A}$ to pure $\mathrm{B}$ lowers the freezing point of $\mathrm{B}$. For an ideal liquid mixture, applying the same equilibrium and Gibbs–Helmholtz steps that led to @eq-coll4b—with $\Delta_{\text{fus}}H$ in place of $\Delta_{\text{vap}}H$ and without making any dilute-solution approximation—yields:
+The two curves in this diagram are something we already know: they are melting point depression curves. Starting from pure $\mathrm{A}$, adding $\mathrm{B}$ lowers the temperature at which solid $\mathrm{A}$ forms, exactly as a solute lowers the melting point of a solvent in the colligative properties section above. Starting from pure $\mathrm{B}$, adding $\mathrm{A}$ does the same to the melting point of $\mathrm{B}$. For an ideal solution, each curve is given by the same procedure that we used for the boiling point elevation, @eq-coll4b, with the enthalpy of fusion in place of the enthalpy of vaporization, and without the dilute-solution approximations:
 
 $$
 \ln x_{\text{A}} = \frac{\Delta_{\text{fus}}H_{\text{A}}}{R}\left(\frac{1}{T_{\text{m}}^{\text{A}}}-\frac{1}{T}\right) \qquad \qquad \ln x_{\text{B}} = \frac{\Delta_{\text{fus}}H_{\text{B}}}{R}\left(\frac{1}{T_{\text{m}}^{\text{B}}}-\frac{1}{T}\right).
 $$ {#eq-idealsolubility}
 
-Each equation gives the composition of the liquid in equilibrium with the corresponding pure solid at temperature $T$.^[@Eq-idealsolubility is also called the *ideal solubility* equation, since it predicts the maximum mole fraction of a solid that can dissolve in an ideal liquid solution at temperature $T$.]
+Each of these equations gives the composition of the liquid that is in equilibrium with the pure solid at temperature $T$.^[@Eq-idealsolubility is also called the *ideal solubility* equation, since it gives the maximum mole fraction of a solid that can dissolve in a liquid at temperature $T$, if the solution is ideal.]
 
 ![The temperature–composition phase diagram of naphthalene (A) and benzene (B) at 1 atm, computed with the ideal solubility equation. The two solids do not mix, and the two melting point curves meet at the eutectic point.](img/ch13_eutectic.png){#fig-eutectic fig-alt="Temperature versus mole fraction of benzene. A red curve falls from the melting point of naphthalene, about 80 degrees Celsius, at the left axis, and a short red curve falls from the melting point of benzene, about 5.5 degrees Celsius, at the right axis. They meet at the purple eutectic point, at about minus 3.6 degrees Celsius and x B of about 0.87, on a black horizontal line. Above the curves is the liquid; the gray regions below them are liquid plus solid A, on the left, and liquid plus solid B, a small region on the right; below the horizontal line is solid A plus solid B." width="70%"}
 
-Suppose we cool an equimolar liquid mixture ($x_{\text{B}} = 0.5$) along a vertical path in @fig-eutectic. The mixture stays completely liquid until it meets the left red curve at roughly $46\;^\circ\text{C}$—well below the $80\;^\circ\text{C}$ melting point of pure naphthalene—where crystals of *pure* naphthalene begin to precipitate. As naphthalene leaves the solution, the remaining liquid becomes progressively richer in benzene, so its freezing point drops further and the liquid composition slides down the red curve; at every temperature, a horizontal tie line connects pure solid $\mathrm{A}$ on the left axis to the liquid on the curve, and the lever rule (@eq-leverrule) gives the ratio of solid to liquid. Eventually the liquid reaches the intersection of the two curves at $-3.6\;^\circ\text{C}$ and $x_{\text{B}} = 0.87$, called the **eutectic point**, where liquid coexists with *both* pure solids. With $c = 2$ and $p = 3$, the phase rule gives $f = 1$, which is already used up by holding the pressure fixed at $1\;\text{atm}$; the temperature therefore stays locked at $-3.6\;^\circ\text{C}$ until all remaining liquid solidifies into a fine mixture of solid $\mathrm{A}$ and solid $\mathrm{B}$. Below the eutectic temperature, no liquid can exist at any composition.
+Let's use @fig-eutectic to follow a liquid with $x_{\text{B}}=0.5$ as we cool it:
 
-Because the eutectic temperature lies below the melting points of both pure constituents—the word comes from the Greek for "easily melted"—eutectic mixtures are prized wherever low melting points are needed. Tin–lead solder melts around $183\;^\circ\text{C}$, well below either pure tin or pure lead, and sodium chloride melts ice on roads down to roughly $-21\;^\circ\text{C}$, the eutectic temperature of the $\mathrm{H}_2\mathrm{O}\text{–}\mathrm{NaCl}$ system.
+1. **The first crystals.** Nothing happens until the liquid reaches the red curve, at about $46\;^\circ\text{C}$. At this temperature, crystals of *pure* naphthalene start to form. Notice that this is well below the melting point of pure naphthalene, $80\;^\circ\text{C}$: the benzene acts as a solute and depresses its melting point.
+2. **The liquid changes composition.** As naphthalene crystallizes, the remaining liquid becomes richer in benzene, and its freezing point drops further. The liquid slides down the red curve, while more and more solid naphthalene forms. At any temperature, the tie line connects pure solid $\mathrm{A}$ (on the left axis) to the liquid on the red curve, and the lever rule, @eq-leverrule, tells us how much of each we have.
+3. **The eutectic point.** The liquid reaches the point where the two curves meet, called the **eutectic point**, at about $-3.6\;^\circ\text{C}$ and $x_{\text{B}} = 0.87$. Here the liquid is in equilibrium with *both* solids. With three phases and two components, the phase rule leaves only one degree of freedom ($f=2-3+2=1$), which is used by the fixed pressure, so the temperature cannot change until all the liquid has frozen into a fine mixture of the two solids.
+4. **Below the eutectic temperature**, no liquid can exist at any composition.
+
+The eutectic temperature is the lowest temperature at which a liquid can exist in the mixture, lower than the melting points of both pure components. The word comes from the Greek for "easily melted," and eutectic mixtures are used exactly for this reason. Tin–lead solders melt at about $183\;^\circ\text{C}$, well below the melting points of tin and lead, and salt melts ice on roads because the water–sodium chloride mixture has a eutectic at about $-21\;^\circ\text{C}$: as long as the temperature is above it, salt and ice in contact turn into a liquid brine.
 
 ## Chapter Review {#sec-rev13}
 
@@ -395,7 +402,7 @@ Because the eutectic temperature lies below the melting points of both pure cons
 - **Fractional distillation** repeats evaporation and condensation (theoretical plates) to separate components, but cannot cross an azeotrope.
 - **Non-ideal solutions:** dilute solutes obey Henry's law ($P_i = k_{\text{H},i}x_i$), and deviations from Raoult's law are quantified by the activity ($a_i = \gamma_i x_i$).
 - **Colligative properties** (vapor pressure lowering, boiling point elevation, melting point depression, osmotic pressure) depend only on the number of solute particles because dissolving a solute lowers the solvent's chemical potential.
-- **Eutectics:** when two components are miscible as liquids but immiscible as solids, their melting-point curves meet at the eutectic point—the lowest temperature at which a liquid phase can exist.
+- **Eutectics:** when two components are miscible as liquids but immiscible as solids, their melting-point curves meet at the eutectic point, the lowest temperature at which a liquid phase can exist.
 
 ### Study Questions {#sec-quest13}
 

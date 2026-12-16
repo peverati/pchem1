@@ -6,9 +6,9 @@ aliases:
 
 # Calculation of Entropy and the Third Law of Thermodynamics {#sec-thirdlaw}
 
-Defining entropy as a state function and stating the second law only gets us so far—we also need to know how to actually calculate $\Delta S$. In this chapter, we work out entropy changes for the standard processes (heating, expansion, phase transitions) and for the surroundings, then introduce the third law of thermodynamics, which fixes an absolute zero for entropy and makes tabulated values possible. That gives us what we need to define standard states and calculate the entropy change of our first chemical reaction.
+In @sec-SecondLaw, we defined the entropy as a state function, and we found that the entropy of the universe increases in every spontaneous process. A definition, however, is not very useful until we know how to calculate it. In this chapter, we will learn how to calculate the entropy changes of the most common transformations (heating, expansions, and phase changes) and of the surroundings. We will then introduce the third law of thermodynamics, which fixes the zero of the entropy scale and allows us to tabulate absolute entropies. Finally, we will define the standard state, and we will use it to calculate the entropy change of our first chemical reaction.
 
-To use the second law as a test of spontaneity, we have to evaluate the entropy change of the entire universe. Splitting the universe into a system (`sys`) and its surroundings (`surr`), we must *always* add both contributions together:
+The second law can be used to infer the spontaneity of a process, as long as the entropy of the universe is considered. To do so, we need to remind ourselves that the universe can be divided into a system (`sys`) and its surroundings (`surr`). When we calculate the entropy of the universe as an indicator of spontaneity, we need to *always* add the changes in entropy of *both*:
 
 $$
 \Delta S^{\mathrm{universe}} = \Delta S^{\mathrm{sys}} + \Delta S^{\mathrm{surr}},
@@ -22,7 +22,7 @@ $$ {#eq-dsunivd}
 
 ## Calculation of $\Delta S^{\mathrm{sys}}$ {#sec-dssys}
 
-In principle, $\Delta S^{\mathrm{sys}}$ comes directly from @def-entropy integrated along a reversible path (@eq-dentropyint). In practice, because entropy is a state function, we don't need to integrate along the actual process at all: we can break any transformation into convenient elementary steps connecting the same initial and final states, such as:
+In general, $\Delta S^{\mathrm{sys}}$ can be calculated from its definition, @def-entropy, integrated along a reversible path, @eq-dentropyint. In practice, it is always convenient to keep in mind that entropy is a state function, and as such it does not depend on the path. For this reason, we can break every transformation into elementary steps, and calculate the entropy on any path that goes from the initial state to the final state, such as, for example:
 
 $$
 \begin{aligned}
@@ -34,7 +34,7 @@ P_i, T_i & \quad \xrightarrow{ \Delta_{\text{TOT}} S^{\text{sys}} } \quad P_f, T
 \end{aligned}
 $$ {#eq-entropycycle}
 
-where $\Delta_1 S^{\text{sys}}$ happens at constant $P$ and $\Delta_2 S^{\text{sys}}$ happens at constant $T$. The elementary steps we need mirror the exact same basic processes we used to calculate internal energy in @sec-energyint.
+with $\Delta_1 S^{\text{sys}}$ calculated at constant $P$, and $\Delta_2 S^{\text{sys}}$ at constant $T$. The most important elementary steps from which we can calculate the entropy resemble the prototypical processes for which we calculated the energy in @sec-energyint.
 
 ### Entropy in Isothermal Processes
 
@@ -47,7 +47,7 @@ $$
 \Delta S^{\mathrm{sys}} = nR \ln \frac{P_i}{P_f}.
 $$ {#eq-sigconsttP}
 
-- A phase change is another isothermal process, though it does not obey the ideal-gas formulas above (an ideal gas never liquefies). At constant pressure, the reversible heat of a phase transition is simply $\Delta H$, so for vaporization:
+- A phase change is a particular case of an isothermal process that does not follow the formulas introduced above, since an ideal gas never liquefies. The entropy associated with a phase change at constant pressure can be calculated from its definition, remembering that $Q_{\mathrm{REV}}= \Delta H$. For example, for vaporizations:
 
 $$
 \Delta_{\mathrm{vap}} S = \frac{\Delta_{\mathrm{vap}}H}{T_B},
@@ -55,7 +55,7 @@ $$ {#eq-spc}
 
 where $\Delta_{\mathrm{vap}}H$ is the enthalpy of vaporization and $T_B$ is the boiling temperature.
 
-Experimentally, many liquids turn out to have nearly the same entropy of vaporization:
+It is experimentally observed that the entropies of vaporization of many liquids have almost the same value of:
 
 $$
 \Delta_{\mathrm{vap}} S \approx 10.5 R,
@@ -68,7 +68,7 @@ or about 85–88 J/(mol K) in SI units. This empirical relation is called **Trou
 
 Calculate the standard entropy of vaporization of water knowing $\Delta_{\mathrm{vap}} H_{\mathrm{H}_2\mathrm{O}}^\standardstate = 44 \  \text{kJ/mol}$.^[The symbol $^\standardstate$ indicates a quantity at the standard pressure of $1\;\text{bar}$. We will define standard states precisely in @sec-firstreaction.]
 
-*Solution:* Using @eq-spc—and knowing that at $P^\standardstate = 1 \  \text{bar}$ water boils at $373\;\text{K}$—we obtain:
+*Solution:* Using @eq-spc, and knowing that at $P^\standardstate = 1 \  \text{bar}$ water boils at $373\;\text{K}$, we obtain:
 
 $$
 \Delta_{\mathrm{vap}} S_{\mathrm{H}_2\mathrm{O}}^\standardstate = \frac{44 \times 10^3 \text{J/mol}}{373 \ \text{K}} = 118 \  \text{J} \, \text{mol}^{-1} \, \text{K}^{-1}.
@@ -79,7 +79,7 @@ Water sits well above Trouton's 85–88 J/(mol K) range because of the strong hy
 
 ### Entropy in Adiabatic Processes
 
-Because no heat is exchanged in an adiabatic process ($đQ=0$), it is tempting to assume that $\Delta S^{\mathrm{sys}} = 0$ every time. That is true for a *reversible* adiabatic process, which is therefore also *isentropic* (constant entropy). For an *irreversible* adiabatic process, however, $\Delta S^{\mathrm{sys}} \neq 0$, because entropy is defined using the reversible heat only—not the actual irreversible heat. Computing $\Delta S^{\mathrm{sys}}$ for an irreversible adiabatic process takes extra work that we will skip for now; the distinction to keep in mind is:
+Since adiabatic processes happen without the exchange of heat, $đQ=0$, it would be tempting to think that $\Delta S^{\mathrm{sys}} = 0$ for every one of them. A *reversible* adiabatic process is in fact always at constant entropy (*isentropic*). However, an *irreversible* adiabatic transformation is usually associated with a change in entropy. To explain this fact, we need to recall that the definition of entropy includes the heat exchanged at reversible conditions only. Therefore, for irreversible adiabatic processes, $\Delta S^{\mathrm{sys}} \neq 0$. The calculation of the entropy change for an irreversible adiabatic transformation requires a substantial effort, and we will not cover it at this stage. The situation for adiabatic processes can be summarized as follows:
 
 $$
 \begin{aligned}
@@ -90,13 +90,13 @@ $$ {#eq-adiabaticent}
 
 ### Entropy in Isochoric Processes
 
-For a constant-volume process, we already have the heat $Q_V$ from @eq-Cvint1. Because $Q_V = \Delta U$ (@eq-dUqv) and internal energy is a state function, this expression works along any constant-volume path, reversible or not:
+We can calculate the heat exchanged in a process that happens at constant volume, $Q_V$, using @eq-Cvint1. Since the heat exchanged at those conditions equals the energy (@eq-dUqv), and the energy is a state function, we can use $Q_V$ regardless of the path (reversible or irreversible). The entropy associated with the process will then be:
 
 $$
 \Delta S^{\mathrm{sys}} = \int_i^f \frac{đQ_{\mathrm{REV}}}{T} = \int_i^f nC_V \frac{dT}{T}.
 $$ {#eq-sconstV1}
 
-Assuming $C_V$ stays constant over the temperature range of interest, integrating gives:
+which, assuming $C_V$ independent of temperature and solving the integral on the right-hand side, becomes:
 
 $$
 \Delta S^{\mathrm{sys}} \approx n C_V \ln \frac{T_f}{T_i}.
@@ -104,13 +104,13 @@ $$ {#eq-sconstV}
 
 ### Entropy in Isobaric Processes
 
-At constant pressure, $Q_P$ comes from @eq-Cpdef. Again, because $Q_P = \Delta H$ equals the change in a state function (enthalpy), we can plug it straight into the entropy integral:
+Similarly to the constant volume case, we can calculate the heat exchanged in a process that happens at constant pressure, $Q_P$, using @eq-Cpdef. Again, $Q_P$ equals the change in a state function (the enthalpy), and we can use it regardless of the path to calculate the entropy as:
 
 $$
 \Delta S^{\mathrm{sys}} = \int_i^f \frac{đQ_{\mathrm{REV}}}{T} = \int_i^f nC_P \frac{dT}{T},
 $$ {#eq-sconstP1}
 
-which, for constant $C_P$, integrates to:
+which, assuming $C_P$ independent of temperature and solving the integral on the right-hand side, becomes:
 
 $$
 \Delta S^{\mathrm{sys}} \approx n C_P \ln \frac{T_f}{T_i}.
@@ -118,7 +118,7 @@ $$ {#eq-sconstP}
 
 ## Calculation of $\Delta S^{\mathrm{surr}}$ {#sec-dssurr}
 
-Unlike the system, the surroundings do not need separate formulas for different processes. Their entropy change is always given by:
+While the entropy of the system has to be broken down into simple cases and calculated using the formulas introduced above, the entropy of the surroundings does not require such a complicated treatment, and it can always be calculated as:
 
 $$
 \Delta S^{\mathrm{surr}} = \frac{Q_{\text{surr}}}{T_{\text{surr}}}=\frac{-Q_{\text{sys}}}{T_{\text{surr}}},
@@ -130,7 +130,7 @@ $$
 d S^{\mathrm{surr}} = \frac{đQ_{\text{surr}}}{T_{\text{surr}}}=\frac{-đQ_{\text{sys}}}{T_{\text{surr}}},
 $$ {#eq-dssurrd}
 
-where $Q_{\text{surr}} = -Q_{\text{sys}}$ applies whether the process inside the system is reversible or irreversible. In effect, the surroundings always exchange heat reversibly. To see why, picture a beaker sitting on a lab bench, with the room around it acting as the immediate surroundings. Together, the beaker and the room are effectively isolated from the rest of the universe—and outside the immediate neighborhood of the beaker, the rest of the universe is so enormous that nothing happening in the beaker can disturb it.^[Even an extreme event on Earth—such as a nuclear detonation or a large meteorite impact—does not shift the average temperature of the universe by any measurable amount.] Because the room is vastly larger than the beaker, an exothermic reaction inside the beaker barely nudges the room's temperature. As far as our experiment is concerned, $T_{\text{surr}}$ stays constant, and the surroundings absorb or supply that heat reversibly.
+where the substitution $Q_{\text{surr}}=-Q_{\text{sys}}$ can be performed regardless of whether the transformation is reversible or not. In other words, the surroundings always absorb heat reversibly. To justify this statement, we need to restrict the analysis of the interaction between the system and the surroundings to just the vicinity of the system itself. Outside of a generally restricted region, the rest of the universe is so vast that it remains untouched by anything happening inside the system.^[Even if we think of the most energetic event that we could imagine happening here on Earth, such as the explosion of an atomic bomb or the hit of a meteorite from outer space, such an event will not modify the average temperature of the universe by the slightest degree.] To facilitate our comprehension, we might consider a system composed of a beaker on a workbench, and the room that the beaker is in as the immediate surroundings. To all effects, the beaker+room combination behaves as a system isolated from the rest of the universe. The room is obviously much larger than the beaker itself, and therefore an exothermic chemical reaction occurring in the beaker will not affect the overall temperature of the room substantially. When we study our reaction, $T_{\text{surr}}$ will be constant, and the transfer of heat from the reaction to the surroundings will happen at reversible conditions.
 
 ::: {#exm-supercooledEx}
 ## Freezing of supercooled water
@@ -180,7 +180,7 @@ Since the entropy of the universe increases, freezing is spontaneous at $-10\;°
 
 ## Clausius Theorem {#sec-spontS}
 
-Substituting @eq-dssurrd into @eq-dsunivd lets us rewrite the system's entropy change as:
+By replacing @eq-dssurrd into @eq-dsunivd, we can write the differential change in the entropy of the system as:
 
 $$
 d S^{\mathrm{sys}} = d S^{\mathrm{universe}} - d S^{\mathrm{surr}} = d S^{\mathrm{universe}} + \frac{đQ_{\text{sys}}}{T}.
@@ -202,43 +202,47 @@ d S^{\mathrm{sys}} < \frac{đQ_{\text{sys}}}{T} \qquad &\text{non-spontaneous, i
 \end{aligned}
 $$ {#eq-dssyscond}
 
-The Clausius theorem gives us a way to test spontaneity without calculating $\Delta S^{\mathrm{universe}}$ directly: @eq-dssyscrit7 involves only the system's entropy change, the heat crossing its boundary, and the temperature at which the transfer happens.^[When the system's temperature varies during the process, $T$ is simply the constant temperature of the immediate surroundings, $T_{\text{surr}}$, as discussed in @sec-dssurr.] When the system's entropy increases by more than $đQ_{\text{sys}}/T$, the process is spontaneous; when it increases by less, the process is non-spontaneous; and equality holds for reversible processes (or systems at equilibrium). Even so, measuring or computing these terms directly can still be awkward in practice. We will return to @eq-dssyscrit7 in @sec-Potentials to turn it into much more convenient criteria for spontaneity.
+The Clausius theorem provides a useful criterion to infer the spontaneity of a process, especially in cases where it's hard to calculate $\Delta S^{\mathrm{universe}}$. @Eq-dssyscrit7 requires knowledge of quantities that depend on the system exclusively, such as the difference in entropy, the amount of heat that crosses the boundaries, and the temperature at which the process happens.^[When the system's temperature varies during the process, $T$ is simply the constant temperature of the immediate surroundings, $T_{\text{surr}}$, as discussed in @sec-dssurr.] If a process produces more entropy than the amount of heat that crosses the boundaries divided by the absolute temperature, it will be spontaneous. Vice versa, if the entropy produced is smaller than the amount of heat crossing the boundaries divided by the absolute temperature, the process will be non-spontaneous. The equality holds for systems in equilibrium with their surroundings, or for reversible processes, since they happen through a series of equilibrium states. Measuring or calculating these quantities might not always be the simplest of calculations. We will return to the Clausius theorem in @sec-Potentials, when we seek more convenient indicators of spontaneity.
 
 ## The Third Law of Thermodynamics {#sec-thirdlawsect}
 
-So far we have only calculated entropy *differences*, $\Delta S$, much like we only ever calculate differences in internal energy and enthalpy (@sec-FirstLaw). For energy and enthalpy, absolute values are unmeasurable and never needed. Entropy is different: nature fixes a real, non-arbitrary zero for it through the third law of thermodynamics.
+So far, we have calculated only *changes* of the entropy, $\Delta S$, in the same way that we calculated only changes of the internal energy and of the enthalpy in @sec-FirstLaw. Thermodynamics, in general, gives us only differences, and we never need, nor know, the absolute value of the energy of a system. For the entropy, however, nature gives us a zero that is not arbitrary at all, thanks to the third law of thermodynamics.
 
-At the turn of the twentieth century, Walther Hermann Nernst (1864–1941) was investigating the thermodynamics of chemical reactions between solid crystals at lower and lower temperatures.^[Walther Nernst received the 1920 Nobel Prize in Chemistry for his work in thermochemistry.] Analyzing experimental data down toward $0\;\text{K}$, he noticed a consistent pattern: for every reaction involving pure crystalline solids, the entropy change $\Delta_{\text{rxn}}S$ grew smaller and smaller as the temperature dropped, approaching zero as $T \rightarrow 0$. In 1906, he proposed that this is a general law of nature—now called **Nernst's heat theorem**: the entropy change of any reaction between pure crystalline solids vanishes at absolute zero. If every reaction has $\Delta S = 0$ at $T=0$, all pure crystalline solids must share the same entropy at $0\;\text{K}$, so we can set that shared value to zero. Max Planck (1858–1947) made that choice explicit a few years later, giving us the modern statement:
+The third law has an interesting history. At the beginning of the twentieth century, Walther Hermann Nernst (1864–1941) was investigating reactions between solid crystals at lower and lower temperatures.^[Walther Nernst received the 1920 Nobel Prize in Chemistry for his work in thermochemistry.] Analyzing his experimental data down toward $0\;\text{K}$, he noticed a consistent pattern: for every reaction involving pure crystalline solids, the entropy change $\Delta_{\text{rxn}}S$ became smaller and smaller as the temperature decreased, approaching zero as $T \rightarrow 0$. In 1906, he proposed that this is always true, and the statement became known as **Nernst's heat theorem**: the entropy change of any reaction between pure crystalline solids goes to zero at absolute zero. If all reactions have $\Delta S = 0$ at $T=0$, then all pure crystalline solids must have the same entropy at $T=0$, and we can choose this common value as the zero of the scale. A few years later, Max Planck (1858–1947) made this choice explicit, and the statement took the form that we use today:
 
 ::: {#def-thirdlawdef}
 *Third Law of Thermodynamics:* The entropy of a perfectly ordered, pure, crystalline substance is zero at $T=0 \; \text{K}$.
 :::
 
-Boltzmann's equation (@eq-boltzmanneq) immediately explains both the zero and the word *perfect*. In a perfectly ordered crystal at $0\;\text{K}$, every atom sits in its exact lattice site in the lowest possible energy state. There is only one microscopic arrangement, so $\Omega = 1$ and $S = k_B \ln 1 = 0$.
+Why zero, and why only for a *perfect* crystal? The Boltzmann equation, @eq-boltzmanneq, gives us the answer. In a perfect crystal at absolute zero, every atom is at its place in the lattice, and the crystal is in its lowest energy state. There is only one way to arrange it, so $\Omega=1$ and $S = k_B \ln 1 = 0$.
 
-If a solid can freeze into multiple equally favorable arrangements, however, it retains a nonzero **residual entropy** even at $0\;\text{K}$. Carbon monoxide is the textbook example: the $\mathrm{CO}$ molecule is nearly symmetric, so inside the crystal each molecule can sit pointing either way ($\mathrm{CO}$ or $\mathrm{OC}$) at almost the same energy. Giving each of the $N_A$ molecules in one mole 2 choices yields $\Omega = 2^{N_A}$, so:
+If a crystal can freeze in more than one arrangement with the same energy, it keeps some entropy even at $0\;\text{K}$, which is called **residual entropy**. A classic example is carbon monoxide. The $\mathrm{CO}$ molecule is almost symmetric, so in the crystal each molecule can point either way, $\mathrm{CO}$ or $\mathrm{OC}$, with almost the same energy. If each of the $N_A$ molecules in one mole has 2 orientations, $\Omega = 2^{N_A}$, and:
 
 $$
 S_{\text{residual}} = k_B \ln 2^{N_A} = N_A k_B \ln 2 = R\ln 2 = 5.76\;\frac{\text{J}}{\text{mol K}},
 $$ {#eq-residualCO}
 
-which is close to the value measured experimentally for solid $\mathrm{CO}$. Water ice also has a residual entropy, because the hydrogen atoms around each oxygen can take multiple equivalent orientations. That is why the third law specifies a *perfectly ordered* crystal: in principle, if you could force the solid into a single unique arrangement, its residual entropy would disappear, even though doing so in the lab can be nearly impossible.
+which is close to the residual entropy measured for solid carbon monoxide. Ice has a residual entropy too, because the hydrogen atoms in the crystal can be arranged in many equivalent ways. This is why the definition specifies a *perfectly ordered* crystal: the residual entropy could be removed, at least in principle, by forcing the substance into a single perfect arrangement, a procedure that in practice can be extremely difficult.
 
-With $S = 0$ anchored at $0\;\text{K}$—much like absolute zero anchors the Kelvin temperature scale (@sec-ZerothLaw and @sec-ThermodynamicCycles)—we can measure *absolute* entropies for any substance, and those values are always positive. Combining the third law with the formulas in @sec-dssys, we simply track $S$ upward from $0\;\text{K}$, as shown for water in @fig-SvsTwater. Starting from zero, $S$ climbs smoothly as the solid warms ($\int \frac{C_P}{T}dT$), jumps vertically at the melting point by $\frac{\Delta_{\mathrm{fus}}H}{T_m}$, climbs again through the liquid phase, and makes a much larger jump at boiling by $\frac{\Delta_{\mathrm{vap}}H}{T_B}$ because gas molecules have far more available space than liquid molecules. In practice, chemists determine absolute entropies in exactly this way, by measuring $C_P(T)$ down to very low temperatures along with the enthalpies of fusion and vaporization.
+The third law sets an unambiguous zero of the entropy scale, similar to what happens with absolute zero in the temperature scale (@sec-ZerothLaw and @sec-ThermodynamicCycles). The absolute value of the entropy of every substance can then be calculated in reference to this zero, and absolute entropies are always positive. This is in stark contrast to the internal energy and the enthalpy, for which we cannot measure absolute values, and we must always resort to differences.
+
+How are absolute entropies measured? Putting together the third law with the entropy changes that we calculated in @sec-dssys, we can follow the absolute entropy of a substance from $0\;\text{K}$ up to any temperature, as in @fig-SvsTwater for water. The entropy starts from zero, increases smoothly while the solid is heated, as $\int \frac{C_P}{T}dT$, and jumps up at the melting point, by $\frac{\Delta_{\mathrm{fus}}H}{T_m}$. It then increases again through the liquid phase, and it jumps up once more at boiling, by $\frac{\Delta_{\mathrm{vap}}H}{T_B}$. The jump at boiling is by far the largest, since the gas has much more room for its molecules than the liquid. In the lab, the absolute entropy is obtained exactly this way, by measuring the heat capacity from temperatures as low as possible, together with the enthalpies of the phase transitions.
 
 ![Absolute entropy of water at 1 bar as a function of temperature, computed from approximate heat capacities of ice, liquid water, and vapor, and from the enthalpies of fusion and vaporization.](img/ch6_S_vs_T_water.png){#fig-SvsTwater fig-alt="Plot of the molar entropy of water against temperature from 0 to 450 kelvin. A blue curve for ice starts at zero entropy at 0 kelvin, marked in purple as the third law, and rises to about 44 joules per mole per kelvin at the melting temperature. A purple dotted vertical jump, labeled enthalpy of fusion over melting temperature, brings it to about 66. A green curve for liquid water rises to about 89 at the boiling temperature, where a much larger purple dotted jump, labeled enthalpy of vaporization over boiling temperature, brings it to about 198. A short red curve continues for the vapor." width="75%"}
 
-Two major low-temperature consequences follow from the third law. First, heat capacities must drop to zero as $T \rightarrow 0$. Since $S(T) = \int_0^T \frac{C_P}{T}\,dT$ (plus any phase-transition jumps) must stay finite, $C_P$ has to vanish fast enough near $T=0$ to keep the $1/T$ inside the integral from blowing up. Measurements bear this out: the heat capacity of crystalline solids drops toward zero at low temperatures roughly as $T^3$, which is why the ice curve flattens as it approaches the origin in @fig-SvsTwater.^[Peter Debye explained this $T^3$ scaling in 1912 using quantum mechanics.] Compare that with an ideal gas, whose constant $C_V = \frac{3}{2}R$ would violate this rule—not a real contradiction, since every real substance freezes into a solid long before reaching absolute zero.
+The third law has two important consequences at low temperatures. First, heat capacities vanish at absolute zero. The entropy at temperature $T$ is $S(T) = \int_0^T \frac{C_P}{T}\,dT$ (plus the jumps at the phase transitions). For this integral to give a finite value, $C_P$ must go to zero as $T \rightarrow 0$; otherwise, the $\frac{1}{T}$ in the integrand would make it infinite. Experiments confirm this: the heat capacity of crystals drops to zero at low temperatures, typically as $T^3$, as you can see from the way the curve of ice starts in @fig-SvsTwater.^[Peter Debye explained this $T^3$ behavior in 1912 using quantum mechanics.] This is very different from the ideal gas, whose $C_V = \frac{3}{2}R$ does not depend on temperature. The ideal gas, however, is not a good model near absolute zero, where every real substance is a solid.
 
-Second, absolute zero can never be reached in a finite number of steps—Nernst's *unattainability principle*. Most low-temperature cooling methods alternate two steps, sketched in @fig-unattainability. Starting at constant temperature, we change some external parameter $X$ that alters the substance's entropy (such as compressing a gas or switching on a magnetic field around a paramagnetic salt) while letting heat escape to a cold reservoir; this drops the system vertically from the upper blue curve to the lower red curve. Next, we insulate the substance and reverse $X$ adiabatically, holding $S$ constant so the system moves horizontally back to the blue curve at a lower temperature. Repeating these two steps walks the substance down a staircase toward $T = 0$.
+Second, absolute zero cannot be reached. This consequence, also due to Nernst, is often called the *unattainability principle*. Let's see why it follows from the third law. How do we cool something to very low temperatures? Many cooling methods work by alternating two steps, as in @fig-unattainability. First, at constant temperature, we change a parameter $X$ that affects the entropy of the substance, such as the pressure of a gas or the magnetic field applied to a magnetic salt, and we let the heat flow out into a cold reservoir. This lowers the entropy of the substance from the blue curve to the red curve. Then, we isolate the substance and change the parameter back adiabatically, so that the entropy stays constant. To keep the same entropy on the blue curve, the substance must move to a lower temperature. Repeating the two steps, we go down a staircase toward absolute zero.
 
 ![Cooling by alternating isothermal and adiabatic steps between two values of a parameter $X$ (schematic). Since the third law requires both entropy curves to reach $S=0$ at $T=0$, each step is smaller than the previous one, and absolute zero is approached but never reached.](img/ch6_unattainability.png){#fig-unattainability fig-alt="Plot of entropy against temperature with two curves that both start from the origin. The upper blue curve is labeled parameter X1 and the lower red curve parameter X2. A purple staircase starts at high temperature: a solid vertical segment labeled isothermal goes down from the blue curve to the red curve, then a dashed horizontal segment labeled adiabatic goes left at constant entropy back to the blue curve, at a lower temperature. The steps become smaller and smaller as they approach the origin, labeled both curves reach S equal to 0 at T equal to 0, third law." width="75%"}
 
-Because the third law forces both curves to meet at $S = 0$ when $T = 0$, the vertical gap between them pinches shut as the temperature gets lower. Every isothermal step removes less entropy than the one before, and every adiabatic step drops the temperature by less. Reaching $T = 0$ would take infinitely many steps. (If the two curves instead hit $T = 0$ at *different* entropies, a single horizontal adiabatic step could cross straight to absolute zero.) Even though labs have cooled small samples to less than a billionth of a kelvin, $0\;\text{K}$ itself remains out of reach as a physical limit, not just an engineering hurdle.
+Here is where the third law comes in. Since both curves must reach $S=0$ at $T=0$, they get closer and closer to each other as the temperature decreases. Each isothermal step lowers the entropy by less, and each adiabatic step lowers the temperature by less. The staircase gets finer and finer, and it would take an infinite number of steps to reach $T=0$. If the two curves ended at different entropies at $T=0$, a single adiabatic step from the lower curve could bring the substance all the way to absolute zero. The third law forbids this.
+
+This is a true limit of nature, not of our technology. Physicists have cooled small samples to below a billionth of a kelvin, but never to absolute zero, and the third law tells us that they never will. Notice the parallel with the second law: the second law says that no engine can convert all its heat into work, and the third law says that no refrigerator can extract all the heat from a system.
 
 ## Standard States and a First Chemical Reaction {#sec-firstreaction}
 
-Once we can measure absolute entropies, we can compile them into tables for everyday use—provided everyone agrees on the reference conditions. Because a substance's entropy depends on temperature (@fig-SvsTwater) and, for gases, strongly on pressure (@eq-sigconsttP), thermodynamic tables report properties in a shared reference state called the *standard state*:
+Since we can measure the absolute entropy of every substance, we can collect the values in tables and use them for any process that we like. To make such tables useful, however, everybody must agree on the conditions at which the values are reported. The entropy of a substance depends on its temperature, as in @fig-SvsTwater, and, for a gas, it also depends strongly on the pressure, as we saw in @eq-sigconsttP. For this reason, thermodynamic tables report the properties of each substance in a common reference state, called the *standard state*:
 
 ::: {#def-standardstate}
 *Standard State:* The standard state of a substance is its pure form at the standard pressure, $P^{\standardstate} = 1\;\text{bar}$. For a gas, it is the pure gas at $P^{\standardstate}$, assuming ideal gas behavior. For a liquid or a solid, it is the pure liquid or the pure solid at $P^{\standardstate}$.
@@ -246,11 +250,11 @@ Once we can measure absolute entropies, we can compile them into tables for ever
 
 Standard-state quantities carry the superscript $^\standardstate$, as in $S^\standardstate$. The standard pressure is $P^{\standardstate} = 100\;\text{kPa} = 1\;\text{bar}$.^[Before 1982, the standard pressure was $P^{\standardstate} = 1\;\text{atm}$. Since $1\;\text{atm} = 101.325\;\text{kPa}$, the two definitions differ by about 1%.] Note that the definition does *not* lock in a temperature: a standard state exists at any temperature, though most tables list values at $T = 298.15\;\text{K}$ (which we will often round to $298\;\text{K}$). Be careful not to confuse the standard state with STP ("standard temperature and pressure," $0\;°\text{C}$ and $1\;\text{atm}$) from general chemistry. For instance, the standard molar entropy of liquid water at $298\;\text{K}$ is $S^\standardstate_{\mathrm{H_2O}_{(l)}} = 70.0\;\frac{\text{J}}{\text{mol K}}$, right in line with the curve in @fig-SvsTwater. A larger table of standard entropies for inorganic and organic compounds is provided in @sec-appendix.
 
-With standard entropies in hand, we can analyze our first chemical reaction. Take a general reaction turning *reactants* into *products*:
+We now have everything that we need to look at our first chemical reaction. A chemical reaction transforms some substances, the *reactants*, into other substances, the *products*. We can write a general reaction as:
 
 $$ a\mathrm{A} + b\mathrm{B} \rightarrow c\mathrm{C} + d\mathrm{D}, $$ {#eq-genreaction}
 
-with stoichiometric coefficients $a, b, c, d$. For any state function, the reaction change equals products minus reactants, weighted by those coefficients. To write that sum cleanly without spelling out separate reactant and product terms every time, we attach a sign to each coefficient and call it the *stoichiometric number*, $\nu_i$:
+where $a,b,c,d$ are the stoichiometric coefficients of species $\mathrm{A,B,C,D}$. The change of a state function during a reaction is the value for the products minus the value for the reactants, each multiplied by its stoichiometric coefficient. To write this in a compact form, we give a sign to each coefficient, and we call the result the *stoichiometric number*, $\nu_i$:
 
 ::: {#def-nui}
 *Signs of the stoichiometric numbers:*
@@ -265,7 +269,7 @@ $$
 \Delta_{\text{rxn}} S^\standardstate = \sum_i \nu_i S_i^\standardstate = \underbrace{\left( cS^\standardstate_{\mathrm{C}}+dS^\standardstate_{\mathrm{D}} \right) }_{\text{products}} - \underbrace{\left( aS^\standardstate_{\mathrm{A}}+bS^\standardstate_{\mathrm{B}}\right)}_{\text{reactants}},
 $$ {#eq-thirdlaweq}
 
-where the sum runs over every species in the reaction, whether there are two reactants and two products or many more.
+where the sum runs over all reactants and products. Notice how @eq-thirdlaweq extends beyond reactions with two reactants and two products, and it can account for reactions with any number of reactants and products.
 
 ::: {#exm-NH3entropy}
 ## Entropy of the synthesis of ammonia
@@ -287,10 +291,10 @@ $$
 \end{aligned}
 $$
 
-The entropy of the system drops—which makes intuitive sense, because four gas molecules combine into just two, leaving far fewer microscopic arrangements in the same volume.
+The entropy of the system decreases. This makes sense, since four molecules of gas become two, and fewer molecules have fewer ways to arrange themselves in the same volume.
 :::
 
-That negative number does not mean nitrogen and hydrogen cannot react to form ammonia. Just like with supercooled water in @exm-supercooledEx, the system's entropy alone cannot decide spontaneity; we also have to include the surroundings. At constant temperature and pressure, the reaction exchanges heat with the surroundings, changing their entropy by $\Delta S^{\text{surr}} = -Q_{\text{sys}}/T$. Finding out how much heat a reaction releases or absorbs is the subject of *thermochemistry* in the next chapter—though keep in mind that even once we know whether a reaction is thermodynamically favored, thermodynamics still says nothing about how fast it will actually proceed.
+Does this negative result mean that nitrogen and hydrogen cannot form ammonia? Not at all. As we learned in @sec-dssurr, and as we saw for supercooled water in @exm-supercooledEx, the entropy of the system alone tells us *nothing* about spontaneity: we must also account for the surroundings. When the reaction happens at constant temperature and pressure, it exchanges heat with its surroundings, and their entropy changes by $\Delta S^{\text{surr}} = -Q_{\text{sys}}/T$. To decide whether ammonia forms, we need to know how much heat the reaction releases or absorbs. Calculating the heat of chemical reactions is the job of *thermochemistry*, the topic of the next chapter, where we will finally apply the laws of thermodynamics to chemistry. And even then, thermodynamics will tell us only *which way* the reaction goes, not *how fast*. These are two separate questions, and we will need both to understand chemistry.
 
 ## Chapter Review {#sec-rev6}
 

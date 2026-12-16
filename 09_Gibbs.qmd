@@ -5,23 +5,23 @@ aliases:
 
 # Gibbs Energy {#sec-GibbsFree}
 
-At constant temperature and pressure, a process is spontaneous when it lowers the Gibbs energy of the system (@sec-Potentials). Since almost all benchtop reactions and all biological processes take place under those exact conditions, the Gibbs energy is the single most useful potential in chemistry. Here we see how to calculate $\Delta_{\text{rxn}} G$ from tabulated data and how $G$ responds to changes in temperature, pressure, and composition—the three dependencies that underpin chemical equilibrium, phase diagrams, and solutions in the chapters ahead.
+In @sec-Potentials, we found that, at constant temperature and pressure, a process is spontaneous if it decreases the Gibbs energy of the system. In this chapter, we will concentrate on chemical processes that happen at these conditions.^[The majority of chemical reactions in a lab happen at those conditions, and all biological functions happen at those conditions as well.] We will learn how to calculate the Gibbs energy of a reaction from tabulated data, and how the Gibbs energy changes with temperature, pressure, and composition. These three dependencies will be the foundations of the next chapters on chemical equilibrium, phase equilibrium, and solutions.
 
 ## Gibbs Equation {#sec-gibbseqsec}
 
-Recall from @sec-Potentials that the Gibbs energy is defined as:
+Recalling from @sec-Potentials, the definition of $G$ is:
 
 $$
 G = U -TS +PV = H-TS.
 $$ {#eq-dgdeftot}
 
-Taking the differential at constant $T$ and $P$ gives:
+which, taking the differential at constant $T$ and $P$, becomes:
 
 $$
 dG = dH \; \overbrace{-SdT}^{=0} -TdS = dH -TdS.
 $$ {#eq-dgdeftot2}
 
-Integrating @eq-dgdeftot2 between the initial and final states of an isothermal, isobaric process yields the **Gibbs equation**:
+Integrating @eq-dgdeftot2 between the initial and final states of a process results in:
 
 $$
 \begin{aligned}
@@ -31,7 +31,7 @@ $$
 \end{aligned}
 $$ {#eq-gibbseq}
 
-By @Def-helmgibbsminimum, any process at constant $T$ and $P$ with $\Delta G < 0$ is spontaneous, reaching equilibrium at $\Delta G = 0$. Under standard conditions, we compute the standard Gibbs energy of reaction ($\Delta_{\text{rxn}} G^\standardstate$) from tabulated enthalpies of formation and standard entropies:
+which is the famous **Gibbs equation** for $\Delta G$. Using @Def-helmgibbsminimum, we can use $\Delta G$ to infer the spontaneity of a chemical process that happens at constant $T$ and $P$ using $\Delta G \leq 0$. If we set ourselves at standard conditions, we can calculate the standard Gibbs energy of reaction, $\Delta_{\text{rxn}} G^\standardstate$, for any reaction as:
 
 $$
 \begin{aligned}
@@ -41,9 +41,9 @@ $$
 \end{aligned}
 $$ {#eq-gibbseq2}
 
-where $\nu_i$ are the stoichiometric numbers from @sec-firstreaction and @sec-rxnenthalpy.^[Standard Gibbs energies of formation, $\Delta_{\text{f}} G^\standardstate$, are also tabulated directly alongside $\Delta_{\mathrm{f}} H^\standardstate$ and $S^\standardstate$ in @sec-appendix, making $\Delta_{\text{rxn}} G^\standardstate = \sum_i \nu_i \Delta_{\text{f}} G_i^\standardstate$ an even faster calculation when those values are available.]
+where $\Delta_{\mathrm{f}} H_i^\standardstate$ are the standard enthalpies of formation, $S_i^\standardstate$ are the standard entropies, and $\nu_i$ are the stoichiometric numbers for every species $i$ involved in the reaction. All these quantities are commonly available, and we have already discussed their usage in @sec-Thermochemistry and @sec-thirdlaw, respectively.^[It is not uncommon to see values of $\Delta_{\text{f}} G^\standardstate$ tabulated alongside $\Delta_{\mathrm{f}} H^\standardstate$ and $S^\standardstate$, which simplifies the calculation even further, since $\Delta_{\text{rxn}} G^\standardstate = \sum_i \nu_i \Delta_{\text{f}} G_i^\standardstate$. In fact, a comprehensive list of standard Gibbs energies of formation of inorganic and organic compounds is reported in the appendix of this book (@sec-appendix).]
 
-Because $\Delta G^\standardstate$ combines an enthalpy term and an entropy term, four sign combinations are possible:
+The following four options are possible for $\Delta G^\standardstate$ of a chemical reaction:
 
 | $\Delta G^\standardstate$ |      | $\Delta H^\standardstate$ | $\Delta S^\standardstate$ |                             Spontaneous?                             |
 |:-------------------------:|------|:-------------------------:|:-------------------------:|:--------------------------------------------------------------------:|
@@ -52,29 +52,29 @@ Because $\Delta G^\standardstate$ combines an enthalpy term and an entropy term,
 |            –/+            | *if* |             –             |             –             | *Depends on $T$:*  <br> $\scriptstyle{\text{spontaneous at low } T}$ |
 |            +/–            | *if* |             +             |             +             | *Depends on $T$:* <br> $\scriptstyle{\text{spontaneous at high } T}$ |
 
-In words:
+Or, in other words:
 
-- Exothermic reactions that increase entropy ($\Delta H^\standardstate < 0, \Delta S^\standardstate > 0$) are spontaneous at every temperature.
-- Endothermic reactions that decrease entropy ($\Delta H^\standardstate > 0, \Delta S^\standardstate < 0$) are never spontaneous.
-- When $\Delta H^\standardstate$ and $\Delta S^\standardstate$ share the same sign, temperature decides which term wins:
-    - Exothermic reactions that lower entropy ($\Delta H^\standardstate < 0, \Delta S^\standardstate < 0$) are spontaneous at low $T$.
-    - Endothermic reactions that raise entropy ($\Delta H^\standardstate > 0, \Delta S^\standardstate > 0$) are spontaneous at high $T$.
+- Exothermic reactions that increase the entropy are always spontaneous.
+- Endothermic reactions that reduce the entropy are always non-spontaneous.
+- For the other two cases, the spontaneity of the reaction depends on the temperature:
+    - Exothermic reactions that reduce the entropy are spontaneous at low $T$.
+    - Endothermic reactions that increase the entropy are spontaneous at high $T$.
 
-The synthesis of ammonia falls into the third row. At $298\;\text{K}$, $\Delta_{\text{rxn}} G^\standardstate = -91.8 - 298(-0.1981) = -32.8\;\text{kJ/mol}$, matching both our $-T\Delta S^{\text{universe}}$ calculation in @sec-rxnspont and the tabulated Gibbs energy of formation $2\Delta_{\mathrm{f}} G^\standardstate_{\mathrm{NH}_{3(g)}} = 2(-16.4)\;\text{kJ/mol}$. While spontaneous at room temperature, ammonia synthesis turns non-spontaneous at high temperature once the unfavorable $-T\Delta_{\text{rxn}} S^\standardstate$ term overtakes $\Delta_{\text{rxn}} H^\standardstate$. Treating $\Delta_{\text{rxn}} H^\standardstate$ and $\Delta_{\text{rxn}} S^\standardstate$ as roughly constant, the crossover ($\Delta_{\text{rxn}} G^\standardstate = 0$) occurs around $T = \frac{91.8\times 10^3}{198.1} \approx 463\;\text{K}$.
+The synthesis of ammonia is an example of the third case. Its standard Gibbs energy of reaction at $298\;\text{K}$ is $\Delta_{\text{rxn}} G^\standardstate = -91.8 - 298 \times (-0.1981) = -32.8\;\text{kJ/mol}$, the same number that we obtained from the entropy of the universe in @sec-rxnspont, and the same that we get from the tabulated Gibbs energy of formation of ammonia, $2\Delta_{\mathrm{f}} G^\standardstate_{\mathrm{NH}_{3(g)}} = 2(-16.4)\;\text{kJ/mol}$. The reaction is spontaneous at room temperature, but it becomes non-spontaneous at high temperature, where the $-T\Delta_{\text{rxn}}S^\standardstate$ term wins. If we assume that $\Delta_{\text{rxn}}H^\standardstate$ and $\Delta_{\text{rxn}}S^\standardstate$ do not depend on temperature, the switch happens where $\Delta_{\text{rxn}}G^\standardstate=0$, at $T = \frac{91.8\times 10^3}{198.1} \approx 463\;\text{K}$.
 
-@fig-dGvsT plots all four sign combinations as straight lines: as long as $\Delta H$ and $\Delta S$ stay nearly constant with temperature, $\Delta G = \Delta H - T\Delta S$ has y-intercept $\Delta H$ and slope $-\Delta S$. In the two temperature-dependent cases, the line crosses $\Delta G = 0$ at $T = \frac{\Delta H}{\Delta S}$, where the reaction switches direction.
+@fig-dGvsT shows the four cases as lines, since, if $\Delta H$ and $\Delta S$ do not depend much on the temperature, $\Delta G = \Delta H - T\Delta S$ is a straight line with intercept $\Delta H$ and slope $-\Delta S$. In the two cases where the spontaneity depends on the temperature, the line crosses $\Delta G=0$ at $T=\frac{\Delta H}{\Delta S}$, the temperature at which the reaction changes direction.
 
 ![Gibbs energy of reaction as a function of temperature for the four combinations of the signs of $\Delta H$ and $\Delta S$ (schematic). Reactions are spontaneous where $\Delta G<0$ (shaded region).](img/ch9_dG_vs_T.png){#fig-dGvsT fig-alt="Plot of delta G equal to delta H minus T delta S against temperature, with four straight lines. Orange: positive delta H and negative delta S, a line rising from a positive intercept, never spontaneous. Green: negative delta H and positive delta S, a line falling from a negative intercept, always spontaneous. Blue: negative delta H and negative delta S, a line rising from a negative intercept and crossing zero, spontaneous at low temperature. Red: positive delta H and positive delta S, a line falling from a positive intercept and crossing zero, spontaneous at high temperature. The red and blue lines cross zero at the same purple point, labeled T equals delta H over delta S. The region below zero is shaded green and labeled spontaneous." width="85%"}
 
-A quick way to guess the sign of $\Delta_{\text{rxn}} S$ without a table is to count the moles of *gas* on each side of the equation. Because gas molecules occupy a much larger volume than liquids or solids, gases have much larger entropies: reactions that generate more moles of gas usually have $\Delta_{\text{rxn}} S > 0$, while reactions that consume moles of gas—like methane combustion, $\mathrm{CH}_{4(g)} + 2\mathrm{O}_{2(g)} \rightarrow \mathrm{CO}_{2(g)} + 2\mathrm{H}_2\mathrm{O}_{(l)}$, which goes from 3 moles of gas to 1—usually have $\Delta_{\text{rxn}} S < 0$. When the total moles of gas do not change, you have to check the tabulated entropies.
+A simple criterion to estimate the sign of the entropy change of a reaction is to count the moles of *gas* among the reactants and the products. Gases have much larger entropies than liquids and solids, since their molecules can occupy a much larger volume. Therefore, if the reaction produces more moles of gas than it consumes, it will most likely increase the entropy. Vice versa, if the number of moles of gas decreases, the entropy will most likely decrease. For example, the combustion of methane, $\mathrm{CH}_{4(g)} + 2\mathrm{O}_{2(g)} \rightarrow \mathrm{CO}_{2(g)} + 2\mathrm{H}_2\mathrm{O}_{(l)}$, goes from 3 moles of gas to 1, and its entropy change is indeed negative. This criterion is only a rule of thumb: when the number of moles of gas does not change, we need the tabulated entropies to decide.
 
-As we found in @sec-thermpot, the natural variables of $G$ are temperature $T$, pressure $P$, and composition $\{n_i\}$, giving the total differential (@eq-dhagchem2):
+As we saw in @sec-thermpot, the natural variables of the Gibbs energy are the temperature, $T$, the pressure, $P$, and the chemical composition, as the number of moles $\{n_i\}$. The Gibbs energy can therefore be expressed using the total differential as (see also the last formula in @eq-dhagchem2):
 
 $$
 dG(T,P,\{n_i\}) = \mkern-18mu \underbrace{\left(\frac{\partial G}{\partial T} \right)_{P,\{n_i\}}}_{\text{temperature dependence}} \mkern-36mu dT + \underbrace{\left(\frac{\partial G}{\partial P} \right)_{T,\{n_i\}}}_{\text{pressure dependence}} \mkern-36mu dP + \sum_i \underbrace{\left(\frac{\partial G}{\partial n_i} \right)_{T,P,\{n_{j \neq i}\}}}_{\text{composition dependence}} \mkern-36mu dn_i.
 $$ {#eq-dgtotdiff}
 
-In the next three sections, we examine each of these three partial derivatives from @eq-dhagchem3 one by one.
+If we know the behavior of $G$ as we vary each of the three natural variables independently of the other two, we can reconstruct the total differential $dG$. Each of these terms is a coefficient in @eq-dgtotdiff, given in @eq-dhagchem3, and we will analyze them one at a time in the next three sections.
 
 ## Temperature Dependence of $\Delta G$
 
@@ -82,21 +82,21 @@ $$
 \left(\frac{\partial G}{\partial T} \right)_{P,\{n_i\}}=-S
 $$
 
-Start with the temperature coefficient. Because this derivative equals $-S$ and absolute entropy is always positive, $G$ always decreases as $T$ increases at constant $P$ and composition.
+Let's analyze the first coefficient, which gives the dependence of the Gibbs energy on temperature. Since this coefficient is equal to $-S$ and the entropy is always positive, $G$ must decrease when $T$ increases at constant $P$ and $\{n_i\}$, and vice versa.
 
-Substituting $-S = \left(\frac{\partial G}{\partial T}\right)_{P,\{n_i\}}$ into the Gibbs equation (@eq-gibbseq) gives:
+If we replace this coefficient for $-S$ in the Gibbs equation, @eq-gibbseq, we obtain:
 
 $$
 \Delta G = \Delta H + T \left(\frac{\partial \Delta G}{\partial T} \right)_{P,\{n_i\}}.
 $$ {#eq-dgconsttt}
 
-Since @eq-dgconsttt contains both $\Delta G$ and its temperature derivative, we can combine them into a single derivative by differentiating $\left(\frac{\Delta G}{T}\right)$ with the product rule:
+Since @eq-dgconsttt includes both $\Delta G$ and its partial derivative with respect to temperature, we need to rearrange it to include the temperature derivative only. To do so, we can start by evaluating the partial derivative of $\left( \frac{\Delta G}{T} \right)$ using the product rule:
 
 $$
 \left[ \frac{\partial\left( \frac{\Delta G}{T} \right)}{\partial T} \right]_{P,\{n_i\}} = \frac{1}{T} \left(\frac{\partial \Delta G}{\partial T}  \right)_{P,\{n_i\}} - \frac{1}{T^2}\Delta G.
 $$ {#eq-dgconsttt1}
 
-Substituting $\Delta G$ from @eq-dgconsttt into @eq-dgconsttt1 gives:
+which, replacing $\Delta G$ from @eq-dgconsttt into @eq-dgconsttt1, becomes:
 
 $$
 \begin{aligned}
@@ -105,7 +105,7 @@ $$
 \end{aligned}
 $$ {#eq-dgconsttt2}
 
-which cancels down to:
+which simplifies to:
 
 $$
 \begin{aligned}
@@ -113,7 +113,7 @@ $$
 \end{aligned}
 $$ {#eq-gibbshelm}
 
-@Eq-gibbshelm is the **Gibbs–Helmholtz equation**. Integrating it from $298\;\text{K}$ to any temperature $T$ (assuming $\Delta_{\text{rxn}} H^\standardstate$ stays roughly constant over that range) lets us find $\Delta_{\text{rxn}} G^\standardstate(T)$ directly from standard $298\;\text{K}$ tables:
+@Eq-gibbshelm is known as the **Gibbs–Helmholtz equation**, and it is useful in its integrated form to calculate the Gibbs energy of a chemical reaction at any temperature $T$ by knowing just the standard Gibbs energies of formation and the standard enthalpies of formation of the individual species, which are usually reported at $T=298\;\text{K}$. Assuming that $\Delta_{\text{rxn}} H^\standardstate$ does not change much in the temperature range, the integration is performed as follows:
 
 $$
 \begin{aligned}
@@ -121,7 +121,7 @@ $$
 \end{aligned}
 $$ {#eq-gibbshelmIbase}
 
-or, written in terms of tabulated formation values:
+giving the integrated Gibbs–Helmholtz equation:
 
 $$
 \frac{\Delta_{\text{rxn}} G^\standardstate(T)}{T} =  \frac{\sum_i \nu_i \Delta_{\text{f}} G_i^\standardstate}{298 \;\text{K}} + \sum_i \nu_i \Delta_{\text{f}} H_i^\standardstate \left( \frac{1}{T} -\frac{1}{298 \;\text{K}} \right).
@@ -133,13 +133,13 @@ $$
 \left(\frac{\partial G}{\partial P} \right)_{T,\{n_i\}}=V
 $$
 
-Next, look at how $G$ varies with pressure at constant temperature and composition. From @eq-dgdef2:
+We can now turn our attention to the second coefficient, which gives how the Gibbs energy changes when the pressure changes. To do this, we put the system at constant $T$ and $\{n_i\}$, and then we consider infinitesimal variations of $G$. From @eq-dgdef2:
 
 $$
 dG = VdP -SdT +\sum_i\mu_i dn_i \quad \xrightarrow{\text{constant}\; T,\{n_i\}} \quad dG = VdP.
 $$ {#eq-dgconsttp}
 
-To integrate @eq-dgconsttp from an initial pressure $P_i$ to a final pressure $P_f$ for an ideal gas, we substitute $V = \frac{nRT}{P}$:
+To study changes of $G$ for macroscopic changes in $P$, we can integrate @eq-dgconsttp between initial and final pressures. Considering an ideal gas, $V = \frac{nRT}{P}$, and we obtain:
 
 $$
 \begin{aligned}
@@ -148,25 +148,25 @@ $$
 \end{aligned}
 $$ {#eq-dgconsttpintegral1}
 
-Setting $P_i = P^\standardstate = 1 \, \text{bar}$, @eq-dgconsttpintegral1 becomes:
+If we take $P_i = P^\standardstate = 1 \, \text{bar}$, we can rewrite @eq-dgconsttpintegral1 as:
 
 $$
 G = G^\standardstate + nRT \ln \frac{P_f}{P^\standardstate},
 $$ {#eq-dgconsttpintegral2}
 
-which adjusts standard Gibbs energies of formation to any pressure $P_f$:
+which is useful to convert standard Gibbs energies of formation to pressures different from standard pressure, using:
 
 $$
 \Delta_{\text{f}} G = \Delta_{\text{f}} G^\standardstate + nRT \ln \frac{P_f}{\underbrace{P^\standardstate}_{=1 \; \text{bar}}} = \Delta_{\text{f}} G^\standardstate + nRT \ln P_f.
 $$ {#eq-dgconsttpintegral2b}
 
-For liquids and solids, the molar volume $V$ is nearly constant (condensed phases are practically incompressible), so @eq-dgconsttp integrates simply to:
+For liquids and solids, $V$ is essentially independent of $P$ (liquids and solids are practically incompressible), and @eq-dgconsttp can be integrated as:
 
 $$
 \Delta G = \int_i^f VdP = V \int_i^f dP = V \Delta P.
 $$ {#eq-dgconsttpintegral3}
 
-@Fig-gdeppfig contrasts @eq-dgconsttpintegral1 and @eq-dgconsttpintegral3 for gaseous and liquid ethanol: because a gas has a much larger molar volume than a liquid, its Gibbs energy climbs steeply with pressure while the liquid's stays almost flat.
+The plots in @Fig-gdeppfig show the remarkable difference in the behaviors of $\Delta_{\text{f}} G$ for a gas and for a liquid, as obtained from @eq-dgconsttpintegral1 and @eq-dgconsttpintegral3. Since a gas has a much larger molar volume than a liquid, its Gibbs energy increases steeply with pressure, while that of the liquid stays almost flat.
 
 ![Pressure dependence of the Gibbs energy of formation of liquid and gaseous ethanol at T = 310 K. The curves cross at the vapor pressure of liquid ethanol at this temperature, which is 0.15 bar.](img/ch9_G_vs_P_ethanol.png){#fig-gdeppfig fig-alt="Gibbs energy of formation of 1 mol of ethanol at 310 K versus pressure from 0 to 10 bar. The liquid line is almost flat at about minus 174 kJ per mol. The gas curve rises steeply at low pressure and then more slowly, crossing the liquid line at the vapor pressure, 0.15 bar. Below that pressure the gas has the lower Gibbs energy, and above it the liquid does." width="75%"}
 
@@ -176,75 +176,75 @@ $$
 \left(\frac{\partial G}{\partial n_i} \right)_{T,P}=\mu_i
 $$
 
-Finally, the composition derivative gives the chemical potential $\mu_i$ at constant $T$ and $P$. To see what $\mu_i$ represents, start with a pure substance and build up a sample by adding infinitesimal amounts $dn$ at constant $T$ and $P$. Since each added bit is identical to what is already there, every increment changes $G$ by the same proportion, $dG = \mu^* dn$, where $\mu^*$ denotes the chemical potential of the pure substance. That means $\mu^*$ is intensive: it depends on $T$ and $P$, not on the size of the sample. Because $G$ is extensive ($G = 0$ when $n = 0$), integrating from $0$ to $n$ gives:
+The third and final coefficient gives the chemical potential as the dependence of $G$ on the chemical composition at constant $T$ and $P$. To understand what the chemical potential means, let's consider a pure substance, and let's imagine building a sample of it by adding small amounts, $dn$, one after the other, at constant $T$ and $P$. Each small amount that we add is identical to what is already in the sample. Therefore, each of them changes the Gibbs energy by the same amount, $dG=\mu^* dn$, where $\mu^*$ indicates the chemical potential of the pure substance. In other words, $\mu^*$ is an intensive property: it depends on $T$ and $P$, but not on how much substance we have. Since the Gibbs energy is extensive, when there is no substance there is also no Gibbs energy. We can then integrate from an empty sample ($n=0$, $G=0$) to a sample with $n$ moles and Gibbs energy $G$:
 
 $$
 \int_0^G d G = \int_0^n \mu^* dn,
 $$ {#eq-dgconstn}
 
-and pulling the constant $\mu^*$ out of the integral yields:
+and since $\mu^*$ does not depend on the number of moles, we can take it out of the integral:
 
 $$
 \int_0^G d G = \mu^* \int_0^n dn \quad \rightarrow \quad G = \mu^* n \quad \rightarrow \quad \mu^* = \frac{G}{n}.
 $$ {#eq-dgconstn1}
 
-For a pure substance, then, the chemical potential is simply its molar Gibbs energy.
+which gives a straightforward interpretation of the chemical potential of a pure substance as the molar Gibbs energy.
 
-Once we move to a mixture, $\mu_i$ is no longer just $G/n$, because molecules of species $i$ now interact with neighboring molecules of other kinds. Instead, $\mu_i = \left(\frac{\partial G}{\partial n_i}\right)_{T,P,n_{j\neq i}}$ is a *partial molar quantity*:
+In a mixture, the chemical potential of a component is no longer simply $G/n$, since its molecules are surrounded by molecules of other kinds. The derivative $\mu_i = \left(\frac{\partial G}{\partial n_i}\right)_{T,P,n_{j\neq i}}$ is an example of a *partial molar quantity*:
 
 ::: {#def-partialmolar}
 The *partial molar quantity* of component $i$, $\overline{X}_i = \left(\frac{\partial X}{\partial n_i}\right)_{T,P,n_{j\neq i}}$, is the change in the extensive property $X$ per mole of $i$ added to a mixture, at constant temperature, pressure, and amounts of all the other components.
 :::
 
-Volume makes this concrete: adding 1 mol of water ($18\;\text{cm}^3$) to a large volume of pure water increases the total volume by $18\;\text{cm}^3$, whereas adding that same mole of water to a large volume of ethanol increases the volume by only about $14\;\text{cm}^3$, because water and ethanol pack together more tightly. Partial molar quantities therefore depend on composition, and the chemical potential is the partial molar Gibbs energy, $\mu_i = \overline{G}_i$.
+The most intuitive example is the volume. Adding 1 mol of water ($18\;\text{cm}^3$) to a large amount of pure water increases the volume by $18\;\text{cm}^3$, but adding it to a large amount of ethanol increases the volume by only about $14\;\text{cm}^3$, because the water molecules pack tightly around the ethanol molecules. Partial molar quantities depend on the composition of the mixture. The chemical potential is the partial molar Gibbs energy, $\mu_i = \overline{G}_i$.
 
-Building a mixture by adding all components together at fixed composition extends @eq-dgconstn1 to:
+Repeating the argument of @eq-dgconstn for a mixture built by adding all the components at once, at constant composition, gives:
 
 $$
 G = \sum_i n_i \mu_i.
 $$ {#eq-Gsumnmu}
 
-Differentiating @eq-Gsumnmu gives $dG = \sum_i \mu_i dn_i + \sum_i n_i d\mu_i$. Comparing this with $dG = \sum_i \mu_i dn_i$ at constant $T$ and $P$ (@eq-dhagchem2) shows that the extra sum must vanish:
+Differentiating @eq-Gsumnmu gives $dG = \sum_i \mu_i dn_i + \sum_i n_i d\mu_i$, and at constant $T$ and $P$, @eq-dhagchem2 gives $dG = \sum_i \mu_i dn_i$. The two expressions agree only if:
 
 $$
 \sum_i n_i d\mu_i = 0 \qquad \text{(constant } T, P\text{)},
 $$ {#eq-gibbsduhem}
 
-which is the **Gibbs–Duhem equation**. It tells us that the chemical potentials in a mixture cannot vary independently: in a two-component mixture, $d\mu_{\text{B}} = -\frac{n_{\text{A}}}{n_{\text{B}}} d\mu_{\text{A}}$, so raising the chemical potential of one component forces the other down.
+which is the **Gibbs–Duhem equation**. It tells us that the chemical potentials of the components of a mixture cannot change independently. For a binary mixture, $d\mu_{\text{B}} = -\frac{n_{\text{A}}}{n_{\text{B}}} d\mu_{\text{A}}$: if the chemical potential of one component increases, the other one must decrease.
 
-Let's apply these ideas to gases, starting with a pure ideal gas brought from $P_i = P^\standardstate$ to $P_f = P$ at constant $T$ (@eq-dgconsttpintegral2):
+Let's now apply these ideas to gases. We can start from @eq-dgconsttpintegral2 and write for a pure ideal gas that is brought from $P_i=P^\standardstate$ to $P_f=P$ at constant $T$:
 
 $$
 G - G^\standardstate = nRT \ln \frac{P}{P^\standardstate}.
 $$ {#eq-dgconstn2}
 
-Dividing both sides by $n$ gives:
+dividing both sides by $n$, we obtain:
 
 $$
 \frac{G}{n} - \frac{G^\standardstate}{n} = RT \ln \frac{P}{P^\standardstate},
 $$ {#eq-dgconstn3}
 
-which, using $\mu^* = G/n$ and $P^\standardstate = 1\;\text{bar}$, becomes:
+which, for a pure substance at $P^\standardstate = 1 \;\text{bar}$, becomes:
 
 $$
 \mu^* - \mu^\standardstate = RT \ln P.
 $$ {#eq-dgconstn4}
 
-Strictly speaking, the argument inside the logarithm is the dimensionless ratio $P/P^\standardstate$; since $P^\standardstate = 1\;\text{bar}$, we drop the denominator for cleaner notation whenever $P$ is expressed in bar.
+Notice that, while we use the pressure of the gas inside the logarithm in @eq-dgconstn4, the quantity is formally divided by the standard pressure $P^\standardstate = 1 \;\text{bar}$, and therefore it is a dimensionless quantity, as it should be. For simplicity of notation, however, we will omit the division by $P^\standardstate$ in the remainder of this textbook, especially wherever it does not create confusion.
 
-Now consider a mixture of ideal gases, and ask how the chemical potential of gas $i$ inside the mixture ($\mu_i^{\text{mixture}}$) compares with its chemical potential as a pure gas at the same total pressure ($\mu_i^*$). In an ideal-gas mixture, each gas behaves as if it occupied the container alone at its partial pressure $P_i$, so @eq-dgconstn4 becomes:
+Let's now consider a mixture of ideal gases, and let's try to find out whether the chemical potential of a gas inside the mixture, $\mu_i^{\text{mixture}}$, is the same as its chemical potential outside the mixture as a pure gas at the same total pressure, $\mu_i^*$. In an ideal mixture, each gas behaves as if it were alone in the container, at its partial pressure $P_i$. We can then use @eq-dgconstn4 and replace the pressure $P$ with the partial pressure $P_i$:
 
 $$
 \mu_i^{\text{mixture}} = \mu_i^\standardstate + RT \ln P_i.
 $$ {#eq-dgconstn5}
 
-By **Dalton's Law**, the partial pressure $P_i$ is related to the total pressure $P$ through the gas-phase mole fraction $y_i = \frac{n_i}{n_{\text{TOT}}}$:
+where the partial pressure $P_i$ can be obtained from the simple relation that is known as **Dalton's Law**:
 
 $$
 P_i = y_i P.
 $$ {#eq-daltonlaw}
 
-Substituting @eq-daltonlaw into @eq-dgconstn5 gives:
+with $y_i$ being the concentration of gas $i$ measured as a mole fraction in the gas phase, $y_i=\frac{n_i}{n_{\text{TOT}}} < 1$. Replacing @eq-daltonlaw into @eq-dgconstn5, we obtain:
 
 $$
 \begin{aligned}
@@ -253,25 +253,25 @@ $$
 \end{aligned}
 $$ {#eq-dgconstn6}
 
-which simplifies to:
+which then reduces to the following equation:
 
 $$
 \mu_i^{\text{mixture}} = \mu_i^* + RT \ln y_i.
 $$ {#eq-dgconstn7}
 
-Because $y_i < 1$ in any mixture, $\ln y_i < 0$, so:
+Analyzing @eq-dgconstn7, we can immediately see that, since $y_i < 1$:
 
 $$
 \mu_i^{\text{mixture}} < \mu_i^*.
 $$ {#eq-dgconstn8}
 
-Every gas has a lower chemical potential in a mixture than in its pure state at the same pressure. Consequently, if we start with separate pure ideal gases and allow them to mix at constant $T$ and $P$, the Gibbs energy change is:
+or, in other words, the chemical potential of a substance in the mixture is always lower than the chemical potential of the pure substance. If we consider a process where we start from two separate pure ideal gases and finish with a mixture of the two, we can calculate the change in Gibbs energy due to the mixing process with:
 
 $$
 \Delta_{\text{mixing}} G = \sum n_i \left( \mu_i^{\text{mixture}} - \mu_i^* \right) < 0,
 $$ {#eq-dgconstn9}
 
-meaning ideal gases always mix spontaneously under any conditions.
+or, in other words, the process is spontaneous under all circumstances, and pure ideal gases will always mix.
 
 ## Chapter Review {#sec-rev9}
 

@@ -5,11 +5,11 @@ aliases:
 
 # Thermodynamic Potentials {#sec-Potentials}
 
-Using the entropy of the universe to test spontaneity (@sec-SecondLaw and @sec-thirdlaw) works in principle, as we saw for the synthesis of ammonia in @sec-rxnspont, yet it is awkward in practice because we always have to track the surroundings alongside the system. Chemists would much rather have a criterion written purely in terms of the system, tailored to the variables we actually control in the lab—such as constant temperature and pressure. At the end of @sec-Thermochemistry, we already saw a hint of this: at constant $T$ and $P$, the system-only combination $\Delta H - T\Delta S$ determines whether a reaction is spontaneous (@eq-TdSuniv). Here we put that idea on solid footing by combining the first and second laws and using a neat mathematical trick to build a family of state functions—the *thermodynamic potentials*—starting with the Gibbs energy, which will stay with us for the rest of the book.
+In @sec-SecondLaw and @sec-thirdlaw, we learned that the entropy of the universe tells us whether a process is spontaneous, and in @sec-rxnspont we used it to show that the synthesis of ammonia is spontaneous. This criterion is general, but it is not very practical: to use it, we always need to calculate what happens to the surroundings, in addition to what happens to the system. Chemists would much rather have a criterion that depends only on the system, and that works at the conditions that we can easily control in a lab, such as constant temperature and constant pressure. At the end of @sec-Thermochemistry, we already found a hint: for a reaction at constant $T$ and $P$, the combination $\Delta H - T\Delta S$ of the system alone tells us whether the reaction is spontaneous (@eq-TdSuniv). In this chapter, we will build such criteria. We will start by combining the first and second laws into a single equation, and we will then use a simple mathematical trick to define new state functions, called *thermodynamic potentials*, each tailored to a specific set of experimental conditions. One of them, the Gibbs energy, will be the protagonist of the rest of this book.
 
 ## Fundamental Equation of Thermodynamics {#sec-fundeq}
 
-Let's bring together the first and second laws for a reversible process in a closed system, using the first law for $dU$ and the definition of entropy for $đQ_{\mathrm{REV}}$:
+Let's summarize some of the results from the first and second law of thermodynamics that we have seen so far. For reversible processes in closed systems, the first law gives us the change in internal energy, and the definition of entropy gives us the reversible heat:
 
 $$
 \begin{aligned}
@@ -20,21 +20,21 @@ $$
 \end{aligned}
 $$ {#eq-dunv}
 
-@Eq-dunv is called the **fundamental equation of thermodynamics** because it merges the first and second laws into a single expression. Although we derived it assuming a reversible path, look closely at the variables that appear in it: $U$, $T$, $S$, $P$, and $V$ are all state functions. Because changes in state functions do not depend on the path, @eq-dunv holds for irreversible processes just as well as reversible ones. Still, @eq-dunv is restricted to closed systems of fixed composition, which limits its usefulness in chemistry whenever reactions change the amounts of the species present.
+@Eq-dunv is called the **fundamental equation of thermodynamics** since it combines the first and the second laws. Even though we started the derivation above by restricting to reversible transformations only, if we look carefully at @eq-dunv, we notice that it exclusively involves state functions ($U$, $T$, $S$, $P$, and $V$). Since state functions do not care about the path, the relation between their changes must be the same for any path, and it applies to both reversible and irreversible processes. The fundamental equation, however, remains constrained to closed systems. This fact restricts its utility for chemistry, since when a chemical reaction happens, the amounts of the chemical species change.
 
-At the end of the 19^th^ century, Josiah Willard Gibbs (1839–1903) extended the fundamental equation to open systems and reacting mixtures by introducing the chemical potential:
+At the end of the 19^th^ century, Josiah Willard Gibbs (1839–1903) proposed an important addition to the fundamental equation to account for changes in composition. Gibbs was able to do so by introducing a new quantity that he called the chemical potential:
 
 ::: {#def-chemicalpot}
 The *chemical potential* is the amount of energy absorbed or released due to a change of the particle number of a given chemical species.
 :::
 
-Denoted $\mu_i$ for species $i$, the chemical potential enters the fundamental equation as:
+The chemical potential of species $i$ is usually abbreviated as $\mu_i$, and it enters the fundamental equation of thermodynamics as:
 
 $$
 dU = TdS-PdV+\sum_i\mu_i dn_i,
 $$ {#eq-dunv2}
 
-where $dn_i$ is the infinitesimal change in moles of species $i$ and the sum runs over every species in the system. Physically, $\mu_i$ measures how much the system's energy changes when we add an infinitesimal amount of species $i$ while holding $S$, $V$, and all other mole numbers fixed. In the chapters ahead, we will see that $\mu_i$ acts as an "escaping tendency": matter spontaneously moves from regions of high chemical potential to regions of low chemical potential, much like heat flows from high temperature to low temperature.
+where $dn_i$ is the differential change in the number of moles of substance $i$, and the summation extends over all chemical species in the system. In words, $\mu_i$ tells us by how much the energy of the system changes when we add a tiny amount of species $i$, while keeping $S$, $V$, and everything else fixed. As we will see in the next chapters, it measures the "escaping tendency" of a species: matter spontaneously moves from where its chemical potential is high to where it is low, just like heat moves from high to low temperature.
 
 From @eq-dunv2, the internal energy is naturally a function of entropy $S$, volume $V$, and the numbers of moles $\{n_i\}$.^[We put the mole numbers in curly brackets to indicate that there may be several species, $n_1, n_2, \dots$] Writing $U(S,V,\{n_i\})$, we call $S$, $V$, and $\{n_i\}$ the **natural variables** of $U$. In the machine picture from @sec-SystemVariables, these natural variables are the knobs that control $U$: once we know how they change, we know how $U$ changes (@fig-machineU).
 
@@ -42,9 +42,9 @@ From @eq-dunv2, the internal energy is naturally a function of entropy $S$, volu
 
 ## Thermodynamic Potentials {#sec-thermpot}
 
-Those natural variables create a practical headache in the lab. While volume and composition are straightforward to control, there is no "entropy-meter" and no dial to hold entropy constant during an experiment. What we *can* easily control are temperature (with a water bath or thermostat) and pressure (by leaving a flask open to the air). What we really want, then, are state functions whose natural variables are $T$ and $P$ rather than $S$ and $V$.
+The natural variables of the internal energy have a practical problem. While the volume and the number of moles are easy to control, nobody has ever built an "entropy-meter," and we have no knob to set the entropy of a system in the lab. The knobs that we *can* easily turn are the temperature (with a thermostat or a water bath) and the pressure (by leaving the beaker open to the atmosphere). We would like, therefore, to define new state functions whose natural variables include $T$ and $P$ instead of $S$ and $V$.
 
-We can construct them using a mathematical tool called a **Legendre transformation**. Look at the terms in @eq-dunv2: the variables come in multiplied pairs, $T$ with $S$ in $TdS$ and $-P$ with $V$ in $-PdV$. These pairs are called *conjugate variables*—one intensive ($T$ and $-P$), one extensive ($S$ and $V$), with their product carrying units of energy.^[You can think of the intensive variable as a generalized thermodynamic "force" and the extensive variable as its conjugate "displacement," much like force times displacement gives mechanical work.] Suppose we subtract the product $TS$ from $U$ and take the differential. By the product rule, $d(TS) = TdS + SdT$, so:
+There is a simple trick to do this, called a **Legendre transformation**. Look at @eq-dunv2: the variables appear in pairs, multiplied together, as $T$ and $S$ in $TdS$, and $-P$ and $V$ in $-PdV$. These pairs are called *conjugate variables*. In each pair, one variable is intensive ($T$ and $-P$), the other one is extensive ($S$ and $V$), and their product has the units of an energy.^[The intensive variable can be thought of as a thermodynamic "force," and the extensive one as the corresponding "displacement," similarly to how a force times a displacement gives a work in classical mechanics.] Now, let's subtract the product $TS$ from $U$ and take the differential. Using the product rule, $d(TS)=TdS+SdT$, and therefore:
 
 $$
 \begin{aligned}
@@ -53,11 +53,11 @@ d(U-TS) &= \underbrace{TdS-PdV+\sum_i\mu_i dn_i}_{dU} - TdS - SdT \\
 \end{aligned}
 $$ {#eq-legendretrick}
 
-Notice what happened: $TdS$ canceled out and was replaced by $-SdT$. The new function $U - TS$ has $T$ as a natural variable instead of $S$—we swapped an uncontrollable knob for one we can set directly. That is the essence of a Legendre transformation: to trade a natural variable for its conjugate partner, subtract their product from the original function. In our machine picture, each Legendre transformation swaps one knob for its partner (@fig-legendremachines), generating new state functions called **thermodynamic potentials**.^[Even though both terms appear in this chapter, be careful never to confuse *thermodynamic potentials*—energy-like state functions such as $H$, $A$, and $G$—with the *chemical potential* $\mu_i$, which measures how energy changes with composition.]
+The term $TdS$ has disappeared, and it has been replaced by $-SdT$. The new function, $U-TS$, has $T$ as a natural variable instead of $S$: we have swapped a knob that we cannot turn for one that we can. This is all there is to a Legendre transformation: to replace a natural variable with its conjugate partner, we subtract the product of the two from the original function. In the language of our machines, a Legendre transformation swaps one knob for its partner, as summarized in @fig-legendremachines. The new functions obtained this way are called **thermodynamic potentials**.^[Even if we introduced both concepts in the same chapter, it is important to never confuse the *thermodynamic potentials*, which are energy functions such as $H$, $A$, and $G$, with the *chemical potential*, $\mu_i$, which describes how the energy changes with the composition.]
 
 ![The Legendre transformations as knob swaps. Starting from the internal energy, whose knobs are $S$, $V$, and $\{n_i\}$, we obtain the enthalpy by swapping the volume knob for the pressure knob, the Helmholtz energy by swapping the entropy knob for the temperature knob, and the Gibbs energy by swapping both. The knob of each variable has the same color in all the figures of this chapter.](img/ch8_legendre_machines.png){#fig-legendremachines fig-alt="Diagram with the internal energy machine on the left, with knobs S, V, and n i, and three purple arrows going to three machines on the right. The top arrow, labeled H equals U plus P V, swap V for P, goes to the enthalpy machine with knobs S, P, and n i. The middle arrow, labeled A equals U minus T S, swap S for T, goes to the Helmholtz energy machine with knobs T, V, and n i. The bottom arrow, labeled G equals U minus T S plus P V, swap both, goes to the Gibbs energy machine with knobs T, P, and n i. Each variable has its own knob color." width="85%"}
 
-Without naming it at the time, we already performed a Legendre transformation in @sec-enthalpy when we defined enthalpy. Subtracting the product of the conjugate pair $-P$ and $V$ from $U$ gives $U - (-P)V = U + PV = H$ (@eq-enthalpydef). Differentiating and substituting @eq-dunv2 for $dU$ yields:
+We have already used this trick, without saying it, when we defined the enthalpy in @sec-enthalpy. If we take the internal energy and subtract the product of the conjugate variables $-P$ and $V$, we obtain $U-(-P)V=U+PV=H$, as in @eq-enthalpydef. Taking the differential of this definition and using the fundamental equation, @eq-dunv2, to replace $dU$, we obtain:
 
 $$
 dH = dU +VdP +PdV,
@@ -70,15 +70,15 @@ dH & = TdS -PdV +\sum_i\mu_i dn_i +VdP +PdV  \\
 \end{aligned}
 $$ {#eq-dhdef2}
 
-which is the fundamental equation for enthalpy, showing that its natural variables are $S$, $P$, and $\{n_i\}$.
+which is the fundamental equation for enthalpy. The natural variables of the enthalpy are $S$, $P$, and $\{n_i\}$. The Legendre transformation has allowed us to go from $U(S,V,\{n_i\})$ to $H(S,P,\{n_i\})$ by replacing the dependence on the extensive variable, $V$, with an intensive one, $P$.
 
-The function we just formed in @eq-legendretrick by swapping $S$ for $T$ is the **Helmholtz energy**, $A$, named after Hermann Ludwig Ferdinand von Helmholtz (1821–1894):
+The function that we have obtained in @eq-legendretrick, where we replaced the entropy with the temperature, is called the **Helmholtz energy**, $A$, after Hermann Ludwig Ferdinand von Helmholtz (1821–1894):
 
 $$
 A = U -TS,
 $$ {#eq-dadef1}
 
-with fundamental equation:
+and its fundamental equation is:
 
 $$
 \begin{aligned}
@@ -89,13 +89,13 @@ $$ {#eq-dadef2}
 
 Its natural variables are $T$, $V$, and $\{n_i\}$.
 
-Finally, we can apply both Legendre transformations at once to replace both $S$ and $V$ with $T$ and $P$. This defines the **Gibbs energy**, $G$, named after Willard Gibbs:
+Finally, we can perform both Legendre transformations at once, to replace both the entropy and the volume with their intensive partners. In that case, we define a new function called the **Gibbs energy**, $G$, after Willard Gibbs himself:
 
 $$
 G = U -TS +PV = H-TS.
 $$ {#eq-dgdef1}
 
-Differentiating and using @eq-dunv2 gives its fundamental equation:
+which, taking again the differential and using @eq-dunv2, becomes:
 
 $$
 \begin{aligned}
@@ -105,9 +105,9 @@ dG &= dU -SdT -TdS +VdP +PdV = dH -SdT -TdS\\
 \end{aligned}
 $$ {#eq-dgdef2}
 
-Its natural variables are $T$, $P$, and $\{n_i\}$—the exact knobs we control in an open benchtop beaker.
+The natural variables of the Gibbs energy are temperature, pressure, and number of moles: exactly the knobs that we control when we run a reaction in an open beaker.
 
-@tbl-potentials summarizes all four thermodynamic potentials. Because a Legendre transformation simply repackages the same underlying relationship in different variables, no information is lost; each potential is simply matched to a different set of experimental constraints. Internal energy $U$ is natural for an isolated, rigid vessel; enthalpy $H$ for constant-pressure heat flow (@sec-Thermochemistry); Helmholtz energy $A$ for processes at constant $T$ and $V$ (such as reactions in a sealed rigid reactor); and Gibbs energy $G$ for processes at constant $T$ and $P$ (most benchtop chemistry and virtually all biochemistry). Just as a ball in classical mechanics rolls downhill toward a minimum in potential energy, a system held at constant $T$ and $V$ evolves spontaneously toward a minimum in $A$, and one held at constant $T$ and $P$ evolves toward a minimum in $G$.^[For the mathematically inclined, a handy visual mnemonic for all four thermodynamic potentials and their derivatives is the [thermodynamic square](https://en.wikipedia.org/wiki/Thermodynamic_square).]
+A summary of the four thermodynamic potentials is given in @tbl-potentials. Let's look at what this table tells us. First, each potential is suited to different conditions, and we should use the one whose natural variables are the ones that we keep constant in our experiment. The internal energy is natural for an isolated, rigid container. The enthalpy is natural for heat exchanged at constant pressure, as we saw in @sec-Thermochemistry. The Helmholtz energy is natural for processes at constant temperature and volume, such as reactions in a sealed rigid vessel. The Gibbs energy is natural for processes at constant temperature and pressure, which is the case for most chemical reactions in the lab and for all the processes in living organisms. Second, no information is lost: a Legendre transformation does not throw away anything, and the four potentials contain exactly the same information, written in terms of different variables. Third, the thermodynamic potentials are the analog of the potential energy in classical mechanics. A ball rolls downhill, and it stops at the bottom, where its potential energy is at a minimum. As we will show in the next section, a system at constant $T$ and $V$ evolves spontaneously towards the minimum of $A$, and a system at constant $T$ and $P$ evolves towards the minimum of $G$.^[For the mathematically inclined, an entertaining method to summarize the same thermodynamic potentials is the [thermodynamic square](https://en.wikipedia.org/wiki/Thermodynamic_square).]
 
 | Potential | Symbol | Fundamental Equation | Natural Var. |
 |:---|:---:|:---|:---:|
@@ -120,13 +120,13 @@ Its natural variables are $T$, $P$, and $\{n_i\}$—the exact knobs we control i
 
 ## Gibbs and Helmholtz Energies {#sec-freeenergies}
 
-Because $H(S,P,\{n_i\})$, $A(T,V,\{n_i\})$, and $G(T,P,\{n_i\})$ carry the exact same information as $U(S,V,\{n_i\})$ expressed in different natural variables, each one becomes useful under its own experimental conditions. In chemistry, we want to isolate the composition term $\sum_i \mu_i dn_i$ by holding the remaining natural variables constant. For internal energy, that requires constant $S$ and $V$:
+The Legendre transformation procedure translates all information contained in the original function to the new one. Therefore, $H(S,P,\{n_i\})$, $A(T,V,\{n_i\})$, and $G(T,P,\{n_i\})$ all contain the same information that is in $U(S,V,\{n_i\})$. However, the new functions depend on different natural variables, and they are useful at different conditions. For example, when we want to study chemical changes, we are interested in the term $\sum_i\mu_i dn_i$ that appears in each thermodynamic potential. To do so, we need to isolate the chemical term by keeping all other natural variables constant. For the internal energy, changes in the chemical term correspond to changes at constant $S$ and constant $V$:
 
 $$
 dU(S,V,\{n_i\}) = \sum_i\mu_i dn_i \quad \text{if} \quad dS=dV=0.
 $$ {#eq-duchem}
 
-For the other three potentials, the corresponding conditions are:
+Similarly:
 
 $$
 \begin{aligned}
@@ -136,17 +136,17 @@ dG(T,P,\{n_i\}) = \sum_i\mu_i dn_i \quad \text{if} \quad dT=dP=0.
 \end{aligned}
 $$ {#eq-dhagchem}
 
-The last two lines are the workhorses of chemistry, since reactions usually take place at constant temperature and either constant volume^[For example, industrial reactions carried out in sealed reactors.] or constant pressure^[For example, standard reactions in an open laboratory flask.]—neither of which asks us to hold entropy constant. Let's now show that $A$ and $G$ give us the system-only spontaneity tests we set out to find.
+The latter two cases are particularly interesting, since most of chemistry happens at constant temperature and either constant volume^[For example, several industrial processes in sealed reactors.] or constant pressure.^[For example, most processes in a chemistry lab.] Neither of them requires the entropy to be constant, which we could not control anyway. We will now show that $A$ and $G$ also give us what we were looking for at the beginning of this chapter: criteria for spontaneity that depend only on the system.
 
-Suppose the system and its surroundings share a fixed temperature $T$. We work out both cases in parallel—constant $T, V$ on the left, and constant $T, P$ on the right—in three steps.
+We fix the temperature from the start, so that the system and its surroundings are always at the same temperature, $T$, and we treat the two cases side by side: constant $T$ and $V$ on the left, and constant $T$ and $P$ on the right. The derivation takes three steps.
 
-**Step 1: the second law.** Start with the Clausius theorem (@eq-dssyscrit7), which states the second law using only system variables. Multiplying through by the constant temperature $T$ (and dropping the `sys` superscript) gives the same inequality for both cases:
+**Step 1: the second law.** The Clausius theorem, @eq-dssyscrit7, contains the second law written in terms of the system only. Multiplying both sides by the constant temperature $T$, and dropping the `sys` notation, it becomes the same for both cases:
 
 $$
 d S^{\mathrm{sys}} \geq \frac{đQ}{T} \quad \longrightarrow \quad TdS \geq đQ.
 $$ {#eq-dssyscrit}
 
-**Step 2: the heat.** At constant volume, no expansion work is done, so $đQ_V = dU$ (@eq-dUqv). At constant pressure, $đQ_P = dH$ (@eq-dh2). Substituting the heat into @eq-dssyscrit and moving all terms to the left side gives:
+**Step 2: the heat.** At constant volume, no expansion work is done, and the heat equals the change of the internal energy, $đQ_V=dU$ (@eq-dUqv). At constant pressure, the heat equals the change of the enthalpy, $đQ_P=dH$ (@eq-dh2). Replacing the heat in @eq-dssyscrit, and moving everything to one side:
 
 $$
 \begin{aligned}
@@ -158,7 +158,7 @@ dU - TdS & \leq 0           & &        & dH - TdS & \leq 0
 \end{aligned}
 $$ {#eq-dadgder1}
 
-**Step 3: the potentials.** Differentiating $A = U - TS$ (@eq-dadef1) and $G = H - TS$ (@eq-dgdef1) at constant temperature ($SdT = 0$) gives:
+**Step 3: the potentials.** Taking the differentials of the definitions of $A$ and $G$, @eq-dadef1 and @eq-dgdef1, at constant temperature ($SdT=0$):
 
 $$
 \begin{aligned}
@@ -166,7 +166,7 @@ $$
 \end{aligned}
 $$ {#eq-dadgder3}
 
-Comparing @eq-dadgder3 with the bottom line of @eq-dadgder1 gives our spontaneity criteria immediately:
+The right-hand sides of @eq-dadgder3 are exactly the left-hand sides of the last line of @eq-dadgder1. Therefore:
 
 $$
 \begin{aligned}
@@ -174,7 +174,7 @@ $$
 \end{aligned}
 $$ {#eq-dadgcond}
 
-Notice that both inequalities involve only properties of the system: the entropy change of the surroundings is already folded in through the heat exchanged with the system. We can state both results as follows (@fig-agfig):
+These are the conditions on $dA$ and $dG$ for inferring the spontaneity of a process. Notice how they contain only properties of the system: the entropy change of the surroundings is hidden inside them, through the heat that the system exchanges. They can be summarized as follows (@fig-agfig):
 
 ::: {#def-helmgibbsminimum}
 $\;$
@@ -187,7 +187,7 @@ $\;$
 
 ## Maxwell Relations {#sec-maxwell}
 
-Look back at the four fundamental equations we derived in @sec-thermpot:
+Let's consider the fundamental equations for the thermodynamic potentials that we have derived in @sec-thermpot:
 
 $$
 \begin{aligned}
@@ -198,7 +198,7 @@ dG(T,P,\{n_i\}) &= -S dT + V dP + \sum_i \mu_i dn_i\;.
 \end{aligned}
 $$ {#eq-dhagchem1}
 
-Because each potential is written in terms of its natural variables, we can also expand each differential using the general total-differential formula (@eq-totdiff), where every coefficient is a partial derivative:
+Since we know the natural variables of each potential, we can also write the same differentials using the general formula for the total differential, @eq-totdiff. Each coefficient in front of $dS$, $dV$, $dT$, $dP$, or $dn_i$ is a partial derivative of the potential:
 
 $$
 \begin{aligned}
@@ -209,7 +209,7 @@ dG &= \underbrace{\left(\frac{\partial G}{\partial T} \right)_{P,\{n_i\}}}_{-S} 
 \end{aligned}
 $$ {#eq-dhagchem2}
 
-Matching @eq-dhagchem1 and @eq-dhagchem2 term by term—for example, the coefficient of $dS$ in $dU$ is $T$ in the first set and $\left(\frac{\partial U}{\partial S}\right)_{V,\{n_i\}}$ in the second—gives exact partial-derivative expressions for $T$, $P$, $V$, $S$, and $\mu_i$:
+Comparing @eq-dhagchem1 and @eq-dhagchem2 term by term, we can read off what each partial derivative is equal to. For example, the coefficient of $dS$ in $dU$ is $T$ in the first equation and $\left(\frac{\partial U}{\partial S}\right)_{V,\{n_i\}}$ in the second one, so these two quantities must be equal. In this way, we obtain the following new definitions:
 
 $$
 \begin{aligned}
@@ -224,7 +224,7 @@ $$
 \end{aligned}
 $$ {#eq-dhagchem3}
 
-Now, because $T$, $P$, $V$, and $S$ are first partial derivatives of state functions, we can differentiate each of them a second time with respect to the other natural variable. By Schwarz's theorem (@sec-SystemVariables), the order of differentiation does not matter for a state function, so the two mixed second partial derivatives of each potential must be equal:
+Since $T$, $P$, $V$, and $S$ are now defined as first partial derivatives of a thermodynamic potential, we can take a second partial derivative with respect to the other natural variable. As we saw in @sec-SystemVariables, Schwarz's theorem guarantees that, for a state function, the order in which we take the two derivatives does not matter. Therefore, the two mixed second derivatives of each potential must be equal, which gives the following relations:
 
 $$
 \begin{aligned}
@@ -235,28 +235,28 @@ $$
 \end{aligned}
 $$ {#eq-maxrelf}
 
-These identities are known as **Maxwell relations**,^[Maxwell relations should not be confused with Maxwell's equations of electromagnetism.] and they are remarkably useful in the lab because they connect hard-to-measure derivatives of entropy (with respect to volume or pressure) to straightforward derivatives of $P$, $V$, and $T$.
+The relations in @eq-maxrelf are called **Maxwell relations**,^[Maxwell relations should not be confused with the Maxwell equations of electromagnetism.] and are useful in experimental settings to relate quantities that are hard to measure with others that are more intuitive. Their real power is that they let us calculate how the entropy changes with pressure or volume, which we cannot measure directly, from how $P$, $V$, and $T$ are related, which we can measure easily.
 
-Take the third Maxwell relation as an example: $\left(\frac{\partial S}{\partial V}\right)_{T} = \left(\frac{\partial P}{\partial T}\right)_{V}$. For an ideal gas, $P = \frac{nRT}{V}$, so $\left(\frac{\partial P}{\partial T}\right)_{V} = \frac{nR}{V}$. That immediately gives $dS = \frac{nR}{V}dV$ at constant temperature, and integrating from $V_i$ to $V_f$ yields:
+Let's see an example. The third Maxwell relation tells us that $\left(\frac{\partial S}{\partial V}\right)_{T} = \left(\frac{\partial P}{\partial T}\right)_{V}$. For an ideal gas, $P=\frac{nRT}{V}$, and the right-hand side is easy to calculate: $\left(\frac{\partial P}{\partial T}\right)_{V}=\frac{nR}{V}$. Therefore, $dS=\frac{nR}{V}dV$ at constant temperature, and integrating between $V_i$ and $V_f$:
 
 $$
 \Delta S = nR \ln \frac{V_f}{V_i} \qquad \text{(constant } T\text{)},
 $$ {#eq-maxwellidealgas}
 
-recovering @eq-sigconsttV purely from the ideal gas law, without needing to construct a reversible heat path.
+which is exactly the result that we obtained in @eq-sigconsttV, using the heat exchanged along a reversible path. With the Maxwell relation, we obtained it without ever thinking about heat, starting only from the ideal gas law.
 
 ::: {#exm-maxwellEx}
 ## Deriving a Maxwell relation
 
 Derive the last Maxwell relation in @eq-maxrelf.
 
-*Solution:* Start from the expressions for $V$ and $-S$ as first partial derivatives of $G$:
+*Solution:* We can start our derivation from the definitions of $V$ and $-S$ as partial derivatives of $G$:
 
 $$
 V = \left(\frac{\partial G}{\partial P} \right)_{T,\{n_i\}} \qquad \text{and:} \qquad -S = \left(\frac{\partial G}{\partial T} \right)_{P,\{n_i\}},
 $$
 
-and differentiate each one with respect to the other variable:
+and then take a second partial derivative of each quantity with respect to the other variable:
 
 $$
 \begin{aligned}
@@ -266,7 +266,7 @@ $$
 \end{aligned}
 $$
 
-Because $G$ is a state function, Schwarz's theorem guarantees that its mixed second partial derivatives are equal:
+These two derivatives are mixed second partial derivatives of $G$ with respect to $T$ and $P$, and therefore, according to Schwarz's theorem, they are equal to each other:
 
 $$
 \begin{aligned}
@@ -279,7 +279,7 @@ $$
 \end{aligned}
 $$
 
-which is the last Maxwell relation in @eq-maxrelf. This identity is particularly handy because it lets us determine $\left(\frac{\partial S}{\partial P} \right)_{T,\{n_i\}}$—which cannot be measured directly—from $\left(\frac{\partial V}{\partial T} \right)_{P,\{n_i\}}$, which is simply the substance's isobaric thermal expansion.
+which is the last of Maxwell relations, as defined in @eq-maxrelf. This relation is particularly useful because it connects the quantity $\left(\frac{\partial S}{\partial P} \right)_{T,\{n_i\}}$, which is impossible to measure in a lab, with the quantity $\left(\frac{\partial V}{\partial T} \right)_{P,\{n_i\}}$, which is easier to measure from an experiment that determines the isobaric thermal expansion of the substance.
 :::
 
 ## Chapter Review {#sec-rev8}

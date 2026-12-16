@@ -5,29 +5,29 @@ aliases:
 
 # Chemical Equilibrium {#sec-ChemicalEquilibrium}
 
-At constant temperature and pressure, a spontaneous process lowers the Gibbs energy of the system (@sec-GibbsFree). Most chemical reactions, however, do not run all the way to pure products; instead, they settle at an intermediate mixture of reactants and products called **chemical equilibrium**. Here we show how the minimum of the Gibbs energy fixes that equilibrium composition, leading directly to the equilibrium constant from general chemistry, and we derive how temperature and pressure shift the balance—putting Le Chatelier's principle into quantitative form.
+In @sec-GibbsFree, we learned that the Gibbs energy decreases during a spontaneous process at constant temperature and pressure, and we found how it depends on the composition of a mixture. In this chapter, we will apply these results to chemical reactions. Most reactions do not go all the way to products: they stop at a mixture of reactants and products, the **chemical equilibrium**. We will see that the composition of this mixture is set by the minimum of the Gibbs energy, which leads us to the equilibrium constant that you know from general chemistry. We will then study how the equilibrium constant changes with temperature and pressure, which gives a mathematical form to Le Chatelier's principle.
 
 ## Reaction Quotient and Equilibrium Constant
 
-Consider a general reaction taking place at constant $T$ and $P$:
+Let's consider a prototypical reaction at constant $T,P$:
 
 $$
 a\mathrm{A} + b\mathrm{B} \rightarrow c\mathrm{C} + d\mathrm{D}.
 $$ {#eq-reaction4}
 
-Its reaction Gibbs energy is the difference between the Gibbs energies of products and reactants:
+The Gibbs energy of the reaction is defined as:
 
 $$
 \Delta_{\text{rxn}} G = G_{\text{products}} - G_{\text{reactants}} = G^{\text{C}} + G^{\text{D}} - G^{\text{A}}-G^{\text{B}},
 $$ {#eq-chemeq1}
 
-which, written in terms of the chemical potentials $\mu_i$ (per mole of reaction as written), is:
+and replacing the absolute Gibbs energies with the chemical potentials $\mu_i$, we obtain:
 
 $$
 \Delta_{\text{rxn}} G = c \mu_{\text{C}} + d \mu_{\text{D}} - a \mu_{\text{A}}- b\mu_{\text{B}}.
 $$ {#eq-chemeq2}
 
-If all four species are ideal gases, we can substitute @eq-dgconstn5 for each chemical potential in the reacting mixture:
+Assuming the reaction is happening in the gas phase, we can then use @eq-dgconstn5 to replace the chemical potentials with their value in the reaction mixture, as:
 
 $$
 \begin{aligned}
@@ -36,84 +36,84 @@ $$
 \end{aligned}
 $$ {#eq-chemeq3}
 
-Grouping the partial pressures into the **reaction quotient** $Q_P$:^[Because @eq-dgconstn4 defines each pressure relative to $P^\standardstate = 1\;\text{bar}$, every partial pressure inside $Q_P$ is really $P_i/P^\standardstate$, making $Q_P$ strictly dimensionless.]
+We can define a new quantity called the **reaction quotient** as a function of the partial pressures of each substance:^[Notice that since we used @eq-dgconstn4 to derive the reaction quotient, the partial pressures inside it are always dimensionless, since they are divided by $P^\standardstate$.]
 
 $$
 Q_P = \frac{P_{\text{C}}^c \cdot P_{\text{D}}^d}{P_{\text{A}}^a \cdot P_{\text{B}}^b},
 $$ {#eq-chemeq4}
 
-we can write @eq-chemeq3 compactly as:
+and we can then simply rewrite @eq-chemeq3 using @eq-chemeq4 as:
 
 $$
 \Delta_{\text{rxn}} G = \Delta_{\text{rxn}} G^\standardstate + RT \ln Q_P.
 $$ {#eq-chemeq5}
 
-@Eq-chemeq5 shows how composition controls the driving force of a reaction. Early in a spontaneous reaction, reactant partial pressures far exceed product partial pressures, so $Q_P \ll 1$ and $\Delta_{\text{rxn}} G < 0$. As reactants convert into products, $Q_P$ climbs and $\Delta_{\text{rxn}} G$ becomes less negative until it reaches $\Delta_{\text{rxn}} G = 0$, where the net reaction stops at chemical equilibrium:
+This equation tells us that the sign of $\Delta_{\text{rxn}} G$ is influenced by the reaction quotient $Q_P$. For a spontaneous reaction at the beginning, the partial pressures of the reactants are much higher than the partial pressures of the products, therefore $Q_P \ll 1$ and $\Delta_{\text{rxn}} G < 0$, as we expect. As the reaction proceeds, the partial pressures of the products will increase, while the partial pressures of the reactants will decrease. Consequently, both $Q_P$ and $\Delta_{\text{rxn}} G$ will increase. The reaction will completely stop when $\Delta_{\text{rxn}} G = 0$, which is the chemical equilibrium point. At the reaction equilibrium:
 
 $$
 \Delta_{\text{rxn}} G = 0 = \Delta_{\text{rxn}} G^\standardstate + RT \ln K_P.
 $$ {#eq-chemeq6}
 
-Here $K_P$ is the **equilibrium constant**—simply the value of the reaction quotient $Q_P$ once the system reaches equilibrium.^[The subscript $P$ indicates that the equilibrium constant is expressed in terms of partial pressures.] Rearranging @eq-chemeq6 gives one of the central equations of chemical thermodynamics:
+where we have defined a new quantity called **equilibrium constant**, as the value the reaction quotient assumes when the reaction reaches equilibrium, and we have denoted it with the symbol $K_P$.^[The subscript $P$ refers to the fact that the equilibrium constant is measured in terms of partial pressures.] From @eq-chemeq6 we can derive the following fundamental equation on the standard Gibbs energy of reaction:
 
 $$
 \Delta_{\text{rxn}} G^\standardstate = - RT \ln K_P.
 $$ {#eq-chemeqdg0}
 
-Using the product symbol $\prod_i$ and the signed stoichiometric numbers $\nu_i$, we can generalize $K_P$ to a gas-phase reaction with any number of species:
+To extend the concept of $K_P$ beyond the four species in the prototypical reaction @eq-reaction4, we can use the product of a series symbol $\left( \prod_i \right)$ and the stoichiometric numbers $\nu_i$, and write:
 
 $$
 K_P=\prod_i P_{i,\text{eq}}^{\nu_i},
 $$ {#eq-kpdef}
 
-where $P_{i,\text{eq}}$ is the equilibrium partial pressure of gas $i$. Because real chemical reactions rarely involve only ideal gases, we generalize @eq-kpdef further by defining the thermodynamic equilibrium constant:
+where $P_{i,\text{eq}}$ are the partial pressures of each species at equilibrium. @Eq-kpdef is in principle valid for ideal gases only. However, reactions involving only ideal gases are pretty rare. As such, we can further extend the concept of equilibrium constant and write:
 
 $$
 K_{\text{eq}} =\prod_i a_{i,\text{eq}}^{\nu_i},
 $$ {#eq-kdef}
 
-where each partial pressure is replaced by the **activity** $a_i$, a dimensionless "effective concentration" introduced by Gilbert Newton Lewis (1875–1946).^[The same Gilbert Lewis who introduced Lewis dot structures.] The form of $a_i$ depends on the phase of species $i$:
+where we have replaced the partial pressure at equilibrium, $P_{i,\text{eq}}$, with a new concept introduced initially by Gilbert Newton Lewis (1875–1946),^[Gilbert Lewis is the same scientist who invented the concept of Lewis Structures.] that he termed **activity**, and represented by the letter $a$. The activity is a dimensionless "effective concentration" that tells us how much each species contributes to the equilibrium. Its expression depends on the state of the species:
 
-- **Ideal gases:** $a_i = P_i / P^\standardstate$, which reduces @eq-kdef back to @eq-kpdef.
-- **Non-ideal gases:** pressure is replaced by an effective pressure called *fugacity*, $a_i = f_i / P^\standardstate$ (introduced in @sec-RealGases).
-- **Pure liquids and solids:** $a_i = 1$, which is why pure condensed phases drop out of equilibrium-constant expressions in general chemistry.
-- **Solutions:** in dilute solutions, $a_i$ is approximated by mole fraction $x_i$ or molarity $[i]/[i]^\standardstate$ (with $[i]^\standardstate = 1\;\text{mol/L}$); concentrated solutions require an activity coefficient, which we derive in @sec-MCPhaseDiagrams.
+- **Ideal gases:** the activity is the partial pressure divided by the standard pressure, $a_i=P_i/P^\standardstate$, as in @eq-kpdef.
+- **Non-ideal gases:** the pressure is replaced by an "effective pressure," the fugacity, $a_i=f_i/P^\standardstate$, which we will introduce in @sec-RealGases.
+- **Pure liquids and solids:** the activity is simply $a_i=1$. This is why pure solids and liquids do not appear in the equilibrium constants that you wrote in general chemistry.
+- **Solutions:** for dilute solutions, the activity is approximately equal to a measured concentration, such as the mole fraction, or the molar concentration divided by the standard one, $[i]/[i]^\standardstate$ with $[i]^\standardstate = 1\;\text{mol/L}$. For concentrated solutions, a correction factor is needed. We will derive the activity of solutions in @sec-MCPhaseDiagrams.
 
-For ideal-gas mixtures, it is often convenient to write equilibrium constants in terms of mole fractions ($y_i$) or molar concentrations ($[i]$) instead of partial pressures:
+For now, it is interesting to use the activity to write the definition of the following two constants, which use mole fractions and molar concentrations instead of partial pressures:
 
 $$
 K_y =\prod_i \left( y_{i,\text{eq}} \right)^{\nu_i} \qquad \qquad \qquad \qquad K_C =\prod_i \left( [i]_{\text{eq}}/[i]^\standardstate \right)^{\nu_i}.
 $$ {#eq-kxkcdef}
 
-Substituting Dalton's law ($P_i = y_i P$) and the ideal gas law ($P_i = \frac{n_i}{V}RT = [i]RT$) into @eq-kpdef links both constants back to $K_P$:
+which can then be related with $K_P$ for a mixture of ideal gases using Dalton's law, $P_i = y_i P$, and the ideal gas law, $P_i=\frac{n_i}{V}RT=[i]RT$, which results in:
 
 $$
 K_P = K_y\cdot \left(\frac{P}{P^\standardstate}\right)^{\Delta \nu} \qquad \qquad K_P = K_C \left( \frac{[i]^\standardstate RT}{P^\standardstate} \right)^{\Delta \nu},
 $$ {#eq-kxkcdef3}
 
-where $\Delta \nu = \sum_i \nu_i$ is the net change in moles of gas.
+with $\Delta \nu =\sum_i \nu_i$.
 
-With $K_{\text{eq}}$ defined in @eq-kdef, @eq-chemeqdg0 generalizes beyond ideal gases to:
+Using the general equilibrium constant, $K_{\text{eq}}$, we can also rewrite the fundamental equation on $\Delta_{\text{rxn}} G^\standardstate$ that we derived in @eq-chemeqdg0 to be applicable at most conditions, as:
 
 $$
 \Delta_{\text{rxn}} G^\standardstate = - RT \ln K_{\text{eq}}.
 $$ {#eq-chemeqdgG}
 
-Because $\Delta_{\text{rxn}} G^\standardstate$ is evaluated at fixed standard pressure ($1\;\text{bar}$) and unit-activity standard states, it depends solely on temperature—meaning $K_{\text{eq}}$ (and $K_P$) depends only on $T$, whereas equilibrium compositions ($y_{i,\text{eq}}$) also respond to pressure whenever $\Delta \nu \neq 0$.
+Notice that $\Delta_{\text{rxn}} G^\standardstate$ is evaluated at the standard pressure ($1\;\text{bar}$) and with all species in their standard states, so it depends only on temperature. Therefore, $K_{\text{eq}}$ (and $K_P$) depends only on $T$, while the equilibrium composition (the $y_{i,\text{eq}}$) also depends on the pressure whenever $\Delta \nu \neq 0$. We will explore both dependencies at the end of this chapter.
 
 ## Extent of Reaction and the Minimum of the Gibbs Energy {#sec-extent}
 
-We just saw that a reaction halts when $\Delta_{\text{rxn}} G = 0$. What, then, is $\Delta_{\text{rxn}} G$ while the reaction is still underway? Despite the $\Delta$ symbol, it is not a finite difference between reactants and products; to interpret it properly, we need a single progress variable that tracks how far the reaction has advanced.
+We said that a reaction stops when $\Delta_{\text{rxn}} G = 0$. But what exactly is $\Delta_{\text{rxn}} G$ while a reaction is still going? It is not the difference between two finished states, as the $\Delta$ symbol might suggest. To see what it really is, we need a variable that tells us how far a reaction has gone.
 
-Return to our prototypical reaction (@eq-reaction4). Every time the reaction advances, the amounts of all species shift together in stoichiometric proportion: whenever $a$ moles of $\mathrm{A}$ disappear, $c$ moles of $\mathrm{C}$ appear. We capture all those coupled changes with a single variable, the **extent of reaction** $\xi$ (the Greek letter "xi"), defined by:
+Let's go back to our prototypical reaction, @eq-reaction4. Every time the reaction proceeds, the amounts of all species change together, in the ratios set by the stoichiometric coefficients: if $a$ moles of $\mathrm{A}$ disappear, $c$ moles of $\mathrm{C}$ must appear. We can capture all these changes with a single variable, the **extent of reaction**, $\xi$ (the Greek letter "xi"), defined by:
 
 $$
 dn_i = \nu_i \, d\xi \qquad \text{or, after integration,} \qquad n_i = n_{i,0} + \nu_i \, \xi,
 $$ {#eq-extentdef}
 
-where $n_{i,0}$ is the initial amount of species $i$ and $\nu_i$ is its signed stoichiometric number (@def-nui). Measured in moles, $\xi$ starts at $0$ and reaches $\xi = 1\;\text{mol}$ when the reaction has occurred once as written—turning $a$ moles of $\mathrm{A}$ and $b$ moles of $\mathrm{B}$ into $c$ moles of $\mathrm{C}$ and $d$ moles of $\mathrm{D}$.
+where $n_{i,0}$ is the amount of species $i$ at the start, and $\nu_i$ is its stoichiometric number (negative for reactants, positive for products, as in @def-nui). The extent of reaction is measured in moles, and it is the same number for every species: $\xi=0$ at the start, and $\xi = 1\;\text{mol}$ when the reaction has gone "once" as written, with $a$ moles of $\mathrm{A}$ and $b$ moles of $\mathrm{B}$ turned into $c$ moles of $\mathrm{C}$ and $d$ moles of $\mathrm{D}$.
 
-At constant $T$ and $P$, the Gibbs energy differential of the reacting mixture is $dG = \sum_i \mu_i\,dn_i$ (@eq-dhagchem1). Substituting @eq-extentdef for $dn_i$ gives:
+At constant $T$ and $P$, the change in Gibbs energy of the reacting mixture is given by the last line of @eq-dhagchem1 with $dT=dP=0$. Replacing $dn_i$ with @eq-extentdef, we get:
 
 $$
 dG = \sum_i \mu_i \, dn_i = \left( \sum_i \nu_i \mu_i \right) d\xi
@@ -121,13 +121,13 @@ dG = \sum_i \mu_i \, dn_i = \left( \sum_i \nu_i \mu_i \right) d\xi
 \left( \frac{\partial G}{\partial \xi} \right)_{T,P} = \sum_i \nu_i \mu_i = \Delta_{\text{rxn}} G,
 $$ {#eq-dGdxi}
 
-where the final equality matches @eq-chemeq2. Geometrically, $\Delta_{\text{rxn}} G$ is the **slope** of the mixture's Gibbs energy plotted against $\xi$, and that slope changes continuously as the composition evolves.
+where in the last step we recognized the same combination of chemical potentials that appears in @eq-chemeq2. This is the meaning of $\Delta_{\text{rxn}} G$: it is the **slope** of the Gibbs energy of the mixture as a function of the extent of reaction. Its value changes as the reaction proceeds, because the chemical potentials depend on the composition.
 
 ![Gibbs energy of the mixture as a function of the extent of reaction for $\mathrm{N_2O_4}_{(g)} \rightleftarrows 2\,\mathrm{NO_2}_{(g)}$ at 298 K and 1 bar, starting from 1 mol of $\mathrm{N_2O_4}$, computed from the standard Gibbs energies of formation in the appendix. The dashed line is the Gibbs energy if reactants and products were kept separate. Mixing lowers the Gibbs energy and creates a minimum, at the equilibrium extent of reaction.](img/ch10_G_vs_xi.png){#fig-Gxi fig-alt="Plot of the Gibbs energy of the reacting mixture, relative to pure N2O4, against the extent of reaction from 0 to 1 mole. A gray dashed straight line rises from 0 at pure N2O4 to about plus 2.8 kilojoules at pure NO2, labeled no mixing. The blue curve starts at 0, drops steeply, reaches a minimum of about minus 1.4 kilojoules at an extent of reaction of about 0.27 mole, marked in purple as equilibrium where the reaction Gibbs energy is zero, and then rises to plus 2.8 kilojoules at pure NO2. Left of the minimum the curve is labeled reaction Gibbs energy less than zero, forward spontaneous; right of the minimum it is labeled greater than zero, reverse spontaneous. The same Gibbs energy scale is repeated on the right axis." width="80%"}
 
-@Fig-Gxi illustrates this for the dissociation of $\mathrm{N_2O_4}$ into $\mathrm{NO_2}$. To the left of the minimum, the slope is negative ($\Delta_{\text{rxn}} G < 0$), so moving forward lowers $G$; to the right of the minimum, the slope is positive ($\Delta_{\text{rxn}} G > 0$), so the reverse reaction lowers $G$. From either side, the mixture rolls downhill until it settles at the bottom of the curve, where $\Delta_{\text{rxn}} G = 0$ and $\xi = \xi_{\text{eq}}$.
+Let's look at what @fig-Gxi tells us about the dissociation of dinitrogen tetroxide into nitrogen dioxide. First, the slope decides the direction. To the left of the minimum, the slope is negative, $\Delta_{\text{rxn}} G<0$, and the Gibbs energy decreases if the reaction moves forward. To the right of the minimum, the slope is positive, and the reaction runs spontaneously in reverse. Either way, the mixture slides downhill toward the bottom of the curve. Second, equilibrium is the bottom of the curve. At the minimum, the slope is zero, $\Delta_{\text{rxn}} G = 0$, and the reaction has no reason to go in either direction. This is the chemical equilibrium of @eq-chemeq6, and its position, $\xi_{\text{eq}}$, gives the equilibrium composition.
 
-Notice *why* that minimum exists in the middle rather than at one of the endpoints. If reactants and products remained physically unmixed, $G(\xi)$ would follow the dashed straight line connecting pure $\mathrm{N_2O_4}$ to pure $\mathrm{NO_2}$, whose slope is $\Delta_{\text{rxn}} G^\standardstate$. Without mixing, a reaction would either run to 100% completion ($\Delta_{\text{rxn}} G^\standardstate < 0$) or not happen at all ($\Delta_{\text{rxn}} G^\standardstate > 0$). Because gases mix spontaneously with $\Delta_{\text{mixing}} G < 0$ (@eq-dgconstn9), the actual curve sags well below the dashed line, carving out an interior minimum even when $\Delta_{\text{rxn}} G^\standardstate > 0$. That is why real reactions reach an equilibrium mixture instead of going all the way to one side.
+Third, and most important, mixing is what makes a minimum. If reactants and products stayed separate, the Gibbs energy would follow the dashed straight line, whose slope is $\Delta_{\text{rxn}} G^\standardstate$, and the reaction would go either all the way or not at all, depending on the sign of $\Delta_{\text{rxn}} G^\standardstate$. Because the gases mix, the Gibbs energy drops below this line by the Gibbs energy of mixing, which is always negative (@eq-dgconstn9). This is why some products always form, even when $\Delta_{\text{rxn}} G^\standardstate>0$, as in this case, and why most reactions stop at a mixture instead of going to completion.
 
 ::: {#exm-N2O4}
 ## Equilibrium composition of dinitrogen tetroxide
@@ -146,130 +146,130 @@ $$
 K_P = \exp\left(-\frac{\Delta_{\text{rxn}} G^\standardstate}{RT}\right) = \exp\left(-\frac{2\,800}{8.314 \times 298}\right) = 0.323.
 $$
 
-Using @eq-extentdef with $n_{\mathrm{N_2O_4},0}=1\;\text{mol}$ and $n_{\mathrm{NO_2},0}=0$, at extent $\xi$ we have $n_{\mathrm{N_2O_4}} = 1-\xi$, $n_{\mathrm{NO_2}} = 2\xi$, and $1+\xi$ total moles of gas. Because the total pressure is $1\;\text{bar}$, partial pressures equal mole fractions, giving:
+Using @eq-extentdef with $n_{\mathrm{N_2O_4},0}=1\;\text{mol}$ and $n_{\mathrm{NO_2},0}=0$, at a generic extent of reaction we have $n_{\mathrm{N_2O_4}} = 1-\xi$, $n_{\mathrm{NO_2}} = 2\xi$, and a total of $1+\xi$ moles of gas. With a total pressure of $1\;\text{bar}$, the partial pressures are equal to the mole fractions, and the equilibrium constant becomes:
 
 $$
 K_P = \frac{P_{\mathrm{NO_2}}^2}{P_{\mathrm{N_2O_4}}} = \frac{\left(\frac{2\xi}{1+\xi}\right)^2}{\frac{1-\xi}{1+\xi}} = \frac{4\xi^2}{1-\xi^2}.
 $$
 
-Solving for $\xi$ yields:
+Solving for $\xi$ gives:
 
 $$
 \xi_{\text{eq}} = \sqrt{\frac{K_P}{4+K_P}} = \sqrt{\frac{0.323}{4.323}} = 0.273\;\text{mol}.
 $$
 
-At equilibrium, the vessel holds $0.727\;\text{mol}$ of $\mathrm{N_2O_4}$ and $0.546\;\text{mol}$ of $\mathrm{NO_2}$, corresponding to mole fractions $y_{\mathrm{N_2O_4}} = 0.571$ and $y_{\mathrm{NO_2}} = 0.429$—matching the minimum in @fig-Gxi. Even with $\Delta_{\text{rxn}} G^\standardstate > 0$, more than a quarter of the $\mathrm{N_2O_4}$ dissociates because of the Gibbs energy of mixing.
+At equilibrium, we have $0.727\;\text{mol}$ of $\mathrm{N_2O_4}$ and $0.546\;\text{mol}$ of $\mathrm{NO_2}$, with mole fractions $y_{\mathrm{N_2O_4}} = 0.571$ and $y_{\mathrm{NO_2}}=0.429$. This is exactly the position of the minimum in @fig-Gxi. Even though $\Delta_{\text{rxn}} G^\standardstate$ is positive, more than a quarter of the $\mathrm{N_2O_4}$ dissociates, thanks to the Gibbs energy of mixing.
 :::
 
 ## Temperature Dependence of $K_{\text{eq}}$
 
-To find how $K_{\text{eq}}$ varies with temperature, rewrite @eq-chemeqdgG as:
+To study the temperature dependence of $K_{\text{eq}}$, we can use @eq-chemeqdgG for the general equilibrium constant and write:
 
 $$
 \ln K_{\text{eq}} = -\frac{\Delta G^\standardstate}{RT},
 $$ {#eq-kptemp1}
 
-and differentiate both sides with respect to $T$ at constant $P$ and $\{n_i\}$:
+which we can then differentiate with respect to temperature at constant $P,\{n_i\}$ on both sides:
 
 $$
 \left( \frac{\partial \ln K_{\text{eq}}}{\partial T} \right)_{P,\{n_i\}} = -\frac{1}{R}  \left[ \frac{\partial \left( \frac{\Delta G^\standardstate}{T} \right)}{\partial T} \right]_{P,\{n_i\}}.
 $$ {#eq-kptemp2}
 
-Applying the Gibbs–Helmholtz equation (@eq-gibbshelm) to the right-hand side gives:
+and, using the Gibbs–Helmholtz equation (@eq-gibbshelm) to simplify the right-hand side, becomes:
 
 $$
 \left( \frac{\partial \ln K_{\text{eq}}}{\partial T} \right)_{P,\{n_i\}} = -\frac{1}{R} \left( -\frac{\Delta H^\standardstate}{T^2} \right) = \frac{\Delta H^\standardstate}{RT^2}.
 $$ {#eq-kptemp3}
 
-@Eq-kptemp3 is the **van 't Hoff equation**,^[Named after Jacobus Henricus "Henry" van 't Hoff Jr. (1852–1911).] which puts Le Chatelier's principle for temperature into exact mathematical form:
+which gives the dependence of $\ln K_{\text{eq}}$ on $T$ that we were looking for. @Eq-kptemp3 is also called the **van 't Hoff equation**,^[Named after Jacobus Henricus "Henry" van 't Hoff Jr. (1852–1911).] and it is the mathematical expression of Le Chatelier's principle for temperature. The simplest interpretation is as follows:
 
-- For an exothermic reaction ($\Delta H^\standardstate < 0$), $K_{\text{eq}}$ decreases as temperature rises.
-- For an endothermic reaction ($\Delta H^\standardstate > 0$), $K_{\text{eq}}$ increases as temperature rises.
+- For an exothermic reaction ($\Delta H^\standardstate < 0$): $K_{\text{eq}}$ will decrease as the temperature increases.
+- For an endothermic reaction ($\Delta H^\standardstate > 0$): $K_{\text{eq}}$ will increase as the temperature increases.
 
-Integrating @eq-kptemp3 between two temperatures $T_1$ and $T_2$ (treating $\Delta H^\standardstate$ as constant over that interval):
+If we integrate the van 't Hoff equation between two arbitrary temperatures, $T_1$ and $T_2$, at constant $P$, and assuming constant $\Delta H^\standardstate$, we obtain the following:
 
 $$
 \int_1^2 d \ln K_{\text{eq}} = \frac{\Delta H^\standardstate}{R} \int_1^2 \frac{dT}{T^2},
 $$ {#eq-kptemp4}
 
-gives the linear integrated form:
+which leads to the linear equation:
 
 $$
 \ln K_{\text{eq}}(2) = \ln K_{\text{eq}}(1) - \frac{\Delta H^\standardstate}{R} \left( \frac{1}{T_2}-\frac{1}{T_1} \right).
 $$ {#eq-vthoffeqI}
 
-Plotting $\ln K_{\text{eq}}$ against $1/T$ produces a **van 't Hoff plot** (@fig-vthoffplt), a straight line of slope $-\Delta H^\standardstate / R$ from which $\Delta H^\standardstate$ can be extracted directly from equilibrium measurements.
+which is the equation that produces the so-called **van 't Hoff plots** (@fig-vthoffplt), from which $\Delta H^\standardstate$ can be experimentally determined, since the slope of the line is $-\Delta H^\standardstate / R$:
 
 ![Van 't Hoff plots for an endothermic (left, blue) and an exothermic (right, red) reaction at constant P.](img/ch10_vanthoff.png){#fig-vthoffplt fig-alt="Two van 't Hoff plots of ln K versus 1 over T, each with two points labeled 1 and 2. Left, endothermic reaction: a blue line with negative slope, equal to minus the standard reaction enthalpy over R. Right, exothermic reaction: a red line with positive slope." width="85%"}
 
 ## Pressure and Composition Dependence of $K_{\text{eq}}$
 
-For an ideal-gas reaction, $K_P$ is completely independent of total pressure and composition:
+While $K_P$ is independent of both total pressure and number of moles for an ideal gas:
 
 $$
 \left( \frac{\partial K_P}{\partial P} \right)_{T,\{n_i\}} = 0 \qquad \qquad \left( \frac{\partial K_P}{\partial n_i} \right)_{T,P} =0.
 $$ {#eq-kppni}
 
-Look at @eq-kxkcdef3, however: because $K_P = K_y (P/P^\standardstate)^{\Delta \nu}$, the mole-fraction constant $K_y$ *does* depend on total pressure whenever $\Delta \nu \neq 0$.^[$K_y$ is independent of $P$ only when $\Delta \nu = 0$, i.e., when the reaction produces the same number of moles of gas that it consumes.] Even though $K_P$ stays fixed, changing the total pressure $P$ forces $K_y$—and therefore the equilibrium mole fractions $y_{i,\text{eq}}$—to adjust, as the next example shows.
+the same is not necessarily true for the other equilibrium constants. For example, it is easy to look at @eq-kxkcdef3 and determine that $K_y$ usually depends on $P$.^[$K_y$ becomes independent of $P$ in the particular case where $\Delta \nu=0$, i.e., for reactions where the total number of moles of gaseous reactants is the same as the total number of moles of gaseous products.] Using Dalton's Law, @eq-daltonlaw, we can also notice that the equilibrium partial pressures of the reactants and products in a gas-phase reaction can be expressed in terms of their equilibrium mole fractions $y_i$ and the total pressure $P$. As such, we can use $K_y$ to demonstrate that the equilibrium mole fractions will change when $P$ changes,^[Keep in mind that $K_P$ will *not* change.] as it is demonstrated by the following exercise.
 
 ::: {#exm-kpkx}
 ## Dissociation of chlorine under pressure
 
-Calculate the change in equilibrium mole fractions for the dissociation of $\mathrm{Cl}_{2(g)}$ when the pressure is raised from $P^\standardstate$ to $P_f = 2.5\;\text{bar}$ at constant $T = 2\,298\;\mathrm{K}$, given $\Delta_{\mathrm{f}} G^\standardstate_{\mathrm{Cl}_{(g)}} = 105.3\;\text{kJ/mol}$ and $\Delta_{\mathrm{f}} H^\standardstate_{\mathrm{Cl}_{(g)}} = 121.3\;\text{kJ/mol}$ at $T = 298\;\text{K}$.
+Calculate the mole fraction change for the dissociation of $\mathrm{Cl}_{2(g)}$ when the pressure is increased from $P^\standardstate$ to $P_f=2.5 \;\text{bar}$ at constant $T=2\,298\;\mathrm{K}$, knowing that $\Delta_{\mathrm{f}} G^\standardstate_{\mathrm{Cl}_{(g)}} = 105.3 \;\text{kJ/mol}$ and $\Delta_{\mathrm{f}} H^\standardstate_{\mathrm{Cl}_{(g)}} = 121.3 \;\text{kJ/mol}$, and remembering that both of these values are tabulated at $T=298\;\text{K}$.
 
-*Solution:* The reaction is:
+*Solution:* Let's consider the reaction:
 $$
 \mathrm{Cl}_{2(g)} \rightleftarrows 2 \mathrm{Cl}_{(g)}.
 $$
 
-We solve the problem in two stages: first finding $K_P$ at $2\,298\;\mathrm{K}$ from the $298\;\mathrm{K}$ data, and then computing the equilibrium mole fractions at $1\;\text{bar}$ and $2.5\;\text{bar}$.
+We can divide the exercise into two parts. In the first one, we will calculate the equilibrium constant at $T=2\,298\;\mathrm{K}$ from the data at $T=298\;\mathrm{K}$. In the second one, we will calculate the change in mole fraction when the pressure is increased from $P^\standardstate=1\;\text{bar}$ to $P_f=2.5 \;\text{bar}$.
 
-- **Stage 1: $K_P$ at $2\,298\;\mathrm{K}$.** Because $\mathrm{Cl}_{2(g)}$ is the standard reference form of chlorine at $298\;\mathrm{K}$, $\Delta_{\mathrm{f}} H^\standardstate_{\mathrm{Cl}_{2(g)}} = \Delta_{\mathrm{f}} G^\standardstate_{\mathrm{Cl}_{2(g)}} = 0$, so:^[The large positive $\Delta_{\text{rxn}} G^\standardstate$ means $\mathrm{Cl}_2$ barely dissociates at room temperature ($K_P = 1.2\times 10^{-37}$).]
+- Let's begin the first part by calculating $\Delta_{\text{rxn}} G^\standardstate$ and $\Delta_{\text{rxn}} H^\standardstate$. Since $\mathrm{Cl}_{2(g)}$ is an element in its most stable form at $T=298\;\mathrm{K}$, its standard enthalpy and Gibbs energy of formation are $\Delta_{\mathrm{f}} H^\standardstate_{\mathrm{Cl}_{2(g)}} = \Delta_{\mathrm{f}} G^\standardstate_{\mathrm{Cl}_{2(g)}} = 0$. Therefore:^[Notice how a positive $\Delta_{\text{rxn}} G^\standardstate$ indicates that the dissociation of $\mathrm{Cl}_{2(g)}$ is non-spontaneous at $T=298\;\text{K}$ and $P=1\;\text{bar}$. As such, we should expect a very small value for $K_P$.]
 $$
 \begin{aligned}
 \Delta_{\text{rxn}} G^\standardstate &= 2(105.3) - 0 = 210.6 \;\text{kJ/mol} \\
 \Delta_{\text{rxn}} H^\standardstate &= 2(121.3) - 0 = 242.6\;\text{kJ/mol}.
 \end{aligned}
 $$
-From @eq-chemeqdg0, at $298\;\text{K}$:
+Using @eq-chemeqdg0 to calculate $K_P (P^\standardstate,298\;\text{K})$, we obtain:^[The result corresponds to $K_P=1.2\times 10^{-37}$, an incredibly minuscule number, as we should expect given the value of $\Delta_{\text{rxn}} G^\standardstate$.]
 $$
 \ln [ K_P (P^\standardstate,298\;\text{K}) ] = \frac{-\Delta_{\text{rxn}} G^\standardstate}{RT} = \frac{-210.6\times10^3}{8.31 \cdot 298} = -85.0.
 $$
-Applying the integrated van 't Hoff equation (@eq-vthoffeqI) to shift to $T = 2\,298\;\text{K}$:
+We can now use the integrated van 't Hoff equation, @eq-vthoffeqI, to calculate $K_P$ at $T=2\,298\;\text{K}$:
 $$
 \begin{aligned}
 \ln [K_P (P^\standardstate,&2\,298\;\text{K})] = -85.0 \;-\frac{242.6\times 10^{3}}{8.31} \left(\frac{1}{2\,298}-\frac{1}{298} \right) = 0.262\;,
 \end{aligned}
 $$
-which gives:
+which corresponds to:
 $$
 K_P (P^\standardstate,2\,298\;\text{K}) = \exp (0.262)=1.30.
 $$
 
-- **Stage 2: Mole fractions at $1\;\text{bar}$ and $2.5\;\text{bar}$.** Since $\Delta \nu = 2 - 1 = 1$, @eq-kxkcdef3 gives:
+- Let's now move to the second part of the exercise, where we increase the pressure from $1\;\text{bar}$ to $2.5\;\text{bar}$ at constant $T=2\,298\;\text{K}$. Since $\Delta \nu = 2 - 1 = 1$, @eq-kxkcdef3 gives:
 $$
 K_P = K_y \cdot \frac{P}{P^\standardstate} \quad \longrightarrow \quad K_y = K_P \left( \frac{P}{P^\standardstate} \right)^{-1}.
 $$
-At $P_i = P^\standardstate = 1\;\text{bar}$, $K_y = 1.30 / 1 = 1.30$. Writing $y_{\mathrm{Cl}_{2(g)}} = 1 - y_{\mathrm{Cl}_{(g)}}$:
+At the initial pressure, $P_i=P^\standardstate$, $K_y = 1.30 / 1 = 1.30$, and we can calculate the initial mole fractions of $\mathrm{Cl}_{2(g)}$ and $\mathrm{Cl}_{(g)}$, recalling that $y_{\mathrm{Cl}_{2(g)}}=1-y_{\mathrm{Cl}_{(g)}}$:
 $$
 K_y (P_i,2\,298\;\text{K}) = \frac{\left(y^i_{\mathrm{Cl}_{(g)}}\right)^2}{1-y^i_{\mathrm{Cl}_{(g)}}} = 1.30.
 $$
-Discarding the unphysical negative root of the quadratic^[Mole fractions cannot be negative.] leaves:
+Solving the quadratic equation, we obtain one negative answer, which is unphysical,^[Mole fractions cannot be negative.] and:
 $$
 y_{\mathrm{Cl}_{(g)}}^i = 0.662 \quad \longrightarrow \quad y_{\mathrm{Cl}_{2(g)}}^i = 1 - 0.662 = 0.338.
 $$
-Raising the pressure to $P_f = 2.5\;\text{bar}$ leaves $K_P = 1.30$ unchanged, but lowers $K_y$:
+At the end of the process, $P_f=2.5\;\text{bar}$, $K_P = 1.30$ does not change, but $K_y$ does:
 $$
 K_y (P_f,2\,298\;\text{K}) = \frac{1.30}{2.5} = 0.520.
 $$
-Solving $\frac{\left(y^f_{\mathrm{Cl}_{(g)}}\right)^2}{1-y^f_{\mathrm{Cl}_{(g)}}} = 0.520$ gives:
+and, using the same technique used before to solve $\frac{\left(y^f_{\mathrm{Cl}_{(g)}}\right)^2}{1-y^f_{\mathrm{Cl}_{(g)}}} = 0.520$, we obtain:
 $$
 y_{\mathrm{Cl}_{(g)}}^f = 0.507 \quad \longrightarrow \quad y_{\mathrm{Cl}_{2(g)}}^f = 1 - 0.507 = 0.493.
 $$
-Increasing the pressure from $1\;\text{bar}$ to $2.5\;\text{bar}$ at $2\,298\;\text{K}$ drops $K_y$ from $1.30$ to $0.520$, driving the equilibrium back toward $\mathrm{Cl}_{2(g)}$ ($y_{\mathrm{Cl}_{2(g)}}$ rises from $0.338$ to $0.493$, while $y_{\mathrm{Cl}_{(g)}}$ falls from $0.662$ to $0.507$).
+To summarize, when we increase the pressure from $1\;\text{bar}$ to $2.5\;\text{bar}$ at $T=2\,298\;\text{K}$, the equilibrium constant in terms of the mole fraction decreases from $1.30$ to $0.520$. This reduction causes a shift of the equilibrium towards the reactants, with the mole fraction of $\mathrm{Cl}_{2(g)}$ increasing from $0.338$ to $0.493$, and the mole fraction of $\mathrm{Cl}_{(g)}$ decreasing from $0.662$ to $0.507$.
 :::
 
-This pressure response is Le Chatelier's principle in algebraic form: raising the total pressure of a gas-phase mixture shifts the equilibrium toward whichever side of the equation has fewer moles of gas (toward $\mathrm{Cl}_{2(g)}$ in @exm-kpkx).
+The dependence of the composition on $P$ highlighted above is another mathematical expression of Le Chatelier's principle, on this occasion for changes in pressure. The interpretation for a reaction happening in the gas phase is as follows: if the total pressure increases, the equilibrium will shift towards the side of the chemical equation that contains the smallest total number of moles of gas (the equilibrium in @exm-kpkx shifts toward the reactant).
 
 ## Chapter Review {#sec-rev10}
 
