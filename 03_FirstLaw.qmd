@@ -4,227 +4,231 @@ aliases:
 ---
 
 # First Law of Thermodynamics {#sec-FirstLaw}
-In @sec-ZerothLaw, we learned how to calculate heat and work, and we saw that both of them are path functions: their values depend on how a process is carried out. In this chapter, we will connect heat and work to a state function, the internal energy, and we will see how this connection becomes one of the most fundamental laws of nature, the first law of thermodynamics. Along the way, we will introduce a second state function, the enthalpy, which will become the protagonist when we study the heat of chemical reactions in @sec-Thermochemistry.
+
+Heat and work are both path functions, as we saw in @sec-ZerothLaw, meaning their values depend on how a process is carried out. Remarkably, when you add them together, the path dependence cancels out and you get a state function: the internal energy. That link between heat, work, and internal energy is the first law of thermodynamics. In this chapter, we will see how internal energy behaves in different kinds of processes and introduce a second state function, enthalpy, which will take center stage when we study the heat of chemical reactions in @sec-Thermochemistry.
 
 ## Calculation of Internal Energy Changes {#sec-energyint}
-Energy is a property of a system that can be either transferred or converted. The internal energy ($U$) of a system is a thermodynamic state function defined as:
+
+Energy is a property of a system that can be transferred or converted from one form to another. The internal energy ($U$) of a system is a thermodynamic state function defined as:
 
 ::: {#def-energy}
 *Internal Energy:* The energy contained within the system, excluding kinetic energy and potential energy of motion and position of the system as a whole.
 :::
 
-In the absence of chemical transformations, heat and work are the only two forms of energy that thermodynamics is concerned with. Keeping in mind @Def-chemistryconv, which gives the convention for the signs of heat and work, the change in internal energy of a system can be written as:
+When no chemical transformations are taking place, heat and work are the only two forms of energy transfer thermodynamics tracks. Keeping in mind the chemistry sign convention (@Def-chemistryconv), the change in internal energy of a system is:
 
 $$
-\Delta U = Q + W,
+\Delta U = Q + W.
 $$ {#eq-U}
 
-which we can write in differential form by considering that the internal energy is a state function, as:
+Because internal energy is a state function, we can write this in differential form as:
+
 $$
-dU = đ Q + đ W,
+dU = đ Q + đ W.
 $$ {#eq-dU}
 
-which, for processes where the pressure of the system equals the external pressure (as in the quasi-static processes with a balanced piston that we discussed in @sec-workint, and in processes at constant pressure, where the system is in mechanical equilibrium with the atmosphere), using @eq-Wdefrev becomes:
+Whenever the system's pressure equals the external pressure—such as in the quasi-static balanced-piston processes from @sec-workint, or in constant-pressure processes in mechanical equilibrium with the atmosphere—substituting @eq-Wdefrev gives:
 
 $$
 dU = đ Q - PdV.
 $$ {#eq-dUpdv}
 
 ### Internal Energy in Isothermal Processes {#sec-isothermalE}
-To study the behavior of the internal energy in a process at constant temperature ($dT=0$), James Prescott Joule (1818–1889) created the apparatus depicted in @Fig-FigJexp.
 
+To find out how internal energy behaves at constant temperature ($dT=0$), James Prescott Joule (1818–1889) built the apparatus shown in @Fig-FigJexp.
 
-![The Joule Expansion Experiment.](img/OEP_Figures.006.jpeg){#fig-FigJexp fig-alt="Joule expansion apparatus before and after. Before: a flask of ideal gas, with a thermometer reading the initial temperature, is connected through a closed valve to an evacuated flask. After: the valve is open and the gas fills both flasks, and the thermometer reads the final temperature. Both flasks sit in a water bath." width="80%"}
+![The Joule expansion experiment.](img/OEP_Figures.006.jpeg){#fig-FigJexp fig-alt="Joule expansion apparatus before and after. Before: a flask of ideal gas, with a thermometer reading the initial temperature, is connected through a closed valve to an evacuated flask. After: the valve is open and the gas fills both flasks, and the thermometer reads the final temperature. Both flasks sit in a water bath." width="80%"}
 
-
-The left side of the Joule apparatus's inner chamber is filled with an ideal gas, while a vacuum is created in the right chamber. Both chambers are immersed in a water bath, whose temperature is monitored with a thermometer: if the gas absorbed or released any heat during the experiment, the temperature of the water would change. When the valve between the chambers is opened, the gas expands into the empty chamber and equilibrates. The work associated with the transformation is:
+In Joule's apparatus, the left flask holds an ideal gas and the right flask is evacuated. Both flasks sit inside a water bath monitored by a thermometer: if the gas absorbed or released any heat during the experiment, the water temperature would shift. When the valve is opened, the gas expands into the empty flask and settles into a new equilibrium. The work done during this expansion is:
 
 $$
 đ W=-P_{\text{ext}}dV = 0,
 $$ {#eq-JexpW}
 
-since the gas expands into a vacuum, there is nothing for it to push against, and $P_{\text{ext}}=0$. Thus, any change in internal energy must be due to heat, which can be detected by monitoring the temperature at the beginning, $T_i$, and at the end of the experiment, $T_f$. Joule observed that, for a gas behaving ideally, the temperature does not change, $T_i = T_f$. Since the temperature doesn't change, no heat is exchanged, and therefore the internal energy stays constant:
+because the gas expands into a vacuum, where there is nothing to push against ($P_{\text{ext}}=0$). Any change in internal energy therefore has to come from heat, which would show up as a difference between the initial temperature $T_i$ and the final temperature $T_f$. Joule found that for a gas behaving ideally, the temperature does not change ($T_i = T_f$). No temperature change means no heat was exchanged, so the internal energy stays constant:
 
 $$
 dU = đ Q = 0.
 $$ {#eq-JexpQU}
 
-> Notice that Joule's conclusion is valid only for an ideal gas. If we expand a real gas, we do notice a change in temperature associated with the expansion. A typical example of this behavior is when you use a pressurized spray bottle and release its content for an extended time in the air. The container will typically get colder. We will discuss this behavior in @sec-RealGases when we will study non-ideal gases.
+> Notice that Joule's conclusion holds only for an ideal gas. When a real gas expands, its temperature does change. You have probably felt this if you hold down the nozzle on a pressurized spray can for several seconds: the can gets noticeably cold. We will come back to this effect in @sec-RealGases when we study non-ideal gases.
 
-From this simple experiment, we can conclude that the internal energy of an ideal gas depends only on its temperature.
-
+From this simple experiment, we conclude that the internal energy of an ideal gas depends only on its temperature.
 
 ### Internal Energy in Adiabatic Processes
-An adiabatic process is defined as a process that happens without the exchange of heat. As such, $đ Q=0$, and the work associated with an adiabatic process is equal to the change in internal energy:
+
+An adiabatic process is one in which no heat crosses the system's boundaries. Since $đ Q=0$, the change in internal energy is simply the work:
 
 $$
 dU=đ W=-PdV,
 $$ {#eq-dUadiabatic}
 
-which can then be calculated using the formulas that we derived in @sec-workint. Notice that the work is still a path function: in general, its value depends on the path. However, *along adiabatic paths*, the work is fixed by the change of a state function, so all adiabatic paths connecting the same two states require the same amount of work. Notice also that isothermal and adiabatic are two very different processes. While an adiabatic process happens without the exchange of heat across the system's boundaries, this does not mean that the system's temperature does not change. Isothermal processes are usually associated with a heat transfer across the boundaries to maintain the temperature of the system constant. For adiabatic processes, it is quite the opposite since they are usually associated with a change in temperature.
+which we can calculate with the work formulas from @sec-workint. Work is still a path function in general, but if you restrict yourself to adiabatic paths, $W$ equals $\Delta U$, so every adiabatic path between the same two states involves the same amount of work. Keep in mind too that adiabatic and isothermal are very different things. Saying no heat crosses the boundaries does not mean the temperature stays fixed. In fact, it is usually the opposite: isothermal processes normally require heat to flow in or out to hold the temperature steady, whereas adiabatic processes usually cause the temperature to change.
 
 ### Internal Energy in Isochoric Processes
-An isochoric process is a process in which the volume does not change. Therefore, $đ W=0$, and $dU = đ Q_V$, which using @eq-Cvdef, becomes:
+
+An isochoric process happens at constant volume. With no volume change, $đ W=0$, and $dU = đ Q_V$. Using @eq-Cvdef, this becomes:
 
 $$
 dU = đ Q_V = n C_V dT.
 $$ {#eq-dUqv}
 
-Since no work is performed at these conditions, the heat exchanged is equal to the change of a state function, $\Delta U$. Once again, heat is still a path function in general, but *along constant-volume paths* its value is fixed by the initial and final states only. @Eq-dUqv also gives a mathematical justification of the concept of heat capacity at constant volume. $C_V$ can now be interpreted as the partial derivative (a coefficient) of a state function (the internal energy):
+Under these conditions, no work is done, so the heat exchanged equals the change in internal energy, $\Delta U$. As with adiabatic work, heat remains a path function overall, yet for constant-volume paths its value depends only on the initial and final states. @Eq-dUqv also gives a solid mathematical meaning to the heat capacity at constant volume: $C_V$ is the partial derivative (a coefficient) of a state function, the internal energy:
 
 $$
 C_V = \left( \frac{\partial U} {\partial T} \right)_{V,n=1},
 $$ {#eq-cvstatefunc}
 
-where we have replaced the total derivative $d$ with a partial one $\partial$, and we have specified that the differentiation happens at constant volume and number of moles. @Eq-cvstatefunc brings a rigorous definition of heat capacity at constant volume for 1 mol of substance:
+where we use the partial derivative $\partial$ to show that volume and number of moles are held constant. @Eq-cvstatefunc gives a rigorous definition of the molar heat capacity at constant volume:
 
 ::: {#def-newdefcv}
 *The heat capacity of a substance, $C_V$, represents its ability to absorb **energy** at constant **volume**.*
 :::
 
 ### Internal Energy in Isobaric Processes {#sec-enthalpy}
-In an isobaric process, the pressure does not change, hence $dP=0$. Unfortunately, @eq-dU for this case does not simplify further, as happened in the two previous cases. However, in @sec-heatconstp, we have introduced the useful concept of heat capacity at constant $P$. $C_P$ was used in an isobaric process in the same manner as $C_V$ was used in the isochoric case. That is, as a coefficient to measure the amount of heat absorbed at constant pressure. @Eq-cvstatefunc gave a mathematical definition of $C_V$ as the partial derivative of a state function (the internal energy). But if heat capacities are coefficients, and coefficients are partial derivatives of state functions, how do we explain $C_P$? In order to do so, we can introduce a new state function, called the enthalpy ($H$), as:
+
+In an isobaric process, the pressure stays constant, so $dP=0$. Unfortunately, @eq-dU does not simplify right away the way it did in the adiabatic and isochoric cases. Back in @sec-heatconstp, however, we already introduced the heat capacity at constant pressure, $C_P$, which plays the same role at constant pressure that $C_V$ plays at constant volume. Since @Eq-cvstatefunc defined $C_V$ as the partial derivative of a state function (internal energy), is there a state function whose partial derivative gives $C_P$? Yes. We define a new state function called **enthalpy** ($H$):
 
 $$
-H = U + PV,
+H = U + PV.
 $$ {#eq-enthalpydef}
 
-and its differential, calculated as:
+Taking its differential at constant pressure ($dP = 0$) gives:
 
 $$
 dH = dU + d(PV) = dU + PdV + \overbrace{VdP}^{0},
 $$ {#eq-enthalpydefdiff}
 
-which can be rearranged as:
+which rearranges to:
 
 $$
 dU = dH -PdV.
 $$ {#eq-enthalpydefdiffu}
 
-Replacing @eq-enthalpydefdiffu into @eq-dUpdv:
+Substituting @eq-enthalpydefdiffu into @eq-dUpdv:
 
 $$
 dH -PdV = đ Q_P - PdV,
 $$ {#eq-dh1}
 
-which simplifies to:
+and canceling $-PdV$ from both sides leaves:
 
 $$
 dH = đ Q_P = n C_P dT.
 $$ {#eq-dh2}
 
-@Eq-dh2 establishes that the heat exchanged at constant pressure is equal to a new state function called the enthalpy, defined by @eq-enthalpydef. It also establishes a mathematical justification of the concept of heat capacity at constant pressure. Similarly to $C_V$, $C_P$ can now be interpreted as the partial derivative (a coefficient) of the new state function (the enthalpy):
+@Eq-dh2 shows that the heat exchanged at constant pressure equals the change in enthalpy, defined in @eq-enthalpydef. It also puts $C_P$ on the same mathematical footing as $C_V$, as the partial derivative of a state function:
 
 $$
 C_P = \left( \frac{\partial H} {\partial T} \right)_{P,n=1}.
 $$ {#eq-cpstatefunc}
 
-@Eq-cpstatefunc brings also a rigorous definition of heat capacity at constant pressure for 1 mol of substance:
+@Eq-cpstatefunc gives a rigorous definition of the molar heat capacity at constant pressure:
 
 ::: {#def-newdefcp}
 *The heat capacity of a substance, $C_P$, represents its ability to absorb **enthalpy** at constant **pressure**.*
 :::
 
 ## The First Law of Thermodynamics
-We finally come to a working definition of the first law. If we take an isolated system—i.e., a system that exchanges neither energy nor mass with its surroundings—its internal energy is conserved. If the internal energy is conserved, $dU=0$. Therefore, for an isolated system:
+
+We can now state a working form of the first law. If we take an isolated system—one that exchanges neither energy nor mass with its surroundings—its internal energy is conserved, so $dU=0$. Therefore, for an isolated system:
 
 $$
 đ Q = -đ W,
 $$ {#eq-heateqwork}
 
-and heat and work can be easily calculated using any of the appropriate formulas introduced in either @sec-workint or @sec-heatint.
+and heat and work can be calculated using the formulas from @sec-workint and @sec-heatint.
 
-The first law is a conservation law. It is intuitive since it comes directly from Lavoisier's principle of "nothing is lost, nothing is created, everything is transformed." Considering that the only system that is truly isolated is the universe, we can condense the first law in one simple sentence:
+The first law is a conservation law, echoing Lavoisier's famous principle that "nothing is lost, nothing is created, everything is transformed." Since the only truly isolated system is the universe as a whole, we can condense the first law into one short sentence:
 
 ::: {#def-firstlaw}
 *First Law of Thermodynamics:* The energy of the universe is conserved.
 :::
 
-
 ## Reversible and Irreversible Processes
 
-Let's now consider the cycle in @Fig-FigRevCyc. The process in this case starts from state 1 (system at $P_1V_1$), expands to state 2 (system at $P_2V_2$), and compresses back to state 1 (system back to $P_1V_1$).
+Now consider the cycle in @Fig-FigRevCyc: an ideal gas starts at state 1 ($P_1, V_1$), expands to state 2 ($P_2, V_2$), and is compressed back to state 1 ($P_1, V_1$).
 
+![Expansion/compression cycle of an ideal gas.](img/OEP_Figures.005.jpeg){#fig-FigRevCyc fig-alt="Cycle diagram with two curved arrows. The green arrow, labeled expansion, takes a piston-and-beaker system from state 1 (pressure P1, volume V1) to state 2 (pressure P2, volume V2). The blue arrow, labeled compression, brings it back from state 2 to state 1." width="80%"}
 
-![Expansion/Compression Cycle of an Ideal Gas.](img/OEP_Figures.005.jpeg){#fig-FigRevCyc fig-alt="Cycle diagram with two curved arrows. The green arrow, labeled expansion, takes a piston-and-beaker system from state 1 (pressure P1, volume V1) to state 2 (pressure P2, volume V2). The blue arrow, labeled compression, brings it back from state 2 to state 1." width="80%"}
-
-
-Since the process starts and finishes at the same state, the value of the internal energy at the end of the process will be the same as its value at the beginning, regardless of the path:^[recall that the internal energy is a state function, so its value depends exclusively on the conditions at the beginning and at the end. In a cycle, we're going back to the same point, so the conditions at the beginning and at the end are equal by definition.]
+Because the gas ends up right where it started, its internal energy has the exact same value at the end as at the beginning, no matter what path it took:^[Recall that internal energy is a state function, so it depends only on the initial and final states. In a cycle, those two states are the same by definition.]
 
 $$
 \oint dU=0,
 $$ {#eq-de0}
 
-where the symbol $\oint$ indicates an integral around a cycle. Considering the work associated with the cycle, however, the situation is radically different because it depends on the path that the system is taking, and in general
+where $\oint$ denotes an integral around a closed cycle. For work, however, the story is very different, because work depends on the path, and in general:
+
 $$
 \oint_{\text{path}} đW \neq 0.
 $$ {#eq-dw0}
 
-For instance, if we perform the expansion in one step, the work associated with it will be (using @eq-Wint3):^[notice that the work for the expansion is negative, as it should be.]
+Suppose we run the expansion in one step. Using @eq-Wint3, the work is:^[Notice that the expansion work is negative, as it should be.]
 
 $$
 W^{\text{expansion}}_{\text{1-step}}=-P_2(\underbrace{V_2-V_1}_{>0})<0,
 $$ {#eq-Wexp1}
 
-and if we also perform the compression in 1-step:^[notice that the work for the compression is positive, as it should be.]
+and if we also compress the gas back in one step:^[Notice that the compression work is positive, as it should be.]
 
 $$
 W^{\text{compression}}_{\text{1-step}}=-P_1(\underbrace{V_1-V_2}_{<0})>0.
 $$ {#eq-Wcomp1}
 
-With a little bit of math, it is easy to prove that the total work for the entire cycle is:
+Adding the two steps gives the total work for the cycle:
 
 $$
 \begin{aligned}
 W^{\text{cycle}}_{\text{1-step}} {} & =  W^{\text{expansion}}_{\text{1-step}}+W^{\text{compression}}_{\text{1-step}} \\
  & = -P_2(V_2-V_1)-P_1(V_1-V_2) \\
  & = -P_2(V_2-V_1)+P_1(V_2-V_1) \\
- & = (\underbrace{V_2-V_1}_{>0})(\underbrace{P_1-P_2}_{>0}) > 0,
+ & = (\underbrace{V_2-V_1}_{>0})(\underbrace{P_1-P_2}_{>0}) > 0.
 \end{aligned}
 $$ {#eq-Wtot1}
 
-or, in other words, the surroundings have to put more work into the compression than they get back from the expansion. Since the gas returns to its initial state, $\oint dU=0$, and this extra work must leave the system as heat. The energy is not destroyed, but part of the work has been degraded into heat.
+In other words, the surroundings have to put more work into compressing the gas than they got back when it expanded. Since the gas returns to its starting state ($\oint dU=0$), that leftover work has to leave the system as heat. No energy was destroyed, but some of the work was degraded into heat.
 
-> In practice, if we want to manually perform this cycle by pushing on the piston by hand, we will notice that it requires more energy to push down than the amount it gives back when we release it, and it moves back up.
+> In practice, if you run this cycle by pushing the piston with your hand, it takes more effort to push the piston down than you get back when you let it push back up.
 
-
-In contrast, if both the expansion and the compression happen in a quasi-static $\infty$-step manner, the work associated with them will be $W_{\text{max}}$ and $W_{\text{min}}$, respectively, which are calculated using @eq-WmaxV. The total work related to the cycle will be in this case:
+Now compare that with running both the expansion and the compression quasi-statically in $\infty$ steps. Here the expansion gives $W_{\text{max}}$ and the compression requires $W_{\text{min}}$, both calculated with @eq-WmaxV. The total work around the cycle is:
 
 $$
 \begin{aligned}
 W^{\text{cycle}}_{\infty\text{-step}} {} & = W^{\text{expansion}}_{\text{max}}+W^{\text{compression}}_{\text{min}} \\
  & = -nRT \ln \frac{V_f}{V_i}-nRT \ln \frac{V_i}{V_f} \\
- & = -nRT \underbrace{\left( \ln \frac{V_f}{V_i} - \ln \frac{V_f}{V_i} \right) }_{=0}  = 0,
+ & = -nRT \underbrace{\left( \ln \frac{V_f}{V_i} - \ln \frac{V_f}{V_i} \right) }_{=0}  = 0.
 \end{aligned}
 $$ {#eq-Wtot2}
 
-which means that, in this case, the work obtained from the expansion is exactly the work needed for the compression, and no work is degraded into heat.
+Now the work you recover during the expansion matches the work you spend during the compression, so none of it is lost as heat.
 
-> In practice, if we were able to perform this cycle manually by pushing the piston down by hand, we would notice that it requires the same amount of energy to push down as the amount it gives back when it moves up.
+> In practice, if you could run this cycle by hand, you would spend the exact same amount of energy pushing the piston down as you would get back when it moves back up.
 
-This process can happen both ways without losses, and is called *reversible*:
+A process that can run forward and backward like this without losses is called *reversible*:
 
 ::: {#def-reversible}
 *Reversible process:* A process whose direction can be inverted at any moment by an infinitesimally small change in the conditions of the surroundings (for example, an infinitesimally small increase of the external pressure), so that the system goes back through exactly the same states.^[Adapted from: Sears, F.W. and Salinger, G.L. (1986), Thermodynamics, Kinetic Theory, and Statistical Thermodynamics, 3rd edition (Addison-Wesley).]
 :::
 
-What does @Def-reversible imply in practice? Three things:
+In practice, @Def-reversible has a few important consequences:
 
-1. **A reversible process is quasi-static, and more.** It happens in an infinite number of infinitesimal steps, so the system passes through equilibrium states only (@def-quasistatic). In addition, at each step the system is balanced with its surroundings (for example, $P=P_{\text{ext}}$ at every moment), and there is no friction or other dissipation. Every reversible process is quasi-static, but a quasi-static process is not necessarily reversible: a piston that moves very slowly but with friction converts part of the work into heat at every step, and the process cannot be undone without leaving a trace. We will see a second example, a slow flow of heat between two bodies at different temperatures, in @sec-secondlaw.
-2. **A reversible process is the most efficient one.** A reversible expansion gives the maximum work, $W_{\text{max}}$, and a reversible compression requires the minimum work, $W_{\text{min}}$. Running a reversible process forward and then backward leaves no trace, neither in the system nor in the surroundings.
-3. **All real processes are irreversible.** Reversible processes are idealizations, like the ideal gas. We can approach them by carrying out a process slowly compared to the relaxation time of the system, and with as little friction as possible, but never reach them. Despite this, they are extremely useful, since they set the limits that real processes can only approach.
-
+1. **Every reversible process is quasi-static, though the reverse is not always true.** A reversible process takes infinitely many infinitesimal steps, keeping the system at equilibrium all along (@def-quasistatic), while also keeping it balanced with the surroundings ($P = P_{\text{ext}}$ at every instant) and completely free of friction or other losses. If a piston moves very slowly but rubs against the cylinder walls, the process can still be quasi-static, yet friction turns some work into heat at every step, so you cannot undo it cleanly. We will see a second example—slow heat flow between two bodies at different temperatures—in @sec-secondlaw.
+2. **Reversible processes are the most efficient possible.** A reversible expansion extracts the maximum work ($W_{\text{max}}$), and a reversible compression requires the minimum work ($W_{\text{min}}$). Run a reversible process forward and then back, and both the system and the surroundings return to their exact original states.
+3. **Every real process is irreversible.** Like the ideal gas, a reversible process is an idealization. We can get close to it by going slowly compared to the relaxation time and minimizing friction, even if we can never hit it exactly. Still, reversible processes are indispensable because they tell us the best possible efficiency any real process could hope to approach.
 
 ## Chapter Review {#sec-rev3}
+
 ### Key Ideas
-- **Internal energy, $U$,** is a state function: the energy contained in the system.
-- **The first law:** energy is conserved, $dU = đQ + đW$. Heat and work are path functions, but their sum is not.
-- **Ideal gas:** $U$ depends only on the temperature (Joule's experiment), so $\Delta U = 0$ for any isothermal process.
-- **Special processes:** $\Delta U = W$ in an adiabatic process, and $\Delta U = Q_V$ in an isochoric one, with $C_V = \frac{1}{n}\left(\frac{\partial U}{\partial T}\right)_V$.
-- **Enthalpy,** $H = U + PV$, is the state function whose change equals the heat at constant pressure, $\Delta H = Q_P$.
-- **Reversible processes** happen in infinitely many steps, always at equilibrium; an expansion followed by the reverse compression leaves no net work only if both are reversible.
+
+- **Internal energy ($U$)** is a state function representing the energy contained within the system.
+- **The first law:** energy is conserved, written differentially as $dU = đQ + đW$. Heat and work are path functions, yet their sum is a state function.
+- **Ideal gas:** Joule's expansion experiment shows that $U$ depends only on temperature, so $\Delta U = 0$ for any isothermal process in an ideal gas.
+- **Special processes:** $\Delta U = W$ when no heat is exchanged (adiabatic), and $\Delta U = Q_V$ at constant volume (isochoric), with $C_V = \frac{1}{n}\left(\frac{\partial U}{\partial T}\right)_V$.
+- **Enthalpy** ($H = U + PV$) is the state function whose change equals the heat exchanged at constant pressure ($\Delta H = Q_P$), with $C_P = \frac{1}{n}\left(\frac{\partial H}{\partial T}\right)_P$.
+- **Reversible processes** proceed in infinitely many balanced, frictionless steps. An expansion-compression cycle has zero net work only when both legs are reversible.
 
 ### Study Questions {#sec-quest3}
+
 **1. What is the internal energy of a system?**
 
 a. The kinetic energy of the system as a whole.

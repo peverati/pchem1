@@ -3,6 +3,7 @@ project:
   output-dir: docs   # website and PDF; the previous (bookdown) edition is kept in docs/old
   render:
     - "*.qmd"
+    - "!*_OLD.qmd"   # backup copies of chapters are not rendered
   post-render: scripts/sidebar_sections.py
   resources:
     - .nojekyll   # GitHub Pages: serve site_libs/ as is

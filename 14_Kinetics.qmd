@@ -5,47 +5,46 @@ aliases:
 ---
 
 # Chemical Kinetics {#sec-Kinetics}
-From thermodynamics, we can determine the spontaneity of a reaction and its extent, using $\Delta G$ and $K_{\text{eq}}$, respectively. However, thermodynamics does not provide any information on how *fast* the reaction is going to happen. For example, while the reaction that converts solid carbon from its diamond allotropic form into hexagonal graphite is thermodynamically spontaneous, it is so slow as to be virtually non-existent. Diamond is effectively a meta-stable phase. The speed of a chemical reaction is the subject of a branch of physical chemistry called chemical kinetics.
 
-A chemical kinetics study aims to find the *rate* of a reaction and to find the microscopic steps that compose it, determining its *mechanism*. In this last chapter, we will therefore leave equilibrium behind and look at how concentrations change with time, how we can measure the rate of a reaction, and why reactions speed up when we heat them. Keep in mind, however, that this chapter only gives a taste of chemical kinetics. Kinetics is a huge field of science in its own right: in many programs it is a full course, and entire textbooks are dedicated to it, covering topics such as reaction mechanisms, catalysis, and the theories that explain rate coefficients from the motion of molecules. Here, we will only present its foundations. If you want to go further, @sec-FurtherReading suggests some good textbooks on chemical kinetics.
+Thermodynamics tells us whether a reaction is spontaneous ($\Delta G$) and how far it proceeds at equilibrium ($K_{\text{eq}}$), but it says nothing about how *fast* the reaction occurs. The conversion of diamond into graphite, for instance, is thermodynamically spontaneous at room temperature, yet so slow that diamond behaves as a metastable phase for all practical purposes. Reaction speeds belong to a separate branch of physical chemistry: **chemical kinetics**.
+
+A kinetic study has two goals: measuring the *rate* of a reaction and uncovering the sequence of microscopic steps—its *mechanism*—that produces that rate. Here we step away from equilibrium to see how concentrations evolve over time, how reaction orders are determined experimentally, and why heating accelerates most reactions. Kinetics is a vast discipline that fills entire courses and textbooks—covering mechanisms, catalysis, and molecular rate theories—so this chapter covers only the foundations; @sec-FurtherReading lists several good books if you want to go further.
 
 ## Differential and Integrated Rate Laws {#sec-diffintk}
-The rate law of a chemical reaction is an equation that links the initial rate with the concentrations (or pressures) of the reactants. Rate laws usually include a constant parameter, $k$,  called the *rate coefficient*, and several parameters found at the exponent of the concentrations of the reactants, and are called *reaction orders*. The rate coefficient depends on several conditions, including the reaction type, the temperature, the surface area of an adsorbent, light irradiation, and others. The rate coefficient is usually represented with the lowercase letter $k$, and it should not be confused with the thermodynamic equilibrium constant that is generally designated with the uppercase letter $K$. Another useful concept in kinetics is the half-life, usually abbreviated with $t_{1/2}$. The half-life is defined as the time required to reach half of the initial reactant concentration.
 
-A reaction that happens in one single microscopic step is called elementary. Elementary reactions have reaction orders equal to the (integer) stoichiometric coefficients for each reactant. As such, only a limited number of elementary reactions are possible (four types are commonly observed), and they are classified according to their overall reaction order. The global reaction order of a reaction is calculated as the sum of each reactant's individual orders and is, at most, equal to three. The number of molecules that take part in an elementary step is called its *molecularity*: an elementary step involving one molecule is *unimolecular*, one involving two molecules is *bimolecular*, and one involving three molecules is *termolecular*. Keep in mind that the order is an experimental property of the rate law, while the molecularity describes a single microscopic step: the two coincide only for elementary reactions. We examine in detail the four most common reaction orders below.
+A **rate law** links the rate of a reaction to the concentrations (or partial pressures) of the reactants. It contains a proportionality constant $k$, called the *rate coefficient*, and exponents on the reactant concentrations called *reaction orders*. The rate coefficient depends on the reaction, the temperature, and experimental conditions such as catalyst surface area or light intensity; it is always written as lowercase $k$ to avoid confusion with the thermodynamic equilibrium constant $K$. Another convenient measure of reaction speed is the **half-life**, $t_{1/2}$—the time required for a reactant's concentration to fall to half its initial value.
+
+A reaction that occurs in a single microscopic step is called an **elementary reaction**. The number of molecules colliding or rearranging in an elementary step is its *molecularity*: one molecule is *unimolecular*, two is *bimolecular*, and three is *termolecular*. For elementary reactions—and only for elementary reactions—each reactant's order equals its integer stoichiometric coefficient, and the overall reaction order (the sum of the individual orders) equals the molecularity, which in practice never exceeds three. Below we examine the four most common rate laws.
 
 ### Zeroth-Order Reaction
-For a zeroth-order reaction, the reaction rate is independent of the concentration of a reactant. In other words, if we have a reaction of the type:
+
+In a zeroth-order reaction, the rate does not depend on the reactant concentration at all. For:
 
 $$
 \text{A}\longrightarrow\text{products}
 $$
 
-the differential rate law can be written:
+the differential rate law is:
 
 $$
-- \frac{d[\mathrm{A}]}{dt}=k_0 [\mathrm{A}]^0 = k_0,
+- \frac{d[\mathrm{A}]}{dt}=k_0 [\mathrm{A}]^0 = k_0.
 $$ {#eq-kin2}
 
-which shows that any change in the concentration of $\mathrm{A}$ will have no effect on the speed of the reaction. The minus sign on the left-hand side is required because the rate is always defined as a positive quantity, while the derivative is negative because the concentration of the reactant is diminishing with time.
-Separating the variables $[\mathrm{A}]$ and $t$ of @eq-kin2 and integrating both sides, we obtain the integrated rate law for a zeroth-order reaction as:
+The minus sign on the left ensures that the reaction rate is positive even though $[\mathrm{A}]$ decreases over time ($d[\mathrm{A}]/dt < 0$). Separating variables in @eq-kin2 and integrating from $t = 0$ to $t$ gives the integrated rate law:
 
 $$
 \begin{aligned}
-\int_{[\mathrm{A}]_0}^{[A]} d[\mathrm{A}] &= -k_0 \int_{t=0}^{t} dt \\
+\int_{[\mathrm{A}]_0}^{[\mathrm{A}]} d[\mathrm{A}] &= -k_0 \int_{t=0}^{t} dt \\
 [\mathrm{A}]-[\mathrm{A}]_0 &= -k_0 t \\ \\
 [\mathrm{A}]&=[\mathrm{A}]_0 -k_0 t.
 \end{aligned}
 $$ {#eq-kin3}
 
-Using the integrated rate law, we notice that the concentration of the reactant diminishes linearly with respect to time. A plot of $[\mathrm{A}]$ as a function of $t$, therefore, will result in a straight line with a slope equal to $-k_0$, as in the plot of @Fig-figk1.
+The concentration therefore drops linearly with time: plotting $[\mathrm{A}]$ against $t$ produces a straight line of slope $-k_0$ (@Fig-figk1).
 
+![Reaction rate plot for a zeroth-order reaction.](img/ch14_zeroth.png){#fig-figk1 fig-alt="Concentration of A versus time for a zeroth-order reaction: a straight line that decreases with slope minus k0 and reaches zero." width="70%"}
 
-![Reaction Rate Plot for a Zeroth-Order Reaction.](img/ch14_zeroth.png){#fig-figk1 fig-alt="Concentration of A versus time for a zeroth-order reaction: a straight line that decreases with slope minus k0 and reaches zero." width="70%"}
-
-
-@Eq-kin3 also suggests that the units of the rate coefficient for a zeroth-order reaction are of concentration divided by time, typically $\frac{\mathrm{M}}{\mathrm{s}}$, with $\mathrm{M}$ being the molar concentration in $\frac{\mathrm{mol}}{\mathrm{L}}$ and $\mathrm{s}$ the time in seconds.
-The half-life of a zero order reaction can be calculated from @eq-kin3, by replacing $[\mathrm{A}]$ with $\frac{1}{2}[\mathrm{A}]_0$:
+From @eq-kin3, $k_0$ has units of concentration per unit time, typically $\frac{\mathrm{M}}{\mathrm{s}}$ (where $\mathrm{M} = \mathrm{mol/L}$). Setting $[\mathrm{A}] = \frac{1}{2}[\mathrm{A}]_0$ in @eq-kin3 gives the half-life:
 
 $$
 \begin{aligned}
@@ -54,44 +53,39 @@ t_{1/2} &= \frac{[\mathrm{A}]_0}{2k_0}.
 \end{aligned}
 $$ {#eq-kin4}
 
-Zeroth-order reactions are common in several biochemical processes catalyzed by enzymes, such as the oxidation of ethanol to acetaldehyde in the liver by the alcohol dehydrogenase enzyme, which is zero-order in ethanol.
+Zeroth-order kinetics appear frequently in saturated enzyme-catalyzed processes—for example, the oxidation of ethanol to acetaldehyde in the liver by alcohol dehydrogenase, which runs at a constant rate once the enzyme is saturated with ethanol.
 
 ### First-Order Reaction
-In a first-order reaction, the rate is proportional to the concentration of a single reactant. If a first-order reaction is elementary, it involves a single molecule, and it is unimolecular (for example, an isomerization or a radioactive decay). However, many first-order reactions are not elementary, so we should not use the two words as synonyms. As for the previous case, if we consider a reaction of the type:
+
+In a first-order reaction, the rate is directly proportional to the concentration of one reactant. Elementary first-order reactions (such as simple isomerizations or radioactive decays) are unimolecular, though many multi-step reactions also follow first-order kinetics overall, so the two terms are not interchangeable. For:
 
 $$
 \mathrm{A}\rightarrow \text{products}
 $$
 
-the differential rate law for a first-order reaction is:
+the differential rate law is:
 
 $$
 - \frac{d[\mathrm{A}]}{dt}=k_1 [\mathrm{A}].
 $$ {#eq-kin6}
 
-Following the usual blueprint of separating the variables, and integrating both sides, we obtain the integrated rate law as:
+Separating variables and integrating gives:
 
 $$
 \begin{aligned}
-\int_{[\mathrm{A}]_0}^{[A]} \frac{d[\mathrm{A}]}{[\mathrm{A}]} &= -k_1 \int_{t=0}^{t} dt \\
+\int_{[\mathrm{A}]_0}^{[\mathrm{A}]} \frac{d[\mathrm{A}]}{[\mathrm{A}]} &= -k_1 \int_{t=0}^{t} dt \\
 \ln \frac{[\mathrm{A}]}{[\mathrm{A}]_0}&=-k_1 t\\ \\
 [\mathrm{A}] &= [\mathrm{A}]_0 \exp(-k_1 t).
 \end{aligned}
 $$ {#eq-kin7}
 
-Using the integrated rate law to plot the concentration of the reactant, $[\mathrm{A}]$, as a function of time, $t$, we obtain an exponential decay, as in @Fig-figk2.
+A direct plot of $[\mathrm{A}]$ versus $t$ shows an exponential decay (@Fig-figk2), whereas plotting $\ln[\mathrm{A}]$ versus $t$ yields a straight line with slope $-k_1$ (@Fig-figk3). From @eq-kin7, $k_1$ has units of inverse time (typically $\mathrm{s}^{-1}$), independent of concentration units; for this reason it is occasionally called a rate frequency.
 
+![Reaction rate plot for a first-order reaction.](img/ch14_first.png){#fig-figk2 fig-alt="Concentration of A versus time for a first-order reaction: an exponential decay that approaches zero." width="70%"}
 
-![Reaction Rate Plot for a First-Order Reaction.](img/ch14_first.png){#fig-figk2 fig-alt="Concentration of A versus time for a first-order reaction: an exponential decay that approaches zero." width="70%"}
+![Linear plot for a first-order reaction. Notice that the quantity on the y axis is ln[A].](img/ch14_first_lin.png){#fig-figk3 fig-alt="Natural logarithm of the concentration of A versus time for a first-order reaction: a straight line with slope minus k1." width="70%"}
 
-
-However, if we plot the logarithm of the concentration, $\ln[\mathrm{A}]$, as a function of time, we obtain a line with slope $-k_1$, as in the plot of @Fig-figk3. From @eq-kin7, we can also obtain the units for the rate coefficient for a first-order reaction, which typically is $\frac{1}{\mathrm{s}}$, independent of concentration. Since the rate coefficient for first-order reactions has units of inverse time, it is sometimes called the frequency rate.
-
-
-![Linear Plot for a First-Order Reaction. Notice that the Quantity on the y Axis is ln[A].](img/ch14_first_lin.png){#fig-figk3 fig-alt="Natural logarithm of the concentration of A versus time for a first-order reaction: a straight line with slope minus k1." width="70%"}
-
-
-The half-life of a first-order reaction is:
+Setting $[\mathrm{A}] = \frac{1}{2}[\mathrm{A}]_0$ in @eq-kin7 gives the half-life:
 
 $$
 \begin{aligned}
@@ -100,82 +94,74 @@ t_{1/2} &= \frac{\ln 2}{k_1}.
 \end{aligned}
 $$ {#eq-kin8}
 
-The half-life of a first-order reaction is independent of the initial concentration of the reactant. Therefore, the half-life can be used in place of the rate coefficient to describe the reaction rate. Typical examples of first-order reactions are radioactive decays. For radioactive isotopes, it is common to report their rate of decay in terms of their half-life. For example, the most stable uranium isotope, $^{238}\mathrm{U}$, has a half-life of $4.468\times 10^9$ years, while the most common fissile isotope of uranium, $^{235}\mathrm{U}$, has a half-life of $7.038\times 10^8$ years.^[Notice how large these numbers are for uranium. To put these numbers in perspective, we can compare them with the half-life of a common isotope of plutonium, $^{241}\mathrm{Pu}$, which is $t_{1/2}=14.3$ years.] Other examples of first-order reactions in chemistry are the class of S~N~1 nucleophilic substitution reactions in organic chemistry.
+Notice that $t_{1/2}$ does not depend on $[\mathrm{A}]_0$ at all, so the half-life alone characterizes the rate just as completely as $k_1$. Radioactive decay is the classic example: $^{238}\mathrm{U}$ has $t_{1/2} = 4.468 \times 10^9\;\text{years}$ and $^{235}\mathrm{U}$ has $t_{1/2} = 7.038 \times 10^8\;\text{years}$.^[For comparison, the common plutonium isotope $^{241}\mathrm{Pu}$ has a half-life of just $14.3\;\text{years}$.] In organic chemistry, $\text{S}_{\text{N}}1$ nucleophilic substitutions also obey first-order kinetics.
 
 ### Second-Order Reaction
-A reaction is second-order when the sum of the reaction orders is two. Elementary second-order reactions are also called *bimolecular reactions*. There are two possibilities, a simple one, where the reaction order of one reagent is two, or a more complicated one, with two reagents having each a reaction order of one.
 
-- For the simple case, we can write the reaction as:
-$$
-2\mathrm{A}\rightarrow \text{products}
-$$
-the differential rate law for a second-order reaction is:
+A reaction is second-order when the sum of the reaction orders equals two; elementary second-order steps are *bimolecular*. Two cases arise: a single reactant with order two, or two reactants that are each first-order.
+
+- **Single reactant ($2\mathrm{A} \rightarrow \text{products}$):** the differential rate law is:
 $$
 -\frac{d[\mathrm{A}]}{dt}=k_2 [\mathrm{A}]^2.
 $$ {#eq-kin10}
-Following the same procedure used for the two previous cases, we can obtain the integrated rate law as:
+Separating variables and integrating gives:
 $$
 \begin{aligned}
-\int_{[\mathrm{A}]_0}^{[A]} \frac{d[\mathrm{A}]}{[\mathrm{A}]^2} &= -k_2 \int_{t=0}^{t} dt \\
+\int_{[\mathrm{A}]_0}^{[\mathrm{A}]} \frac{d[\mathrm{A}]}{[\mathrm{A}]^2} &= -k_2 \int_{t=0}^{t} dt \\
 \frac{1}{[\mathrm{A}]}-\frac{1}{[\mathrm{A}]_0} &= k_2 t\\ \\
 \frac{1}{[\mathrm{A}]}&=\frac{1}{[\mathrm{A}]_0} + k_2 t.
 \end{aligned}
 $$ {#eq-kin11}
-As for first-order reactions, the plot of the concentration as a function of time shows a non-linear decay. However, if we plot the inverse of the concentration, $\frac{1}{[\mathrm{A}]}$, as a function of time, $t$, we obtain a line with slope $+k_2$, as in the plot of @Fig-figk4.
+While $[\mathrm{A}]$ decays nonlinearly with time, plotting $\frac{1}{[\mathrm{A}]}$ against $t$ yields a straight line with a *positive* slope $+k_2$ (@Fig-figk4)—in contrast to the negative slopes of zeroth- and first-order plots. From @eq-kin11, $k_2$ has units of $\frac{1}{\mathrm{M}\cdot\mathrm{s}}$.
 
+![Linear plot for a second-order reaction. Notice that the quantity on the y axis is 1/[A].](img/ch14_second_lin.png){#fig-figk4 fig-alt="Inverse of the concentration of A versus time for a second-order reaction: a straight line with positive slope k2." width="70%"}
 
-![Linear Plot for a Second-Order Reaction. Notice that the Quantity on the y Axis is 1/[A].](img/ch14_second_lin.png){#fig-figk4 fig-alt="Inverse of the concentration of A versus time for a second-order reaction: a straight line with positive slope k2." width="70%"}
-
-
-Notice that the line has a *positive* slope, in contrast with the previous two cases, for which the slopes were negative. The units of $k$ for a simple second order reaction are calculated from @eq-kin11 and typically are $\frac{1}{\mathrm{M}\cdot \mathrm{s}}$.
-The half-life of a simple second-order reaction is:
+The half-life is:
 $$
 \begin{aligned}
 \frac{1}{\frac{1}{2}[\mathrm{A}]_0}-\frac{1}{[\mathrm{A}]_0} &= k_2 t_{1/2} \\
 t_{1/2} &= \frac{1}{k_2 [\mathrm{A}]_0},
 \end{aligned}
 $$ {#eq-kin12}
-which, perhaps not surprisingly, depends on the initial concentration of the reactant, $[\mathrm{A}]_0$. Therefore, if we start with a higher concentration of the reactant, the half-life will be shorter, and the reaction will be faster. An example of simple second-order behavior is the reaction $\mathrm{NO}_2 + \mathrm{CO} \rightarrow \mathrm{NO} + \mathrm{CO}_2$, which is second-order in $\mathrm{NO}_2$ and zeroth-order in $\mathrm{CO}$.
+which is inversely proportional to $[\mathrm{A}]_0$: higher initial concentrations produce shorter half-lives. The gas-phase reaction $\mathrm{NO}_2 + \mathrm{CO} \rightarrow \mathrm{NO} + \mathrm{CO}_2$ follows this rate law, being second-order in $\mathrm{NO}_2$ and zeroth-order in $\mathrm{CO}$.
 
-- For the complex second-order case, the reaction is:
-$$
-\mathrm{A}+\mathrm{B}\rightarrow \text{products}
-$$
-and the differential rate law is:
+- **Two reactants ($\mathrm{A} + \mathrm{B} \rightarrow \text{products}$):** the differential rate law is:
 $$
 -\frac{d[\mathrm{A}]}{dt}=k'_2 [\mathrm{A}][\mathrm{B}].
 $$ {#eq-kin14}
-The differential equation in @eq-kin14 has two variables, and cannot be solved exactly unless an additional relationship is specified. If we assume that the initial concentrations of the two reactants are equal, then $[\mathrm{A}]=[\mathrm{B}]$ at any time $t$, and @eq-kin14 reduces to @eq-kin10. If the concentrations of the reactants are different, then the integrated rate law will assume the following shape:
+Because two concentrations vary simultaneously, integrating requires relating $[\mathrm{A}]$ and $[\mathrm{B}]$ through stoichiometry. If $[\mathrm{A}]_0 = [\mathrm{B}]_0$, then $[\mathrm{A}] = [\mathrm{B}]$ at all times and @eq-kin14 reduces to @eq-kin10. When $[\mathrm{A}]_0 \neq [\mathrm{B}]_0$, integration yields:
 $$
 \frac{\mathrm{[A]}}{\mathrm{[B]}} = \frac{\mathrm{[A]_0}}{\mathrm{[B]_0}} \exp \left\{ \left(\mathrm{[A]_0} - \mathrm{[B]_0}\right) k'_2t \right\}.
 $$ {#eq-kin15}
-The units of $k$ for a complex second order reaction can be calculated from @eq-kin15, and are the same as those for the simple case, $\frac{1}{\mathrm{M}\cdot \mathrm{s}}$.
-The half-life of a complex second-order reaction cannot be easily written since two different half-lives could, in principle, be defined for each of the corresponding reactants.
+The units of $k'_2$ remain $\frac{1}{\mathrm{M}\cdot\mathrm{s}}$, and no single half-life applies because $\mathrm{A}$ and $\mathrm{B}$ reach half their initial concentrations at different times.
 
 ### Third- and Higher-Order Reactions
-Although elementary reactions with order higher than two are possible, they are in practice infrequent, and only very few experimental third-order reactions are observed. Fourth-order or higher have never been observed because the probabilities for a simultaneous interaction between four molecules are essentially zero. Third-order elementary reactions are also called *termolecular reactions*. While termolecular reactions with three identical reactants are possible in principle, there is no known experimental example. Some complex third-order reactions are known, such as:
+
+Elementary reactions above second order are rare: only a handful of *termolecular* (third-order) reactions are known, and elementary fourth-order reactions have never been observed because the probability of four molecules colliding simultaneously is essentially zero. Even among termolecular reactions, no experimental example involves three identical molecules, though mixed third-order reactions do occur—for example:
 
 $$
 2\text{NO}_{(g)}+\text{O}_{2(g)}\longrightarrow 2\text{NO}_{2(g)}
 $$
 
-for which the differential rate law can be written as:
+which obeys:
 
 $$
 -\frac{dP_{\mathrm{O}_2}}{dt}=k_3 P_{\mathrm{NO}}^2 P_{\mathrm{O}_2}.
 $$ {#eq-kin17}
 
 ## Complex Rate Laws
-It is essential to specify that the order of a reaction and its molecularity are equal only for elementary reactions. Reactions that follow complex laws are composed of several elementary steps, and they usually have non-integer reaction orders, for at least one of the reactants.
+
+Most real reactions do not occur in a single elementary step; instead they proceed through multi-step mechanisms whose overall rate laws can be quite intricate and may even feature fractional reaction orders. Three basic multi-step motifs—consecutive, competitive, and opposed reactions—capture most of the essential behavior.
 
 ### Consecutive Reactions
-A reaction that happens following a sequence of two elementary steps can be written as follows:
+
+Consider a two-step sequence in which reactant $\mathrm{A}$ forms an intermediate $\mathrm{B}$ that then converts into product $\mathrm{C}$:
 
 $$
 \text{A}\xrightarrow{\;k_1\;}\text{B}\xrightarrow{\;k_2\;}\text{C}
 $$
 
-Assuming that each of the steps follows a first order kinetic law, and that only the reagent $\mathrm{A}$ is present at the beginning of the reaction, we can write the differential change in concentration of each species with respect to infinitesimal time $dt$, using the following formulas:
+Assuming both steps are first-order and only $\mathrm{A}$ is present at $t = 0$, the differential rate equations are:
 
 $$
 \begin{aligned}
@@ -185,34 +171,34 @@ $$
 \end{aligned}
 $$ {#eq-kincomp2}
 
-These three equations represent a system of differential equations with three unknown variables. Unfortunately, these equations are linearly dependent on each other, and they are not sufficient to solve the system for each variable. To do so, we need to include a fourth equation, coming from the conservation of mass:
+Because these three differential equations are linearly dependent (their derivatives sum to zero), we supplement them with conservation of mass:
 
 $$
 [\mathrm{A}]_0=[\mathrm{A}]+[\mathrm{B}]+[\mathrm{C}].
 $$ {#eq-kincomp3}
 
-Using the first equation in @eq-kincomp2, we can now replace the concentration $[\mathrm{A}]$ in the second equation and solve for $[\mathrm{B}]$:
+Substituting $[\mathrm{A}]$ from the first line of @eq-kincomp2 into the second line gives a linear first-order differential equation for $[\mathrm{B}]$:
 
 $$
-\frac{d[\mathrm{B}]}{dt}+k_2 [\mathrm{B}]=k_1 [\mathrm{A}]_0 \exp(-k_1 t),
+\frac{d[\mathrm{B}]}{dt}+k_2 [\mathrm{B}]=k_1 [\mathrm{A}]_0 \exp(-k_1 t).
 $$ {#eq-kincomp4}
 
-which can be simplified by multiplying both sides by $\exp (k_2t)$:
+Multiplying both sides by the integrating factor $\exp(k_2 t)$ turns the left-hand side into a single derivative:
 
 $$
 \begin{aligned}
 \left( \frac{d[\mathrm{B}]}{dt}+k_2 [\mathrm{B}] \right) \exp (k_2t) &= k_1 [\mathrm{A}]_0 \exp[(k_2-k_1) t] \\
-\Rightarrow \frac{d\left\{[\mathrm{B}]\exp (k_2t)\right\}}{dt} &= k_1 [\mathrm{A}]_0 \exp[(k_2-k_1) t],
+\Rightarrow \frac{d\left\{[\mathrm{B}]\exp (k_2t)\right\}}{dt} &= k_1 [\mathrm{A}]_0 \exp[(k_2-k_1) t].
 \end{aligned}
 $$ {#eq-kincomp5}
 
-which can then be integrated remembering that $[B]_0=0$, and $\int \exp(kx)=\frac{1}{k}\exp(kx)$:
+Integrating with $[\mathrm{B}]_0 = 0$ (using $\int \exp(kx)\,dx = \frac{1}{k}\exp(kx)$) gives:
 
 $$
-[\mathrm{B}] = \frac{k_1}{k_2-k_1} [\mathrm{A}]_0 [\exp(-k_1t)-\exp(-k_2t)].
+[\mathrm{B}] = \frac{k_1}{k_2-k_1} [\mathrm{A}]_0 [\exp(-k_1t)-\exp(-k_2t)],
 $$ {#eq-kincomp6}
 
-We can then use both $[\mathrm{A}]$, from @eq-kincomp2, and $[\mathrm{B}]$, from @eq-kincomp6, in @eq-kincomp3 to solve for $[\mathrm{C}]$:
+and substituting $[\mathrm{A}]$ and $[\mathrm{B}]$ into @eq-kincomp3 yields $[\mathrm{C}]$:
 
 $$
 \begin{aligned}
@@ -222,33 +208,29 @@ $$
 \end{aligned}
 $$ {#eq-kincomp7}
 
-From these results, we can distinguish two typical behaviors, depending on which of the two steps is the slowest. The slowest step in a sequence is called the *rate-determining step*, since, just like the narrowest point of a funnel, it limits how fast the whole process can go.
+The resulting concentration profiles depend strongly on which step is slower—the **rate-determining step**, which acts like the narrowest neck of a funnel in controlling the overall speed.
 
-The first behavior is observed when the second step is slower than, or comparable to, the first one. For example, @Fig-figk5 reports the concentrations with respect to time for $k_1=2k_2$. In this case, the rate-determining step is the second reaction. $\mathrm{A}$ is converted into $\mathrm{B}$ faster than $\mathrm{B}$ can be converted into $\mathrm{C}$, so the intermediate accumulates: its concentration grows, reaches a maximum, and then decreases as $\mathrm{A}$ runs out. The product $\mathrm{C}$ forms slowly at the beginning (notice the S shape of its curve), since it has to wait for $\mathrm{B}$ to build up.
+When the second step is slower than or comparable to the first ($k_1 = 2k_2$ in @Fig-figk5), $\mathrm{A}$ feeds $\mathrm{B}$ faster than $\mathrm{B}$ drains into $\mathrm{C}$. The intermediate $[\mathrm{B}]$ therefore builds up to a peak before decaying as $\mathrm{A}$ is depleted, while $[\mathrm{C}]$ shows an initial lag (an S-shaped curve) as it waits for $\mathrm{B}$ to accumulate.
 
+![Concentration plot for a process with two consecutive reactions with the second one being the rate-determining step.](img/ch14_consecutive_slow2.png){#fig-figk5 fig-alt="Relative concentrations versus time for consecutive reactions A to B to C, with k1 equal to 0.08 and k2 equal to 0.04 per second. A decays exponentially, the intermediate B rises to a maximum of about 0.5 and then decreases, and C grows with an S shape toward 1." width="75%"}
 
-![Concentration Plot for a Process with Two Consecutive Reactions with the Second One Being the Rate-Determining Step.](img/ch14_consecutive_slow2.png){#fig-figk5 fig-alt="Relative concentrations versus time for consecutive reactions A to B to C, with k1 equal to 0.08 and k2 equal to 0.04 per second. A decays exponentially, the intermediate B rises to a maximum of about 0.5 and then decreases, and C grows with an S shape toward 1." width="75%"}
+When the first step is much slower than the second ($k_1 \ll k_2$, @Fig-figk6), every molecule of $\mathrm{B}$ converts into $\mathrm{C}$ almost immediately. The concentration of $\mathrm{B}$ stays near zero throughout, and $\mathrm{C}$ appears at practically the same rate that $\mathrm{A}$ disappears—behaving just like an elementary reaction $\mathrm{A} \rightarrow \mathrm{C}$ with rate constant $k_1$.
 
+![Concentration plot for a process with two consecutive reactions with the first one being the rate-determining step.](img/ch14_consecutive_slow1.png){#fig-figk6 fig-alt="Relative concentrations versus time for consecutive reactions A to B to C, with k1 equal to 0.08 and k2 equal to 2.0 per second. A decays exponentially, the intermediate B stays close to zero at all times, and C rises almost as fast as A disappears." width="75%"}
 
-The second behavior is observed when the first step is much slower than the second one, $k_1\ll k_2$, as in the plot of @Fig-figk6. In this case, the rate-determining step is the first reaction. Every molecule of $\mathrm{B}$ is converted into $\mathrm{C}$ almost as soon as it is formed, so the concentration of the intermediate stays very small at all times, and $\mathrm{C}$ appears as fast as $\mathrm{A}$ disappears. As such, the process has the same rate law as an elementary reaction going directly from $\mathrm{A}$ to $\mathrm{C}$.
-
-
-![Concentration Plot for a Process with Two Consecutive Reactions with the First One Being the Rate-Determining Step.](img/ch14_consecutive_slow1.png){#fig-figk6 fig-alt="Relative concentrations versus time for consecutive reactions A to B to C, with k1 equal to 0.08 and k2 equal to 2.0 per second. A decays exponentially, the intermediate B stays close to zero at all times, and C rises almost as fast as A disappears." width="75%"}
-
-
-Since, in this second case, the concentration of $\mathrm{B}$ is small and almost constant throughout the process, we can approximate its derivative to zero. This simplification is known as the *steady-state approximation*, and it allows us to eliminate the intermediate from the treatment. Using the second line of @eq-kincomp2:
+Because $[\mathrm{B}]$ stays tiny and nearly flat in this second regime, we can set its time derivative to zero—the **steady-state approximation**—to eliminate the intermediate without solving the full differential equations. From the second line of @eq-kincomp2:
 
 $$
 \frac{d[\mathrm{B}]}{dt} = k_1 [\mathrm{A}]-k_2 [\mathrm{B}] \approx 0 \quad \Rightarrow \quad [\mathrm{B}] \approx \frac{k_1}{k_2}[\mathrm{A}],
 $$ {#eq-kinss}
 
-which is indeed very small, since $k_1\ll k_2$. Replacing @eq-kinss into the third line of @eq-kincomp2, the rate of formation of the product becomes:
+which is indeed small when $k_1 \ll k_2$. Substituting @eq-kinss into the third line of @eq-kincomp2 gives:
 
 $$
 \frac{d[\mathrm{C}]}{dt} = k_2 [\mathrm{B}] \approx k_1 [\mathrm{A}],
 $$ {#eq-kinss2}
 
-which is exactly the rate law of an elementary first-order reaction going directly from $\mathrm{A}$ to $\mathrm{C}$, with the rate coefficient of the slow step. The steady-state approximation is widely used to study processes that go through a series of very reactive intermediates, whose concentrations stay small and almost constant throughout the entire process:
+recovering simple first-order product formation governed by the slow step $k_1$. The steady-state approximation is one of the main workhorses of chemical kinetics whenever a mechanism passes through short-lived, highly reactive intermediates:
 
 $$
 \begin{aligned}
@@ -260,7 +242,7 @@ $$ {#eq-kincomp8}
 
 ### Competitive Reactions
 
-A process where two elementary reactions happen in parallel, competing with each other, can be written as follows:
+In a **competitive** (or parallel) mechanism, a single reactant branches into two products simultaneously:
 
 $$
 \begin{matrix}
@@ -272,7 +254,7 @@ A &   & \\
 \end{matrix}
 $$
 
-Assuming that each step follows first-order kinetics, we can write:
+Assuming both pathways are first-order, the rate equations and their integrated solutions (starting from pure $\mathrm{A}$) are:
 
 $$
 \begin{aligned}
@@ -282,13 +264,11 @@ $$
 \end{aligned}
 $$ {#eq-kincomp4b}
 
-The concentration of each of the species can then be plotted against time, obtaining the diagram reported in @Fig-figk7. The final concentrations of the products, $[\mathrm{B}]_f$ and $[\mathrm{C}]_f$, will depend on the values of the two rate coefficients. For example, if $k_1>k_2$, $[\mathrm{B}]_f>[\mathrm{C}]_f$, as in @Fig-figk7, but if $k_1<k_2$, $[\mathrm{B}]_f<[\mathrm{C}]_f$.
+As shown in @Fig-figk7, the product distribution is controlled by the relative magnitudes of $k_1$ and $k_2$: whenever $k_1 > k_2$, $[\mathrm{B}]_f > [\mathrm{C}]_f$, and vice versa.
 
+![Concentration plot for a process with two competitive reactions.](img/ch14_competitive.png){#fig-figk7 fig-alt="Relative concentrations versus time for competitive reactions, A to B with k1 equal to 0.04 and A to C with k2 equal to 0.02 per second. A decays exponentially, while B and C grow and level off at two thirds and one third, so that their ratio is always equal to k1 over k2." width="75%"}
 
-![Concentration Plot for a Process with Two Competitive Reactions.](img/ch14_competitive.png){#fig-figk7 fig-alt="Relative concentrations versus time for competitive reactions, A to B with k1 equal to 0.04 and A to C with k2 equal to 0.02 per second. A decays exponentially, while B and C grow and level off at two thirds and one third, so that their ratio is always equal to k1 over k2." width="75%"}
-
-
-An important relationship that can be derived from @eq-kincomp4b is that:
+Dividing the second line of @eq-kincomp4b by the third reveals that the product ratio stays fixed at all times:
 
 $$
 \frac{[\mathrm{B}]}{[\mathrm{C}]} =\frac{k_1}{k_2}.
@@ -296,13 +276,13 @@ $$ {#eq-kincomp5b}
 
 ### Opposed Reactions
 
-Another case of complex kinetic law happens when a pair of forward and reverse reactions occur simultaneously:
+In an **opposed** (reversible) reaction, forward and reverse elementary steps run concurrently at comparable rates:
 
 $$
 \mathrm{A}\underset{k_{-1}}{\overset{k_1}{\rightleftharpoons}}\mathrm{B}
 $$
 
-where the rate coefficients for the forward and backwards reaction, $k_1$ and $k_{-1}$, respectively, are not necessarily equal to each other, but comparable in magnitude. We can write the rate laws for each of these elementary steps as:
+Starting from pure $\mathrm{A}$ (so $[\mathrm{B}] = [\mathrm{A}]_0 - [\mathrm{A}]$), the net rate of change of $[\mathrm{A}]$ is:
 
 $$
 \begin{aligned}
@@ -311,7 +291,7 @@ $$
 \end{aligned}
 $$ {#eq-kinopp1}
 
-which can then be integrated to:
+which integrates to:
 
 $$
 \begin{aligned}
@@ -320,13 +300,9 @@ $$
 \end{aligned}
 $$ {#eq-kinopp2}
 
-These formulas can then be used to obtain the plots in @Fig-figkK.
+![Concentration plot for a process with two opposed reactions.](img/ch14_opposed.png){#fig-figkK fig-alt="Relative concentrations versus time for opposed reactions, A to B with k1 equal to 0.1 and back with k minus 1 equal to 0.05 per second. A decreases and B increases until they level off at one third and two thirds, marked by dotted lines, so that the ratio of the equilibrium concentrations equals the equilibrium constant, k1 over k minus 1, which is 2 for the rate constants of this example." width="75%"}
 
-
-![Concentration Plot for a Process with Two Opposed Reactions.](img/ch14_opposed.png){#fig-figkK fig-alt="Relative concentrations versus time for opposed reactions, A to B with k1 equal to 0.1 and back with k minus 1 equal to 0.05 per second. A decreases and B increases until they level off at one third and two thirds, marked by dotted lines, so that the ratio of the equilibrium concentrations equals the equilibrium constant, k1 over k minus 1, which is 2 for the rate constants of this example." width="75%"}
-
-
-As can be seen from the plots in @Fig-figkK, after a sufficiently long time, the system reaches a dynamic equilibrium, where the concentrations of $\mathrm{A}$ and $\mathrm{B}$ don't change. These equilibrium concentrations can be calculated replacing $t=\infty$ in @eq-kinopp2:
+As @Fig-figkK shows, both concentrations eventually level off at a **dynamic equilibrium**. Taking the limit $t \rightarrow \infty$ in @eq-kinopp2 gives the equilibrium concentrations:
 
 $$
 \begin{aligned}
@@ -335,7 +311,7 @@ $$
 \end{aligned}
 $$ {#eq-kinopp3}
 
-Considering that the concentrations of the species don't change at equilibrium:
+At equilibrium, the forward and reverse rates balance so that net concentrations stop changing:
 
 $$
 \begin{aligned}
@@ -345,10 +321,11 @@ $$
 \end{aligned}
 $$ {#eq-kinopp4}
 
-where $K_C$ is the equilibrium constant as defined in @sec-ChemicalEquilibrium. This is a rare link between kinetics and thermodynamics and appears only for opposed reactions after sufficient time has passed so that the system can reach the dynamic equilibrium.
+where $K_C$ is the concentration equilibrium constant from @sec-ChemicalEquilibrium. @Eq-kinopp4 is a direct bridge between kinetics and thermodynamics: once a reversible reaction reaches dynamic equilibrium, the ratio of its forward and reverse rate coefficients equals its thermodynamic equilibrium constant.
 
 ## Experimental Methods for Determination of Reaction Orders
-To experimentally measure the reaction rate, we need a method to measure concentration changes with respect to time. The simplest way to determine the reaction rate is to monitor the entire reaction as it proceeds and then plot the resulting data differently until a linear plot is found. A summary of the results obtained in @sec-diffintk and that is useful for this task is reported in the following table:
+
+Measuring a reaction order requires tracking how concentrations change over time. For a single-reactant reaction, the most direct approach is to follow $[\mathrm{A}](t)$ throughout the run and test which transformation from @sec-diffintk yields a straight line:
 
 \tiny
 |                           |                    *Zeroth-Order*                    |                 *First-Order*                |                   *Simple Second-Order*                   |                                                    *Complex Second-Order*                                                    |
@@ -360,32 +337,31 @@ To experimentally measure the reaction rate, we need a method to measure concent
 | **Half-life**             |         $t_{1/2}=\frac{[\mathrm{A}]_0}{2k_0}$        |          $t_{1/2}=\frac{\ln 2}{k_1}$         |           $t_{1/2}=\frac{1}{k_2 [\mathrm{A}]_0}$          |                                                      not easily defined                                                      |
 \normalsize
 
-However, this method works only if the reaction has few reactants, and it requires several measurements, each of which might be complicated to make. More useful methods to determine the reaction rate are the *initial rate* and the *isolation* methods that we describe below.
+When several reactants appear in the rate law, fitting a full concentration-time curve becomes cumbersome. Two experimental strategies—the *initial rates method* and the *isolation method*—handle multi-reactant kinetics cleanly.
 
 ### Initial Rates Method
 
-The *initial rates method* involves measuring the rate of a reaction as soon as it starts before any significant change in the concentrations of the reactants occurs. The initial rate method is practical only if the reaction is reasonably slow, but it can measure the rate unambiguously when more than one reactant is involved. For example, if we have a reaction with the following stoichiometry:
+In the **initial rates method**, we measure the reaction rate right at the start ($t \approx 0$), before reactant concentrations have changed appreciably, while varying one initial concentration at a time. For a general reaction:
 
 $$
-\alpha \mathrm{A} + \beta \mathrm{B} \xrightarrow{k} \text{products}
+a \mathrm{A} + b \mathrm{B} \xrightarrow{k} \text{products}
 $$
 
-the initial rate method can be used to determine the coefficients of the rate law:
+with rate law:
 
 $$
-\text{Rate}=k[\mathrm{A}]^{\alpha}[\mathrm{B}]^{\beta}
+\text{Rate}=k[\mathrm{A}]^{\alpha}[\mathrm{B}]^{\beta},
 $$ {#eq-kinini1}
 
+three runs suffice to determine both $\alpha$ and $\beta$. Consider the following dataset:
 
-by designing three experiments, where the initial concentrations of $\mathrm{A}$ and $\mathrm{B}$ are appropriately changed. For example, let's consider the following experimental data from three different experiments:
-
-|                        | $[\mathrm{A}]_0 \; (\text{M})$ | $[\mathrm{B}]_0 \; (\text{M})$ | $\text{initial rate}\;\left(\frac{M}{s}\right)$ |
+|                        | $[\mathrm{A}]_0 \; (\text{M})$ | $[\mathrm{B}]_0 \; (\text{M})$ | $\text{initial rate}\;\left(\frac{\mathrm{M}}{\mathrm{s}}\right)$ |
 | :--------------------- | :----------------------------: | :----------------------------: | :---------------------------------------------: |
 | $\text{Experiment 1:}$ |              0.10              |              0.10              |                      4.32                       |
 | $\text{Experiment 2:}$ |              0.15              |              0.10              |                      9.70                       |
 | $\text{Experiment 3:}$ |              0.10              |              0.20              |                      4.29                       |
 
-we can calculate $\alpha$ by taking the ratio of the rates measured in experiment 1 and 2:
+Taking the ratio of Experiments 1 and 2 cancels both $k$ and $[\mathrm{B}]_0^{\beta}$:
 
 $$
 \begin{aligned}
@@ -396,31 +372,29 @@ $$
 \end{aligned}
 $$ {#eq-kiniso1}
 
-$\beta$ can be calculated similarly by taking the ratio between experiments 1 and 3. Alternatively, we can also notice that the reaction rate does not change when the initial concentration $[\mathrm{B}]_0$ is doubled, therefore $\beta=0$.
+Comparing Experiments 1 and 3 shows that doubling $[\mathrm{B}]_0$ leaves the initial rate essentially unchanged ($4.32$ vs. $4.29\;\mathrm{M/s}$), so $\beta = 0$.
 
 ### Isolation Method
 
-Another method that is widely used to determine reaction orders is the *isolation method*. This method is performed by using large excess concentrations of all reactants but one. For example, if we have the following reaction with three reagents and unknown rate law:
+In the **isolation method**, all reactants except one are added in huge excess so that their concentrations stay practically constant throughout the run. For a three-reactant process:
 
 $$
-\alpha \mathrm{A} + \beta \mathrm{B} + \gamma \mathrm{C} \xrightarrow{k} \text{products}
+a \mathrm{A} + b \mathrm{B} + c \mathrm{C} \xrightarrow{k} \text{products}
 $$
 
-we can perform three different experiments, in each of which we use an excess amount of all reagents but one, such as:
-
-- Experiment 1: $[\mathrm{A}]_0=1\;\text{M},\quad [\mathrm{B}]_0=1000\;\text{M}, \quad [\mathrm{C}]_0=1000\;\text{M},$ in which the reaction order with respect to $\mathrm{A}$ is measured.
-
-- Experiment 2: $[\mathrm{A}]_0=1000\;\text{M},\quad [\mathrm{B}]_0=1\;\text{M}, \quad [\mathrm{C}]_0=1000\;\text{M},$ in which the reaction order with respect to $\mathrm{B}$ is measured.
-
-- Experiment 3: $[\mathrm{A}]_0=1000\;\text{M},\quad [\mathrm{B}]_0=1000\;\text{M}, \quad [\mathrm{C}]_0=1\;\text{M},$ in which the reaction order with respect to $\mathrm{C}$ is measured.
-
-From each experiment we can determine the *pseudo-order* of the reaction with respect to the reagent that is in minority concentration. For example, for the reaction above, we can write the rate law as:
+with rate law:
 
 $$
-\text{Rate}=k[\mathrm{A}]^{\alpha}[\mathrm{B}]^{\beta}[\mathrm{C}]^{\gamma}
+\text{Rate}=k[\mathrm{A}]^{\alpha}[\mathrm{B}]^{\beta}[\mathrm{C}]^{\gamma},
 $$ {#eq-kiniso2}
 
-and we can write the initial concentrations, $[X]_0$, and the final concentrations, $[X]_f$, of each of the species in experiment 1, as:
+we run three separate experiments, isolating one limiting reagent in each:
+
+- Experiment 1: $[\mathrm{A}]_0=1\;\text{M},\quad [\mathrm{B}]_0=1000\;\text{M}, \quad [\mathrm{C}]_0=1000\;\text{M}$ (isolates $\mathrm{A}$).
+- Experiment 2: $[\mathrm{A}]_0=1000\;\text{M},\quad [\mathrm{B}]_0=1\;\text{M}, \quad [\mathrm{C}]_0=1000\;\text{M}$ (isolates $\mathrm{B}$).
+- Experiment 3: $[\mathrm{A}]_0=1000\;\text{M},\quad [\mathrm{B}]_0=1000\;\text{M}, \quad [\mathrm{C}]_0=1\;\text{M}$ (isolates $\mathrm{C}$).
+
+In Experiment 1, even when $\mathrm{A}$ reacts to completion, $[\mathrm{B}]$ and $[\mathrm{C}]$ barely change:
 
 $$
 \begin{aligned}
@@ -430,60 +404,56 @@ $$
 \end{aligned}
 $$
 
-The coefficient $\alpha$ can then be determined by incorporating the concentration of the reactants in excess into the rate constant as:
+We can therefore absorb the nearly constant excess concentrations into an effective rate constant $k'$:
 
 $$
 \begin{aligned}
 \text{rate}&=k[\mathrm{A}]^{\alpha}\underbrace{[\mathrm{B}]^{\beta}[\mathrm{C}]^{\gamma}}_{\text{constant}} \\
-&= k'[\mathrm{A}]^{\alpha}
+&= k'[\mathrm{A}]^{\alpha},
 \end{aligned}
 $$
 
-and then determine $\alpha$ by verifying which order the data collected for $[\mathrm{A}]$ at various times fits. This can be simply achieved by using the zero-, first-, and second-order kinetic plots, as reported in the table above. We can determine $\beta$ and $\gamma$ by repeating the same procedure for the data from the other two experiments. For example, if we find for a specific reaction that $\alpha=$ 1, $\beta=2$, and $\gamma=0$, we can then say that the reaction is pseudo-order one in $\mathrm{A}$, pseudo-order two in $\mathrm{B}$, and pseudo-order zero in $\mathrm{C}$, with an overall reaction order of three.
+and find $\alpha$—the *pseudo-order* with respect to $\mathrm{A}$—using the single-reactant linear plots from the table above. Repeating the same analysis for Experiments 2 and 3 yields $\beta$ and $\gamma$; for example, finding $\alpha = 1$, $\beta = 2$, and $\gamma = 0$ gives pseudo-first-order kinetics in $\mathrm{A}$, pseudo-second-order in $\mathrm{B}$, and pseudo-zeroth-order in $\mathrm{C}$, for an overall order of three.
 
 ## Temperature Dependence of the Rate Coefficients
-The dependence of the rate coefficient, $k$, on the temperature is given by the **Arrhenius equation**. This formula was derived by Svante August Arrhenius (1859–1927) in 1889 and is based on the simple experimental observation that almost every chemical process gets faster when the temperature is increased. Working on data from equilibrium reactions previously reported by van 't Hoff, Arrhenius proposed the following simple exponential formula to explain the increase of $k$ when $T$ is increased:
+
+Almost every chemical reaction speeds up when heated. Building on van 't Hoff's work on temperature-dependent equilibria, Svante August Arrhenius (1859–1927) proposed in 1889 an exponential relation—the **Arrhenius equation**—linking the rate coefficient $k$ to temperature:
 
 $$
 k=A\exp\left( -\frac{E_a}{RT}\right),
 $$ {#eq-Arr1}
 
-where $A$ is the so-called Arrhenius pre-exponential factor, and $E_a$ is the activation energy. Both of these terms are independent of temperature,^[In theory, both $A$ and $E_a$ show a weak temperature dependence. However, they can be considered constants at most experimental conditions, since kinetic studies are usually performed in a small temperature range.] and they represent experimental quantities that are unique to each individual reaction. Since the vast majority of reactions speed up when the temperature increases, both $A$ and $E_a$ are positive.^[A few reactions, such as some recombinations of radicals, slow down when the temperature increases, and they show a negative *apparent* activation energy. These reactions are not elementary: their mechanism involves more than one step, and the measured $E_a$ is a combination of the activation energies of the individual steps.] The pre-exponential factor units are the same as the rate constant and will vary depending on the order of the reaction. As suggested by its name, the activation energy has units of energy per mole of substance, $\frac{\mathrm{J}}{\mathrm{mol}}$ in SI.
+where $A$ is the *pre-exponential factor* (with the same units as $k$) and $E_a$ is the *activation energy* (in $\mathrm{J/mol}$). Both parameters are reaction-specific empirical constants, nearly independent of temperature over typical laboratory ranges,^[In more detailed theories both $A$ and $E_a$ depend weakly on $T$, but treating them as constants works well across the narrow temperature windows of most kinetic experiments.] and positive for the vast majority of reactions.^[A few multi-step processes—such as certain radical recombinations—slow down upon heating and display a negative *apparent* activation energy, which reflects a composite of the individual step barriers.]
 
-What does @eq-Arr1 tell us?
+Because $T$ appears inside the exponential, $k$ rises steeply with temperature, and reactions with larger activation energies are more sensitive to heating. For a typical barrier of $E_a = 50\;\text{kJ/mol}$, raising the temperature from $298\;\text{K}$ to $308\;\text{K}$ roughly doubles $k$—the origin of the classic rule of thumb that reaction rates near room temperature double for every $10\;^\circ\text{C}$ rise. Physically, $A$ reflects how frequently molecules attempt to react, while $\exp(-E_a / RT)$ reflects the fraction of collisions energetic enough to clear the energy barrier.
 
-1. **The rate coefficient grows exponentially with temperature.** For a typical activation energy of $50\;\text{kJ/mol}$, increasing the temperature from $298\;\text{K}$ to $308\;\text{K}$ almost doubles $k$. This is the origin of the rule of thumb that reactions near room temperature roughly double their rate for every 10 °C.
-2. **Reactions with larger activation energies are more sensitive to temperature.** The larger $E_a$, the more a change in $T$ affects the exponential.
-3. **The exponential is the fraction of molecules that can react.** As we will see below, $E_a$ is the height of an energy barrier, and $\exp\left(-\frac{E_a}{RT}\right)$ is related to the fraction of collisions that have enough energy to overcome it, while $A$ is related to how often the molecules attempt to react.
-
-The Arrhenius equation is experimentally useful in its linearized form. Taking the logarithm of both sides of @eq-Arr1, we obtain $\ln k = \ln A - \frac{E_a}{R}\frac{1}{T}$, which is a straight line in a plot of $\ln k$ versus $1/T$. Applying @eq-Arr1 to two experiments taken at different temperatures, and taking the ratio between the results, we obtain:
-
+Taking the natural logarithm of @eq-Arr1 gives the linear form $\ln k = \ln A - \frac{E_a}{R}\frac{1}{T}$, so plotting $\ln k$ versus $1/T$ produces a straight line of slope $-E_a/R$ (@Fig-figk8). Comparing measurements at two temperatures $T_1$ and $T_2$ eliminates $A$ directly:
 
 $$
-\ln \frac{k_{T_2}}{k_{T_1}}=-\frac{E_a}{R}\left(\frac{1}{T_2}-\frac{1}{T_1}\right),
+\ln \frac{k_{T_2}}{k_{T_1}}=-\frac{E_a}{R}\left(\frac{1}{T_2}-\frac{1}{T_1}\right).
 $$ {#eq-Arr2}
 
-which gives the plot of @Fig-figk8, from which $E_a$ can be determined.
+![Arrhenius plot obtained using experimental data at two different temperatures.](img/ch14_arrhenius.png){#fig-figk8 fig-alt="Arrhenius plot of ln k versus 1 over T: a straight line with negative slope, minus the activation energy over R, through two measured points at 1 over T1 and 1 over T2." width="70%"}
 
+Arrhenius interpreted $E_a$ as the minimum energy reactants must acquire before they can rearrange into products. We visualize this by plotting the molecular potential energy $E$ along the **reaction coordinate**—the lowest-energy pathway connecting reactants to products (@Fig-figk9). Along this path, the energy climbs over a maximum called the *transition state* before dropping down to the products, and $E_a$ corresponds to the height of that barrier.
 
-![Arrhenius Plot Obtained Using Experimental Data at Two Different Temperatures.](img/ch14_arrhenius.png){#fig-figk8 fig-alt="Arrhenius plot of ln k versus 1 over T: a straight line with negative slope, minus the activation energy over R, through two measured points at 1 over T1 and 1 over T2." width="70%"}
+Note that the vertical axis $E$ is the *molecular* potential energy for a single atomic configuration (with no thermal kinetic energy or temperature), rather than the macroscopic internal energy $U$ used earlier in the book. Even so, the energy difference $\Delta E$ between products and reactants corresponds closely to the reaction internal energy $\Delta_{\text{rxn}} U$ measured by bomb calorimetry (@sec-calorimetry)—and for most reactions to $\Delta_{\text{rxn}} H$ as well, since the two differ only by $\Delta n_{\text{gas}}RT$ (@eq-DHDU).^[Transition-state theory draws the same profile in terms of Gibbs energy, replacing $E_a$ with the Gibbs energy of activation $\Delta G^{\ddagger}$ and $\Delta E$ with $\Delta_{\text{rxn}}G^{\circ}$; for reactions in solution, $E_a \approx \Delta H^{\ddagger} + RT$.] Crucially, the barrier height $E_a$ is independent of the overall reaction energy $\Delta E$: a reaction can be strongly downhill thermodynamically and yet remain imperceptibly slow if its activation barrier is high—exactly why diamond persists indefinitely instead of turning spontaneously into graphite.
 
-
-From empirical arguments, Arrhenius proposed the idea that reactants must acquire a minimum amount of energy before they can form any product. He called this amount of minimum energy the activation energy. We can motivate this assumption by plotting energy of a reaction along the reaction coordinate, as in @Fig-figk9. The reaction coordinate is defined as the minimum energy path that connects the reactants with the products. Along this path, the energy rises to a maximum, the *transition state*, before decreasing towards the products. The activation energy corresponds to the height of this barrier: only the molecules that collide with enough energy to reach the top of the barrier can turn into products. The vertical axis is the potential energy of the reacting molecules, $E$. Notice that $E$ is not the internal energy $U$ that we used throughout the book. $U$ is a thermodynamic property of a macroscopic sample at a given temperature, and it includes the kinetic energy of all its molecules. $E$, instead, is a molecular quantity: each point of the curve is the potential energy of a single arrangement of the atoms, with no kinetic energy and no temperature. The two are nonetheless closely related, and the difference $\Delta E$ between products and reactants is essentially the reaction energy, $\Delta_{\text{rxn}} U$, which we measured with a bomb calorimeter in @sec-calorimetry.^[More advanced treatments of kinetics, such as transition state theory, draw the same diagram in terms of the Gibbs energy, with an activation Gibbs energy $\Delta G^{\ddagger}$ in place of $E_a$, and with the products and reactants separated by $\Delta_{\text{rxn}} G^{\circ}$, which determines the equilibrium constant. The Arrhenius activation energy is related to the corresponding activation enthalpy, $E_a \approx \Delta H^{\ddagger} + RT$ for a reaction in solution.] For most reactions it is also close to $\Delta_{\text{rxn}} H$, since the two differ only by $\Delta n_{\text{gas}}RT$ (@eq-DHDU). Notice that the barrier does not depend on whether the reaction is exothermic or endothermic: a reaction can be strongly spontaneous and still be extremely slow if its barrier is high, as in the diamond-to-graphite example at the beginning of this chapter.
-
-
-![Energy Profile of a Reaction along the Reaction Coordinate (Schematic).](img/ch14_reaction_coordinate.png){#fig-figk9 fig-alt="Schematic potential energy profile of a reaction along the reaction coordinate. The curve starts flat at the reactants, rises to a maximum labeled transition state, and falls to the lower-energy products. A purple double arrow from the reactants to the top of the barrier is labeled E a, and a blue double arrow between reactants and products is labeled delta E." width="70%"}
+![Energy profile of a reaction along the reaction coordinate (schematic).](img/ch14_reaction_coordinate.png){#fig-figk9 fig-alt="Schematic potential energy profile of a reaction along the reaction coordinate. The curve starts flat at the reactants, rises to a maximum labeled transition state, and falls to the lower-energy products. A purple double arrow from the reactants to the top of the barrier is labeled E a, and a blue double arrow between reactants and products is labeled delta E." width="70%"}
 
 ## Chapter Review {#sec-rev14}
+
 ### Key Ideas
-- **Rate laws** relate the rate of a reaction to the concentrations; the order must be determined experimentally, and it equals the molecularity only for elementary reactions.
-- **Integrated rate laws:** $[\mathrm{A}]$ vs $t$ is linear for zeroth order, $\ln[\mathrm{A}]$ vs $t$ for first order, and $1/[\mathrm{A}]$ vs $t$ for second order.
-- **Half-life:** for a first-order reaction, $t_{1/2} = \frac{\ln 2}{k}$, independent of the initial concentration.
-- **Complex reactions:** in consecutive reactions, the slowest step controls the rate, and a short-lived intermediate can be treated with the steady-state approximation; competitive reactions give products in the ratio $k_1/k_2$; opposed reactions reach equilibrium with $K = k_1/k_{-1}$.
-- **Experimental methods:** the initial rates and isolation methods determine the order with respect to each reactant.
-- **Arrhenius equation:** $k = A\,e^{-E_a/RT}$, so a plot of $\ln k$ vs $1/T$ has slope $-E_a/R$.
+
+- **Rate laws** link reaction speed to reactant concentrations; reaction orders must be measured experimentally and equal the molecularity only for elementary steps.
+- **Integrated rate laws:** plotting $[\mathrm{A}]$ vs. $t$ is linear for zeroth order, $\ln[\mathrm{A}]$ vs. $t$ for first order, and $1/[\mathrm{A}]$ vs. $t$ for second order.
+- **Half-life:** for a first-order reaction, $t_{1/2} = \frac{\ln 2}{k_1}$, independent of the initial concentration.
+- **Complex reactions:** in consecutive reactions, the slowest step controls the rate and a short-lived intermediate can be eliminated via the steady-state approximation; competitive reactions yield products in the ratio $k_1 / k_2$; opposed reactions relax to dynamic equilibrium with $K_C = k_1 / k_{-1}$.
+- **Experimental methods:** the initial rates and isolation methods determine the individual reaction orders in multi-reactant systems.
+- **Arrhenius equation:** $k = A\,e^{-E_a/RT}$, so plotting $\ln k$ vs. $1/T$ gives a straight line of slope $-E_a/R$.
 
 ### Study Questions {#sec-quest14}
+
 **1. How does the rate of a zeroth-order reaction depend on the concentration of the reactant?**
 
 a. It is proportional to the concentration.

@@ -4,17 +4,18 @@ aliases:
 ---
 
 # Phase Equilibrium {#sec-PhaseEquilibrium}
-In @sec-RealGases, we saw that a non-ideal gas can be liquefied, and that the liquid and the gas can coexist under certain conditions. In @sec-GibbsFree, we introduced the chemical potential, the molar Gibbs energy of a substance, and we learned how it changes with temperature and pressure. In this chapter, we will put these two ideas together to understand when a pure substance is solid, liquid, or gas, and what happens at the boundaries between these phases. We will build the phase diagrams that chemists use every day, and we will derive the equations that tell us how melting and boiling points change with pressure.
+
+In @sec-RealGases, we saw that a real gas can condense into a liquid and that the two phases can coexist; in @sec-GibbsFree, we introduced the chemical potential of a pure substance and derived how it varies with temperature and pressure. Combining those two ideas tells us when a pure substance exists as a solid, liquid, or gas, and what happens along the boundaries where two phases meet. Here we construct the pressure–temperature phase diagrams chemists rely on every day and derive the equations governing how melting and boiling points shift with pressure.
 
 ## Phase Stability
 
-We have already encountered the gas, liquid, and solid phases and already discussed some of their properties. These terms are intuitive since these are the three most common states of matter.^[Other states of matter—such as plasma—are possible, but they are not usually observed at the values of temperature and pressure that classical thermodynamics is usually applied to. Discussion of these extreme cases is beyond the scope of this textbook.] For this reason, we have previously used the terms without the necessity of formally defining their meaning. However, a formal definition of "phase" is necessary to discuss several concepts in this chapter and the following ones:
+We have already worked with solids, liquids, and gases throughout this book, relying on everyday intuition for what those three states of matter are.^[Other states of matter—such as plasma—exist at extreme temperatures and pressures outside the scope of this textbook.] To analyze equilibria between them systematically, however, we need a precise definition of a **phase**:
 
 ::: {#def-phasedef}
 *Phase:* A region of the system with homogeneous chemical composition and physical state.
 :::
 
-Let's now use the total differential of the chemical potential and the definition of molar Gibbs energy for one component:
+For a single-component substance, the chemical potential $\mu$ is the molar Gibbs energy, so its total differential (@eq-dgdef2) is:
 
 $$
 \begin{aligned}
@@ -23,55 +24,47 @@ d\mu &= -SdT+\overline{V}dP,
 \end{aligned}
 $$ {#eq-muequal1}
 
-to write:
+giving the two partial derivatives:
 
 $$
 \left( \frac{\partial \mu}{\partial T} \right)_P=-S \qquad \left( \frac{\partial \mu}{\partial P} \right)_T =\overline{V}.
 $$ {#eq-muequal2}
 
-We can use these definitions to study the dependence of the chemical potential with respect to changes in pressure and temperature. If we plot $\mu$ as a function of $T$ using the first coefficient in @eq-muequal2, we obtain the diagram in @Fig-FigPhase1. The diagram presents three curves, each corresponding to one of the three most common states of matter – solid, liquid, and gas. As we saw in several previous chapters, the entropy of a phase is almost constant with respect to temperature,^[Think, for example, of the integral $\int SdT$, for which we can assume $S$ independent of temperature to obtain $S\Delta T$. In practice, the entropy increases slightly with the temperature. Therefore the curves in @Fig-FigPhase1 are slightly concave downwards (remember that they are obtained from values of $-S$, so if $S$ increases with $T$, the curves bend downwards.)] and therefore the three curves are essentially straight, with negative slopes equal to $-S$. Since the solid has the smallest entropy of the three phases, its line is the least steep.^[The solid line would become perfectly flat only as $T\rightarrow 0$, where, according to the third law, the entropy of a perfect crystal goes to zero. At any temperature at which a substance melts, the entropy of the solid is positive, and its line slopes downward.] The difference between the slopes of the three lines is explained by the fact that each of these states has a different value of entropy:
+The first derivative tells us how $\mu$ changes with temperature at fixed pressure (@Fig-FigPhase1). Because the molar entropy $S$ varies only slowly with temperature,^[Over modest temperature intervals, $S$ is nearly constant; because $S$ actually rises slightly with $T$, the curves of $\mu$ (whose slope is $-S$) are slightly concave downward.] each phase traces out an almost straight line with negative slope:
 
 $$
-\left( \frac{\partial \mu_{\text{solid}}}{\partial T} \right)_P =-S_{\text{s}} \qquad \left( \frac{\partial \mu_{\text{liquid}}}{\partial T} \right)_P =-S_{\text{l}} \qquad \left( \frac{\partial \mu_{\text{gas}}}{\partial T} \right)_P =-S_{\text{g}},
+\left( \frac{\partial \mu_{\text{solid}}}{\partial T} \right)_P =-S_{\text{s}} \qquad \left( \frac{\partial \mu_{\text{liquid}}}{\partial T} \right)_P =-S_{\text{l}} \qquad \left( \frac{\partial \mu_{\text{gas}}}{\partial T} \right)_P =-S_{\text{g}}.
 $$ {#eq-muequal3}
 
-and since the entropy of a gas is always bigger than the entropy of a liquid, which in turn, is yet bigger than the entropy of a solid ($S_{\text{g}} \gg S_{\text{l}}>S_{\text{s}}$), we obtain three lines with different slopes that intersect each other, as in @Fig-FigPhase1. What can we read from this diagram?
+Since $S_{\text{g}} \gg S_{\text{l}} > S_{\text{s}}$, the solid line has the gentlest downward slope and the gas line has the steepest, forcing the three lines to intersect (@Fig-FigPhase1).^[By the third law, the solid curve becomes horizontal only as $T \rightarrow 0$; at any temperature where a solid melts, $S_{\text{s}} > 0$ and its line slopes downward.]
 
-1. **The most stable phase has the lowest chemical potential.** At each temperature, the phase whose line is the lowest is the stable one (red segments in @Fig-FigPhase1). Just as a ball rolls downhill, matter moves spontaneously towards the phase with the lowest chemical potential, since this lowers the Gibbs energy at constant $T$ and $P$.
-2. **Phase changes happen where two lines cross.** At each intersection, the two phases have the same chemical potential, and they coexist. At the crossing between the solid and the liquid lines, the fusion (fus) process occurs, at the melting point $T_{\text{m}}$. At the crossing between the liquid and the gas lines, the vaporization (vap) process occurs, at the boiling point $T_{\text{b}}$.
-3. **Heating favors the phases with higher entropy.** Since the gas line is the steepest, the gas always wins at high enough temperature, while the solid always wins at low enough temperature.
-4. **The liquid can be skipped.** Depending on the substance and on the pressure, the solid line might intersect the gas line before the liquid line. When that occurs, the liquid phase is never observed, and the solid turns directly into gas, at the sublimation (subl) point $T_{\text{subl}}$.
+![Dependence of the chemical potentials of solid, liquid, and gas phases on temperature at constant pressure.](img/ch12_mu_vs_T.png){#fig-FigPhase1 fig-alt="Chemical potential versus temperature at constant pressure for the solid, liquid, and gas phases: three downward-sloping lines, least steep for the solid and steepest for the gas. The lowest line at each temperature, highlighted in red, is the most stable phase. The solid and liquid lines cross at the melting point, and the liquid and gas lines cross at the boiling point." width="60%"}
 
+At any given temperature, the stable phase is whichever one has the **lowest chemical potential** (highlighted in red in @Fig-FigPhase1): just as a ball rolls downhill, matter spontaneously converts into the phase with the lowest $\mu$ because doing so minimizes $G$ at constant $T$ and $P$. Because the gas line is the steepest, the solid always wins at sufficiently low temperatures and the gas always wins at sufficiently high temperatures. Phase transitions happen where two lines cross and their chemical potentials become equal—fusion (`fus`) at the melting point $T_{\text{m}}$ where solid and liquid meet, and vaporization (`vap`) at the boiling point $T_{\text{b}}$ where liquid and gas meet. Depending on the substance and the pressure, the solid line can even cross the gas line *before* reaching the liquid line; in that case, the liquid phase never appears and the solid turns directly into gas at the sublimation (`subl`) temperature $T_{\text{subl}}$.
 
-![Dependence of the Chemical Potentials of Solid, Liquid, and Gas Phases on Temperature at Constant Pressure.](img/ch12_mu_vs_T.png){#fig-FigPhase1 fig-alt="Chemical potential versus temperature at constant pressure for the solid, liquid, and gas phases: three downward-sloping lines, least steep for the solid and steepest for the gas. The lowest line at each temperature, highlighted in red, is the most stable phase. The solid and liquid lines cross at the melting point, and the liquid and gas lines cross at the boiling point." width="60%"}
+Now use the second relation in @eq-muequal2, $\left(\partial \mu / \partial P\right)_T = \overline{V}$, to see what happens when we change the pressure (@Fig-FigPhase2). Because molar volumes are positive, lowering the pressure shifts all three curves downward; and because $\overline{V}_{\text{g}} \gg \overline{V}_{\text{l}} \cong \overline{V}_{\text{s}}$, the gas curve drops dramatically while the liquid and solid curves barely budge. As a result, lowering the pressure shifts the liquid–gas intersection ($T_{\text{b}}$) strongly to the left, whereas the solid–liquid intersection ($T_{\text{m}}$) moves only slightly. For most substances ($\overline{V}_{\text{l}} > \overline{V}_{\text{s}}$), raising the pressure raises both $T_{\text{b}}$ and $T_{\text{m}}$. Water is a famous exception because liquid water is denser than ice ($\overline{V}_{\mathrm{H}_2\mathrm{O,l}} < \overline{V}_{\text{ice}}$), so compressing ice lowers its melting point.^[You may have heard that this pressure-melting is why ice skates glide. The effect is real, but far too small to explain ice skating: the pressure beneath a skate blade lowers the melting point by less than a degree, yet we can skate at $-20\;^\circ\mathrm{C}$. Ice is slippery primarily because of a thin, liquid-like surface layer and frictional heating.]
 
+![Effect of pressure on the chemical potential diagram.](img/ch12_mu_pressure.png){#fig-FigPhase2 fig-alt="Chemical potential versus temperature at two pressures. Lowering the pressure from P1 to P2 shifts the gas line down a lot, shown by a purple arrow, the liquid line down only slightly, and the solid line not at all. As a result, the boiling point moves to a much lower temperature, from T b at P1 to T b at P2, while the melting point moves only slightly, from T m at P1 to T m at P2. The crossings at P1 are marked by faded dots and those at P2 by full dots." width="60%"}
 
-The effects of pressure on this diagram can be studied using the second coefficient in @eq-muequal2. For the majority of substances, $\overline{V}_{\text{g}} \gg \overline{V}_{\text{l}} > \overline{V}_{\text{s}}$, hence the curves will shift to lower values when the pressure is reduced, as in @Fig-FigPhase2. Notice also that since $\overline{V}_{\text{l}} \cong \overline{V}_{\text{s}}$, the shifts for both the solid and liquid lines are much smaller than the shift for the gas line. These shifts also translate to different values of the junctions, which means the phase changes will occur at different temperatures. Therefore both the melting point and the boiling point in general increase when pressure is increased (and vice versa). Notice how the change for the melting point is always much smaller than the change for the boiling point.
-Water is a noticeable exception to this trend because $\overline{V}_{\mathrm{H}_2\mathrm{O,l}} < \overline{V}_{\text{ice}}$. This explains the experimental observation that increasing the pressure on ice lowers its melting point.^[You might have heard that this is why we can skate on ice. The effect is real, but far too small to explain skating: the pressure under the blade of a skate lowers the melting point of ice by less than one degree, while we can skate on ice at –20 °C. Ice is slippery mostly because of a very thin, liquid-like layer that is always present on its surface, and because of the heat produced by friction.]
-
-
-![Effect of Pressure on the Chemical Potential Diagram.](img/ch12_mu_pressure.png){#fig-FigPhase2 fig-alt="Chemical potential versus temperature at two pressures. Lowering the pressure from P1 to P2 shifts the gas line down a lot, shown by a purple arrow, the liquid line down only slightly, and the solid line not at all. As a result, the boiling point moves to a much lower temperature, from T b at P1 to T b at P2, while the melting point moves only slightly, from T m at P1 to T m at P2. The crossings at P1 are marked by faded dots and those at P2 by full dots." width="60%"}
-
-
-Considering the intersections between two lines, two phases are in equilibrium with each other at each of these points. For two or more phases to be in equilibrium, their chemical potentials must be equal:
+At any intersection where two phases $\alpha$ and $\beta$ coexist in equilibrium, their chemical potentials must match:
 
 $$
 \mu_{\alpha} = \mu_{\beta}.
 $$ {#eq-muequal}
 
-If we now change either the temperature or the pressure, the location of the intersection will be shifted (see again @Fig-FigPhase2 and the discussion above). For infinitesimal changes in variables, the new location will be:
+If we nudge $T$ and $P$ infinitesimally while staying right on the coexistence boundary, both chemical potentials must change by the same amount so that equilibrium is maintained:
 
 $$
 \mu_{\alpha} + d\mu_{\alpha}= \mu_{\beta}+d\mu_{\beta},
 $$ {#eq-muequalA}
 
-which using @eq-muequal, simply becomes:
+which, using @eq-muequal, simplifies to:
 
 $$
 d\mu_{\alpha}= d\mu_{\beta}.
 $$ {#eq-muequalB}
 
-Replacing the differential with the definition of chemical potential in @eq-muequal1, we obtain:
+Substituting @eq-muequal1 for each differential gives:
 
 $$
 \begin{aligned}
@@ -80,66 +73,64 @@ $$
 \end{aligned}
 $$ {#eq-muequalC}
 
-which can be rearranged into:
+or, solving for the slope $dP/dT$:
 
 $$
 \frac{dP}{dT}=\frac{\Delta S}{\Delta \overline{V}}.
 $$ {#eq-ClapeyronEq}
 
-This equation is known as the **Clapeyron equation**, and it is the mathematical relation at the basis of the pressure-temperature phase diagrams. Plotting the results of @eq-ClapeyronEq on a $PT$ phase diagram for common substances results in three lines representing the equilibrium between two different phases. Let's see what @eq-ClapeyronEq tells us about each line:
-
-1. **The slope of a phase boundary is the ratio between two differences.** It depends only on how much the entropy and the molar volume change when we go from one phase to the other.
-2. **The sign of the slope is decided by the volume change.** Going from a lower-temperature phase to a higher-temperature one, the entropy always increases ($\Delta S>0$). Therefore, the line slopes up if the volume increases ($\Delta\overline{V}>0$), and down if it decreases.
-3. **Small volume changes give steep lines.** When the two phases have almost the same molar volume, as for a solid and a liquid, $\Delta\overline{V}$ is small, and the line is almost vertical. When one of the phases is a gas, $\Delta\overline{V}$ is large, and the line is much flatter.
+This is the **Clapeyron equation**, which governs the slope of every phase-coexistence line on a $PT$ diagram. Whenever we go from a low-temperature phase to a high-temperature phase, $\Delta S > 0$, so the sign of the slope is fixed entirely by $\Delta \overline{V}$: the boundary tilts right ($dP/dT > 0$) if the substance expands upon heating ($\Delta \overline{V} > 0$) and tilts left ($dP/dT < 0$) if it contracts. Moreover, because $\Delta \overline{V}$ is tiny between two condensed phases and huge when a gas is involved, solid–liquid boundaries are nearly vertical while liquid–gas and solid–gas boundaries are much flatter.
 
 ## Gibbs Phase Rule
-In @sec-SystemVariables, we have already seen that the number of independent variables required to describe an ideal gas is two. This number was derived by counting the total number of variables $(3: P,\overline{V},T)$, and reducing it by one because the ideal gas law constrains the value of one of them, once the other two are fixed. For a generic system potentially containing more than one chemical substance in several different phases, however, the number of independent variables can be different than two. For a system composed of $c$ components (chemical substances) and $p$ phases, the number of independent variables, $f$, is given by the Gibbs phase rule:
+
+In @sec-SystemVariables, we saw that specifying the state of a pure ideal gas requires two independent intensive variables: there are three variables ($P, \overline{V}, T$) linked by one equation of state ($PV = RT$), leaving $3 - 1 = 2$. When a system contains $c$ chemical components distributed across $p$ coexisting phases, the number of independent intensive variables—called the **degrees of freedom**, $f$—is given by the **Gibbs phase rule**:
 
 $$
 f=c-p+2.
 $$ {#eq-Gibbsrule}
 
-The Gibbs phase rule derives from the fact that different phases are in equilibrium with each other at some conditions, resulting in the reduction of the number of independent variables at those conditions. More rigorously, when two phases are in thermodynamic equilibrium, their chemical potentials are equal (see @eq-muequal). For each equality, the number of independent variables—also called the number of *degrees of freedom*—is reduced by one. For example, the chemical potentials of the liquid and its vapor depend on both $T$ and $P$. But when these phases are in equilibrium with each other, their chemical potentials must be equal. If either the pressure or the temperature is fixed, the other variable will be uniquely determined by the equality relation. In other terms, when a liquid is in equilibrium with its vapor at a given pressure, the temperature is determined by the fact that the chemical potentials of the two phases are the same, and is denoted as the boiling temperature $T_{\text{b}}$. Similarly, at a given temperature, the pressure of the vapor is uniquely determined by the same equality relation and is denoted as the vapor pressure, $P^*$.
+The reduction in degrees of freedom comes directly from phase equilibrium. Whenever two phases coexist, their chemical potentials must be equal (@eq-muequal), and every equality removes one independent variable. For instance, a liquid and its vapor each depend on both $T$ and $P$, but at equilibrium $\mu_{\text{l}}(T,P) = \mu_{\text{g}}(T,P)$ ties $T$ and $P$ together: fixing the pressure uniquely fixes the boiling temperature $T_{\text{b}}$, and fixing the temperature uniquely fixes the equilibrium vapor pressure $P^*$.
 
-The Gibbs phase rule is obtained considering that the number of independent variables is given by the total number of variables minus the constraints. The total number of variables is given by temperature, pressure, plus all the variables required to describe each of the phases. The composition of each phase is determined by $(c-1)$ variables.^[For a 1-component system $c-1=1-1=0$, and no additional variable is required to determine the composition of each phase. For a 2-component system, however, each phase will contain both components, hence $c-1=2-1=1$ additional variable will be required to describe it–the mole fraction.] The number of constraints is determined by the number of possible equilibrium relations, which is $c(p-1)$ since the chemical potential of each component must be equal in all phases. The number of degrees of freedom $f$ is then given by $f=(c-1)p+2-c(p-1)$ $=c-p+2$, which is the Gibbs phase rule, as in @eq-Gibbsrule.
+We can derive @eq-Gibbsrule in general by subtracting the number of equilibrium constraints from the total number of intensive variables. Temperature and pressure provide $2$ variables, and describing the composition of each of the $p$ phases requires $(c - 1)$ independent mole fractions,^[For a single-component system, $c - 1 = 0$, so no composition variables are needed. For a two-component system, each phase requires $c - 1 = 1$ mole fraction to specify its composition.] giving $(c - 1)p + 2$ variables in all. At equilibrium, the chemical potential of each of the $c$ components must be identical across all $p$ phases, which imposes $(p - 1)$ equality conditions per component—or $c(p - 1)$ constraints altogether. Subtracting constraints from variables leaves:
 
-For a pure substance ($c=1$, so $f=3-p$), @eq-Gibbsrule gives:
+$$
+f = (c - 1)p + 2 - c(p - 1) = c - p + 2.
+$$
 
-1. **One phase, $f=2$.** We can change both $T$ and $P$ independently, and the substance stays in the same phase. In a $PT$ diagram, single phases are *areas*.
-2. **Two phases, $f=1$.** If we choose the temperature, the pressure at which the two phases coexist is fixed, and vice versa. Two-phase equilibria are *lines*.
-3. **Three phases, $f=0$.** Nothing can be chosen: three phases can coexist only at a single temperature and pressure. Three-phase equilibria are *points*.
+For a pure substance ($c = 1$, so $f = 3 - p$), the phase rule maps directly onto the geometry of a $PT$ phase diagram: a single phase ($p = 1$) has $f = 2$ degrees of freedom (both $T$ and $P$ can vary independently, sweeping out an *area*); two coexisting phases ($p = 2$) leave $f = 1$ degree of freedom (fixing $T$ fixes $P$, tracing a *line*); and three coexisting phases ($p = 3$) leave $f = 0$ degrees of freedom (coexistence can occur only at a single, invariant *point*).
 
 ## $PT$ Phase Diagrams
 
+![The pressure–temperature phase diagram of carbon dioxide (schematic, with the experimental triple and critical points; the pressure axis is logarithmic). The dashed green line shows, for comparison, an anomalous solid–liquid line with a negative slope, as for water.](img/ch12_PT_CO2.png){#fig-FigPhase3 fig-alt="Pressure-temperature phase diagram of carbon dioxide with a logarithmic pressure axis. The red solid-vapor line rises to the triple point at about 217 K and 5 bar. From there, the blue liquid-vapor line starts almost flat and then rises steeply to the critical point at 304 K and 74 bar, and the green solid-liquid line goes almost straight up. A dashed green line tilting slightly to the left shows an anomalous, water-like solid-liquid line. Labeled regions are solid, liquid, compressible liquid, vapor, gas, and supercritical fluid, and a dashed horizontal line marks 1 bar, where carbon dioxide sublimes." width="75%"}
 
-![The Pressure–Temperature Phase Diagram of Carbon Dioxide (Schematic, with the Experimental Triple and Critical Points; the Pressure Axis Is Logarithmic). The Dashed Green Line Shows, for Comparison, an Anomalous Solid–Liquid Line with a Negative Slope, as for Water.](img/ch12_PT_CO2.png){#fig-FigPhase3 fig-alt="Pressure-temperature phase diagram of carbon dioxide with a logarithmic pressure axis. The red solid-vapor line rises to the triple point at about 217 K and 5 bar. From there, the blue liquid-vapor line starts almost flat and then rises steeply to the critical point at 304 K and 74 bar, and the green solid-liquid line goes almost straight up. A dashed green line tilting slightly to the left shows an anomalous, water-like solid-liquid line. Labeled regions are solid, liquid, compressible liquid, vapor, gas, and supercritical fluid, and a dashed horizontal line marks 1 bar, where carbon dioxide sublimes." width="75%"}
-
-Let's now discuss the pressure–temperature diagram of a typical substance, as reported in @Fig-FigPhase3. Each of the lines reported in the diagram represents an equilibrium between two phases, and therefore it represents a condition that reduces the number of degrees of freedom to one. The lines can be determined using the Clapeyron equation, @eq-ClapeyronEq. The interpretation of each line is as follows:
+@Fig-FigPhase3 shows the $PT$ phase diagram of carbon dioxide. Each curve marks a two-phase boundary ($f = 1$) whose slope is given by the Clapeyron equation (@eq-ClapeyronEq). Let's examine each of the three coexistence lines in turn.
 
 ### Liquid $\rightleftarrows$ Gas Equilibrium
 
-For this equilibrium we can use Trouton's rule, @eq-trouton, and write:
+For vaporization, Trouton's rule (@eq-trouton) gives an estimate of the entropy change:
+
 $$
 \Delta_{\text{vap}} S = S_{\text{g}}-S_{\text{l}} \cong 88 \; \frac{\text{J}}{\text{mol K}} > 0\quad \text{always},
 $$ {#eq-PTdia1}
 
-where the entropy of vaporization is always positive, even for cases where the Trouton's rule is violated. The difference in molar volumes is easily obtained, since the volume of the gas is always much greater than the volume of the liquid:
+which remains strictly positive even for liquids that violate Trouton's rule. Because a gas occupies vastly more volume than a liquid, the volume change is also always positive:
 
 $$
 \overline{V}_{\text{g}} - \overline{V}_{\text{l}} \cong \overline{V}_{\text{g}} = 22.4\; \frac{\text{L}}{\text{mol}} >0\quad \text{always}.
 $$ {#eq-PTdia2}
 
-Replacing these values in the Clapeyron equation, we obtain:
+Substituting these estimates into the Clapeyron equation gives:
 
 $$
-\frac{dP}{dT}=\frac{88}{22.4}\left( \frac{0.0831}{8.31} \right) = 0.04\;\text{bar/K} > 0 \quad \text{always},
+\frac{dP}{dT}=\frac{88}{22.4}\left( \frac{0.0831}{8.31} \right) = 0.04\;\text{bar/K} > 0 \quad \text{always}.
 $$ {#eq-PTdia3}
 
-which is always positive, regardless of violations to Trouton's rule. Notice how small this value is: the liquid–gas line in @Fig-FigPhase3 is much flatter than the solid–liquid one.
+Even where Trouton's rule does not hold numerically, $dP/dT$ is always positive and relatively small, making the liquid–gas curve much gentler in slope than the solid–liquid boundary in @Fig-FigPhase3.
 
 ### Solid $\rightleftarrows$ Gas Equilibrium
 
-If we look at the signs of each quantity, this case is similar to the previous one:
+Sublimation has the same signs for $\Delta S$ and $\Delta \overline{V}$ as vaporization:
+
 $$
 \begin{aligned}
 \Delta_{\text{subl}} S &> 0 \quad \text{always} \\
@@ -149,66 +140,67 @@ $$
 \end{aligned}
 $$ {#eq-PTdi1}
 
-However, the entropy of sublimation is larger than the entropy of vaporization, since going from solid to gas is equivalent to melting and then vaporizing ($\Delta_{\text{subl}}S=\Delta_{\text{fus}}S+\Delta_{\text{vap}}S$). Near the triple point, where the two lines meet, the solid–gas line is therefore steeper than the liquid–gas one.
+Because turning a solid into a gas absorbs the entropy of both melting and vaporization ($\Delta_{\text{subl}}S = \Delta_{\text{fus}}S + \Delta_{\text{vap}}S$), $\Delta_{\text{subl}}S > \Delta_{\text{vap}}S$ while $\Delta_{\text{subl}}\overline{V} \cong \Delta_{\text{vap}}\overline{V} \cong \overline{V}_{\text{g}}$. Right at the triple point where the two curves meet, the solid–gas line therefore has a slightly steeper slope than the liquid–gas line.
 
 ### Solid $\rightleftarrows$ Liquid Equilibrium
 
-The final curve is for the solid-liquid equilibrium, for which we have:
+For melting, the entropy change is always positive because fusion is endothermic ($\Delta_{\text{fus}} H > 0$):
 
 $$
-\Delta_{\text{fus}} S = \frac{\Delta_{\text{fus}} H}{T_{\text{m}}} > 0 \quad \text{always},
+\Delta_{\text{fus}} S = \frac{\Delta_{\text{fus}} H}{T_{\text{m}}} > 0 \quad \text{always}.
 $$ {#eq-PTd1}
 
-since fusion is always an endothermic process, $(\Delta_{\text{fus}} H>0)$. On the other side:
+The volume change, however, depends on the substance:
 
 $$
 \Delta_{\text{fus}} \overline{V} = \overline{V}_{\text{l}} - \overline{V}_{\text{s}} > 0 \quad \text{generally}.
 $$
 
-In other words, the difference of the molar volume of the liquid and that of the solid is positive for most substances, but it might be negative (for example for $\mathrm{H}_2\mathrm{O}$). As such:
+Most substances expand upon melting, giving:
 
 $$
 \frac{dP}{dT} > 0 \quad \text{generally}.
 $$ {#eq-PTd2}
 
-For $\mathrm{H}_2\mathrm{O}$ and a few other substances, $\frac{dP}{dT}<0$, an anomalous behavior that has crucial consequences for the existence of life on earth.^[As is well explained by [Wikipedia's article on the properties of water](https://en.wikipedia.org/wiki/Properties_of_water#Density_of_water_and_ice): "The unusual density curve and lower density of ice than of water is vital to life—if water were most dense at the freezing point, then in winter the very cold water at the surface of lakes and other water bodies would sink, lakes could freeze from the bottom up, and all life in them would be killed. Furthermore, given that water is a good thermal insulator (due to its heat capacity), some frozen lakes might not completely thaw in summer. The layer of ice that floats on top insulates the water below. Water at about 4 °C (39 °F) also sinks to the bottom, thus keeping the temperature of the water at the bottom constant."] Because of its importance, this behavior is also depicted in @Fig-FigPhase3 using a dashed green line.
+For $\mathrm{H}_2\mathrm{O}$ and a handful of other substances, the solid is less dense than the liquid ($\Delta_{\text{fus}}\overline{V} < 0$), so $dP/dT < 0$—shown by the dashed green line in @Fig-FigPhase3. That negative slope is famously vital to aquatic life: because ice is less dense than liquid water, lakes freeze from the top down rather than from the bottom up, and the floating ice layer insulates the water beneath.^[See [Wikipedia's article on the properties of water](https://en.wikipedia.org/wiki/Properties_of_water#Density_of_water_and_ice) for more on water's density anomaly.]
 
-Since the differences in molar volumes between the solid and the liquid phases are usually small (changes are generally of the order of $10^{-3}\;\mathrm{L}$), $\frac{dP}{dT}$ is always much larger than for the previous two cases. The resulting lines for the solid–liquid equilibria are therefore almost vertical, regardless of the signs of their slopes.
+In either case, $\Delta_{\text{fus}}\overline{V}$ is tiny—typically on the order of $10^{-3}\;\mathrm{L/mol}$—so $|dP/dT|$ is orders of magnitude larger than for vaporization or sublimation. On a $PT$ diagram, the solid–liquid boundary is therefore nearly vertical.
 
 ### The Triple Point and the Critical Point
-The only point in the $PT$ diagram where all the three phases coexist is called the triple point. The number of degrees of freedom at the triple point for every 1-component diagram is $f=1-3+2=0$. The fact that the triple point has zero degrees of freedom means that its coordinates, $\{T_{\text{tp}},P_{\text{tp}},\overline{V}_{\text{tp}}\}$, are uniquely determined for each chemical substance. For this reason, the value of the triple point of water was fixed by definition—rather than measured—until 2019. This definition was necessary to establish the base unit of the thermodynamic temperature scale in the SI (the kelvin).^[For more information on the 2019 redefinition of the SI units, see [Wikipedia's article on the 2019 redefinition of the SI base units](https://en.wikipedia.org/wiki/2019_redefinition_of_the_SI_base_units).]
 
-In addition to the triple point where the solid, liquid, and gas phases meet, a triple point may involve more than one condensed phase. Triple points are common for substances with multiple solid phases (polymorphs), involving either two solid phases and a liquid one or three solid phases. Helium is a special case that presents a triple point involving two different fluid phases, called the lambda point. Since the number of degrees of freedom cannot be negative, the Gibbs phase rule for a 1-component diagram sets the limit to how many phases can coexist to just three. Therefore, quadruple points (or higher coexistence points) are not possible for pure substances, even for polymorphs.^[Notice that quadruple points are possible for 2-component diagrams.]
+The unique intersection where solid, liquid, and gas meet is the **triple point**. For any one-component system, $f = 1 - 3 + 2 = 0$ at the triple point, meaning its coordinates $\{T_{\text{tp}}, P_{\text{tp}}, \overline{V}_{\text{tp}}\}$ are fixed by nature for each pure substance. Until the 2019 SI redefinition, the triple point of water was assigned an exact defined temperature ($273.16\;\text{K}$) to anchor the kelvin scale.^[For details on how the kelvin is now defined via the Boltzmann constant, see [Wikipedia's article on the 2019 redefinition of the SI base units](https://en.wikipedia.org/wiki/2019_redefinition_of_the_SI_base_units).]
 
-Another point with a fixed position in the $PT$ diagram is the critical point, $\{T_{\text{c}},P_{\text{c}},\overline{V}_{\text{c}}\}$. We have already given the definition of the critical temperature in @def-criticalT. This point represents the end of the liquid–gas equilibrium curve. This point is also semantically important to define different regions of the phase diagram, as in @Fig-FigPhase3. A gas whose temperature is below the critical temperature is called a *vapor*, since it can be liquefied by compression. A gas whose temperature and pressure are above the critical ones is called a *supercritical fluid*. Finally, a liquid whose pressure is above the critical point is called a *compressible liquid*.^[Notice that the temperature of a liquid must be below the critical point, otherwise it is no longer a liquid but rather a supercritical fluid.]
+Substances with multiple crystal structures (polymorphs) can exhibit additional triple points—for example, where two solid polymorphs meet a liquid, or where three solid polymorphs coexist—and liquid helium even has a triple point involving two distinct fluid phases (the lambda point). Because $f$ cannot be negative, $f = 3 - p \geq 0$ caps the maximum number of coexisting phases in a pure substance at $p = 3$: a quadruple point is impossible for a single component.^[Quadruple points *can* occur in two-component systems, where $f = 2 - 4 + 2 = 0$.]
+
+At the upper end of the liquid–gas line lies the **critical point**, $\{T_{\text{c}}, P_{\text{c}}, \overline{V}_{\text{c}}\}$ (@def-criticalT), beyond which liquid and gas cease to be distinct phases. As labeled in @Fig-FigPhase3, a gas below $T_{\text{c}}$ is often called a *vapor* (because compression alone can liquefy it); above both $T_{\text{c}}$ and $P_{\text{c}}$, the substance enters the *supercritical fluid* region; and below $T_{\text{c}}$ at pressures above $P_{\text{c}}$, it is referred to as a *compressible liquid*.^[If a liquid is heated above $T_{\text{c}}$, it is no longer a liquid but a supercritical fluid.]
 
 ## The Clausius–Clapeyron Equation
-Let's now take a closer look at the equilibrium between a condensed phase and the gas phase. For both the vaporization and sublimation processes, Clausius showed that the Clapeyron equation can be simplified by using:
 
+Along the liquid–gas or solid–gas coexistence curve, Rudolf Clausius noticed that we can simplify the Clapeyron equation with two accurate approximations:
 
 $$
 \Delta_{\text{vap}} S = \frac{\Delta_{\text{vap}} H}{T} \qquad \Delta \overline{V}= \overline{V}_{\mathrm{g}} -\overline{V}_{\mathrm{l}} \cong \overline{V}_{\mathrm{g}},
 $$ {#eq-clacla1}
 
-resulting in:
+which turn @eq-ClapeyronEq into:
 
 $$
 \frac{dP}{dT} = \frac{ \Delta_{\text{vap}} S}{\Delta \overline{V}} \cong \frac{ \Delta_{\text{vap}} H}{T \overline{V}_{\mathrm{g}}}.
 $$ {#eq-clacla2}
 
-Using the ideal gas law to replace the molar volume of the gas, we obtain:
+Approximating the vapor as an ideal gas ($\overline{V}_{\mathrm{g}} = RT/P$) gives:
 
 $$
 \frac{dP}{dT} = \frac{P \Delta_{\text{vap}} H}{RT^2},
 $$ {#eq-clacla3}
 
-which can be rearranged as:
+or, separating variables:
 
 $$
 \frac{dP}{P} = \frac{\Delta_{\text{vap}} H}{R} \frac{dT}{T^2}.
 $$ {#eq-clacla}
 
-@Eq-clacla is known as the **Clausius–Clapeyron equation**, and it measures the dependence of the vapor pressure of a substance as a function of the temperature. The Clausius–Clapeyron equation can be integrated to obtain:
+@Eq-clacla is the **Clausius–Clapeyron equation**, which governs how vapor pressure varies with temperature. Assuming $\Delta_{\text{vap}} H$ is nearly constant over the temperature range of interest, integrating between $(T_i, P_i)$ and $(T_f, P_f)$ yields:
 
 $$
 \begin{aligned}
@@ -217,20 +209,21 @@ $$
 \end{aligned}
 $$ {#eq-clacla4}
 
-The integrated Clausius–Clapeyron equation shows that the vapor pressure depends exponentially on the temperature. Thus, even a small change in the temperature will result in a significant change in the vapor pressure. In fact, we daily use the fact that the vapor pressure of water changes drastically when we increase its temperature for cooking most of our food. For example, at an external pressure of 1 bar, it rapidly grows from $P^*=0.02\;\text{bar}$ to $P^*=1\;\text{bar}$ when the temperature is increased from $T=293\;\mathrm{K}$ (around room temperature) to $T=373\;\mathrm{K}$ (boiling point). The integrated Clausius–Clapeyron equation is also often used to determine the enthalpy of vaporization from measurements of vapor pressure at different temperatures.
-
-
+Because temperature sits inside an exponential when we solve for $P_f$, vapor pressure rises steeply even for modest increases in temperature. We rely on this every day in the kitchen: warming water from room temperature ($293\;\mathrm{K}$) to its normal boiling point ($373\;\mathrm{K}$) drives its vapor pressure up fifty-fold, from $P^* = 0.02\;\text{bar}$ to $P^* = 1\;\text{bar}$. Conversely, measuring vapor pressures at several temperatures and plotting $\ln P$ against $1/T$ gives a straight line of slope $-\Delta_{\text{vap}}H / R$, providing a standard experimental route to enthalpies of vaporization (and sublimation).
 
 ## Chapter Review {#sec-rev12}
+
 ### Key Ideas
-- **Phase stability:** at each $T$ and $P$, the most stable phase is the one with the lowest chemical potential. Since $\left(\frac{\partial \mu}{\partial T}\right)_P = -\overline{S}$, the gas line is the steepest.
-- **Phase equilibrium:** two phases coexist when their chemical potentials are equal.
-- **Clapeyron equation:** $\frac{dP}{dT} = \frac{\Delta H}{T\Delta \overline{V}}$ gives the slope of each line in the $PT$ diagram; the solid–liquid line of water has a negative slope because ice is less dense than liquid water.
-- **Clausius–Clapeyron equation:** $\ln\frac{P_f}{P_i} = -\frac{\Delta_{\text{vap}}H}{R}\left(\frac{1}{T_f} - \frac{1}{T_i}\right)$, so the vapor pressure grows exponentially with $T$.
-- **Gibbs phase rule:** $F = C - P + 2$. At the triple point of a pure substance, $F = 0$.
-- **Critical point:** the end of the liquid–gas line, above which liquid and gas cannot be distinguished.
+
+- **Phase stability:** at any given $T$ and $P$, the stable phase is the one with the lowest chemical potential. Because $\left(\frac{\partial \mu}{\partial T}\right)_P = -S$, the gas line slopes downward most steeply.
+- **Phase equilibrium:** two phases coexist where their chemical potentials are equal ($\mu_{\alpha} = \mu_{\beta}$).
+- **Clapeyron equation:** $\frac{dP}{dT} = \frac{\Delta S}{\Delta \overline{V}}$ gives the slope of every boundary on a $PT$ phase diagram; the solid–liquid line of water tilts left because ice has a larger molar volume than liquid water.
+- **Clausius–Clapeyron equation:** $\ln\frac{P_f}{P_i} = -\frac{\Delta_{\text{vap}}H}{R}\left(\frac{1}{T_f} - \frac{1}{T_i}\right)$, showing that vapor pressure increases exponentially with temperature.
+- **Gibbs phase rule:** $f = c - p + 2$. At the triple point of a pure substance, $f = 0$.
+- **Critical point:** the terminus of the liquid–gas line, beyond which liquid and gas merge into a supercritical fluid.
 
 ### Study Questions {#sec-quest12}
+
 **1. What is a phase?**
 
 a. A region of the system at constant temperature.
