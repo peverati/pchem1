@@ -117,7 +117,7 @@ $$ {#eq-Cpint}
 
 In thermodynamics, work ($W$) is energy transferred when a system exerts a force on its surroundings (or vice versa). We can measure work directly from its mechanical effects, such as lifting a weight or moving a piston. Its mathematical treatment is tricky, however, because *work is a path function*. In the sections below, we will see how to calculate work in the most common situations you will run into in thermodynamics.
 
-![Isothermal expansion of an ideal gas against a constant external pressure.](img/OEP_Figures.004.jpeg){#fig-Fig2c3 fig-alt="Beaker closed by a movable piston. The gas inside pushes on the piston with pressure P from below, while the external pressure pushes down from above. The piston rises from an initial position i to a final position f, a total height h obtained by summing the small displacements dh." width="50%"}
+![Isothermal expansion of an ideal gas against a constant external pressure.](img/ch2_piston.png){#fig-Fig2c3 fig-alt="Beaker closed by a movable piston. The gas inside pushes on the piston with pressure P from below, while the external pressure pushes down from above. The piston rises from an initial position i to a final position f, a total height h obtained by summing the small displacements dh." width="60%"}
 
 Consider the setup in @Fig-Fig2c3: a cylinder closed by a freely moving piston and filled with an ideal gas. It sits on a lab bench, so the only forces acting on the piston are the external pressure, $P_{\text{ext}}$, pushing down and the internal gas pressure, $P$, pushing up.^[For this thought experiment, we ignore minor effects such as friction between the piston and the cylinder walls.] The piston starts compressed in a non-equilibrium position $(i)$ and expands until it reaches a final equilibrium position $(f)$. How do we calculate the work ($W$) done by the system?
 
@@ -184,9 +184,9 @@ $$
 W_{\text{1-step}} = - \int_{i}^{f} P_{\text{ext}}dV = -P_{\text{ext}} \int_{i}^{f} dV = -P_{\text{ext}} (V_f-V_i).
 $$ {#eq-Wint3}
 
-Notice that the work is negative, because during an expansion the system does work on the surroundings (our chemistry sign convention). The absolute value of the work^[We use the absolute value here to avoid confusion over the negative sign of expansion work under @Def-chemistryconv.] corresponds to the red area in @fig-pv1step:
+Notice that the work is negative, because during an expansion the system does work on the surroundings (our chemistry sign convention). The absolute value of the work^[We use the absolute value here to avoid confusion over the negative sign of expansion work under @Def-chemistryconv.] corresponds to the blue area in @fig-pv1step:
 
-![Work for a one-step expansion against a constant external pressure: the red rectangle under the final pressure.](img/ch2_pv_1step.png){#fig-pv1step fig-alt="Same isotherm. A red hatched rectangle under the final pressure, from the initial to the final volume, represents the work of a one-step expansion, equal to the final pressure times the volume change." width="70%"}
+![Work for a one-step expansion against a constant external pressure: the blue rectangle under the final pressure.](img/ch2_pv_1step.png){#fig-pv1step fig-alt="Same isotherm. A blue hatched rectangle under the final pressure, from the initial to the final volume, represents the work of a one-step expansion, equal to the final pressure times the volume change." width="70%"}
 
 $$
 \left| W_{\text{1-step}} \right| = P_{\text{ext}} (V_f-V_i)
@@ -200,9 +200,9 @@ $$
 \left| W_A \right| = P_1 (V_1-V_i)
 $$ {#eq-Warea2}
 
-Process $B$ then expands the gas from $P_1$ to $P_f$ against constant pressure $P_f=P_{\text{ext}}$. Its work, $|W_B|$, is the green rectangle in @fig-pv2stepB:
+Process $B$ then expands the gas from $P_1$ to $P_f$ against constant pressure $P_f=P_{\text{ext}}$. Its work, $|W_B|$, is the dark red rectangle in @fig-pv2stepB:
 
-![Work for the second step of a two-step expansion: the green rectangle under the final pressure.](img/ch2_pv_2stepB.png){#fig-pv2stepB fig-alt="Same isotherm with the intermediate state 1. A green hatched rectangle under the final pressure, from the intermediate volume to the final volume, represents the work of the second step." width="70%"}
+![Work for the second step of a two-step expansion: the dark red rectangle under the final pressure.](img/ch2_pv_2stepB.png){#fig-pv2stepB fig-alt="Same isotherm with the intermediate state 1. A dark red hatched rectangle under the final pressure, from the intermediate volume to the final volume, represents the work of the second step." width="70%"}
 
 $$
 \left| W_B \right| = P_f (V_f-V_1)
@@ -210,7 +210,7 @@ $$ {#eq-Warea3}
 
 The total magnitude of the work for the two-step expansion is the sum of the two rectangles, shown in @fig-pv2step:
 
-![Total work for the two-step expansion: the sum of the blue and green rectangles.](img/ch2_pv_2step.png){#fig-pv2step fig-alt="Same isotherm with the blue and green rectangles of the two-step expansion together. Their combined area is larger than the single rectangle of the one-step expansion." width="70%"}
+![Total work for the two-step expansion: the sum of the blue and dark red rectangles.](img/ch2_pv_2step.png){#fig-pv2step fig-alt="Same isotherm with the blue and dark red rectangles of the two-step expansion together. Their combined area is larger than the single rectangle of the one-step expansion." width="70%"}
 
 $$
 \left| W_{\text{2-step}} \right| = \left| W_A \right| + \left| W_B \right| = P_1 (V_1-V_i)+P_f (V_f-V_1).
@@ -224,7 +224,7 @@ $$
 \left| W_{\infty \text{-step}} \right| = \left| W_{\text{max}} \right| = \sum_{n}^{\infty} P_n(V_n-V_{n-1}) = \int_{i}^{f} PdV.
 $$ {#eq-WintsolvedV2}
 
-![Maximum work for the isothermal expansion: the whole area under the isotherm, which is the limit of an expansion performed in more and more steps (6 steps in orange, 30 steps in green, $\infty$ steps in gray).](img/ch2_pv_max.png){#fig-pvmax fig-alt="Same isotherm with the whole area under the curve, from the initial to the final volume, shaded gray and labeled absolute value of the maximum work. An orange staircase of six steps and a finer green staircase of thirty steps under the curve show how a multi-step expansion approaches this area; the gray area corresponds to infinitely many steps." width="70%"}
+![Maximum work for the isothermal expansion: the whole area under the isotherm, which is the limit of an expansion performed in more and more steps (6 steps in blue, 30 steps in dark red, $\infty$ steps in gray).](img/ch2_pv_max.png){#fig-pvmax fig-alt="Same isotherm with the whole area under the curve, from the initial to the final volume, shaded gray and labeled absolute value of the maximum work. A blue staircase of six steps and a finer dark red staircase of thirty steps under the curve show how a multi-step expansion approaches this area; the gray area corresponds to infinitely many steps." width="70%"}
 
 For an ideal gas, we substitute $P=\frac{nRT}{V}$ into @eq-WintsolvedV2 and pull the constants $n$, $R$, and $T$ out of the integral:
 

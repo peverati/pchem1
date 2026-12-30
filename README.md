@@ -22,7 +22,21 @@ The previous bookdown version is preserved on the branch `bookdown`.
 
 - Chapters are `01_Basis.qmd` … `14_Kinetics.qmd`; the appendix (thermodynamic data tables) is `A1_Appendix.qmd`; the preface is `index.qmd`.
 - The chapter order is the `chapters:` list in `_quarto.yml`.
-- New figures go in `img/`. The plots named `img/R_*.png` were drawn once from the R code of the old bookdown chunks (see `_bookdown-archive/`); they can be replaced by new figures at any time.
+- New figures go in `img/`. The plots and drawings come from `scripts/make_figures_*.py`; run one from this folder as `python3 scripts/make_figures_ch2.py img` (needs numpy, scipy, matplotlib).
+- **Figure style: Coulomb6** (<https://peverati.github.io/>, set in `scripts/figstyle.py`). Six colors in order: black, cyan, wine, orange, green, indigo; axis labels as symbol/unit (`P/bar`); figures are drawn at their printed size, so the `width` in the `.qmd` must be the fraction given in the script (1 = 4.5 in, the text width of the PDF).
+- **Going back to an old drawing:** nine Keynote drawings were redrawn in December 2026. The old files are still in `img/`; to use one again, put its name back in the `.qmd` (and check the colors named in its `fig-alt`):
+
+  | New (in use) | Old |
+  |---|---|
+  | `ch2_piston.png` | `OEP_Figures.004.jpeg` |
+  | `ch3_joule.png` | `OEP_Figures.006.jpeg` |
+  | `ch3_piston_cycle.png` | `OEP_Figures.005.jpeg` |
+  | `ch4_joule_cycle.png` | `OEP_Figures.008.jpeg` |
+  | `ch4_heat_engine.png` | `OEP_Figures.009.jpeg` |
+  | `ch4_refrigerator.png` | `OEP_Figures.010.jpeg` |
+  | `ch5_spontaneity.png` | `OEP_Figures.011.jpeg` |
+  | `ch11_joule_thomson.png` | `OEP_Figures.015.jpeg` |
+  | `ch13_osmosis.png` | `OEP_Figures.035.jpeg` |
 
 ### 2. Preview while writing
 

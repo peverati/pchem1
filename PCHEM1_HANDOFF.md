@@ -83,7 +83,7 @@ Known limitations to keep in mind:
 - Give energies in kJ/mol together with the natural unit (E_h, eV, cm⁻¹), and state the conversions once.
 
 **Figures** (each chapter has its own script in `scripts/make_figures_*.py`, run from the project root as `python3 scripts/<script>.py img`):
-- **Style:** matplotlib with `font.family=serif` and `mathtext.fontset=cm`, font size around 16; the default tab color cycle; purple for nodes, special points and annotations; red/blue for positive/negative (or spin up/down).
+- **Style:** Coulomb6, set in `scripts/figstyle.py` (same file in both books): black, cyan, wine, orange, green, indigo, always in this order and with the matching dashes and markers; indigo for nodes, special points and annotations; wine/cyan for positive/negative (or spin up/down, hot/cold); gray for reference lines and two-phase regions. Labels are symbol/unit. Figures are drawn at printed size, and the `width` in the `.qmd` is the fraction given in the script.
 - **Computed, not hand-drawn:** figures come from real calculations or real data wherever possible. Captions say when a figure is schematic.
 - **Every figure chunk has:** a label `figNcM` (number, then chapter), a full `fig.cap`, and a plain-language `fig.alt` (no LaTeX). Example: `` ```{r Fig1c7, out.width='90%', fig.show='hold', echo=FALSE, fig.align='center', fig.cap='…', fig.alt='…'} ``
 - **No double quotes in `fig.cap`:** they break the HTML alt attribute.

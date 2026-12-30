@@ -166,7 +166,7 @@ The parameter $a$ accounts for the presence of intermolecular attractions (which
 
 ### Joule–Thomson Effect
 
-![The Joule–Thomson experiment.](img/OEP_Figures.015.jpeg){#fig-FigJT fig-alt="Joule-Thomson apparatus: a horizontal insulated tube divided by a porous plug, with a piston on each side. The left piston pushes the gas through the plug at temperature T1 and pressure P1, while the right piston moves out as the gas expands to temperature T2 and pressure P2." width="80%"}
+![The Joule–Thomson experiment.](img/ch11_joule_thomson.png){#fig-FigJT fig-alt="Joule-Thomson apparatus: a horizontal insulated tube divided by a porous plug, with a piston on each side. The left piston pushes the gas through the plug at temperature T1 and pressure P1, while the right piston moves out as the gas expands to temperature T2 and pressure P2." width="90%"}
 
 We have already met William Thomson, also known as Lord Kelvin, and his seminal work on the second law of thermodynamics. In conjunction with that work, Thomson is famous for developing a sensitive method for measuring the temperature changes related to the expansion of a gas. These experiments improved on the earlier work by James Joule, and Lord Kelvin's improved instrument depicted in @Fig-FigJT is named the **Joule–Thomson apparatus**. The apparatus is composed of two chambers, each with its own mobile piston. The chambers are connected via a valve or a porous plug. The entire equipment is also thermally isolated from the surroundings. This instrument is a more sensitive version of the Joule expansion apparatus that we already described in @sec-FirstLaw (compare with @Fig-FigJexp).
 
@@ -275,7 +275,7 @@ which is then interpreted as follows:
 
 The dependence of the compressibility factor on temperature (@Fig-Fig1Zb2) results in different plots for each of the two types of behavior.
 
-![Temperature dependence of the compressibility factor, computed with the van der Waals equation. The van der Waals Boyle temperature of CO$_2$ (about 1030 K) is higher than the experimental value of 713 K, since the van der Waals equation is only an approximate model.](img/ch11_z_vs_T.png){#fig-Fig1Zb2 fig-alt="Two plots of the compressibility factor z versus pressure at several temperatures, computed with the van der Waals equation. Left, hydrogen at 200, 500, and 1000 K: all curves rise above 1, and they flatten toward 1 as the temperature increases. Right, carbon dioxide at 350, 500, 1026, and 2000 K: at 350 and 500 K the curves dip below 1 before rising, at the Boyle temperature of 1026 K the curve stays close to 1 over a wide pressure range, and at 2000 K it rises slightly above 1." width="95%"}
+![Temperature dependence of the compressibility factor, computed with the van der Waals equation. The van der Waals Boyle temperature of CO$_2$ (about 1030 K) is higher than the experimental value of 713 K, since the van der Waals equation is only an approximate model.](img/ch11_z_vs_T.png){#fig-Fig1Zb2 fig-alt="Two plots of the compressibility factor z versus pressure at several temperatures, computed with the van der Waals equation. Left, hydrogen at 200, 500, and 1000 K: all curves rise above 1, and they flatten toward 1 as the temperature increases. Right, carbon dioxide at 350, 500, 1026, and 2000 K: at 350 and 500 K the curves dip below 1 before rising, at the Boyle temperature of 1026 K the curve stays close to 1 over a wide pressure range, and at 2000 K it rises slightly above 1." width="100%"}
 
 Both type I and type II non-ideal gases will approach the ideal gas behavior as $T\rightarrow \infty$, because $\frac{1}{RT}\rightarrow 0$ as $T\rightarrow \infty$. For type II gases, there are three interesting situations:
 
@@ -285,7 +285,7 @@ Both type I and type II non-ideal gases will approach the ideal gas behavior as 
 
 ### Phase Diagram of a Non-Ideal Gas
 
-![The pressure–volume diagram of a non-ideal gas, computed with the van der Waals equation in reduced units ($P/P_c$ and $\overline{V}/\overline{V}_c$). Below the critical temperature, the flat segments inside the green region mark the coexistence of liquid and vapor.](img/ch11_vdw_isotherms.png){#fig-FigPVni fig-alt="Pressure-volume diagram of a van der Waals fluid in reduced units, with isotherms from T1 to T5. The critical isotherm Tc, in black, touches the top of a green dome-shaped region labeled liquid plus vapor at the critical point, marked in red. Below Tc, the isotherms are flat inside the dome; the liquid region is to its left, and the vapor region is to its right. Above Tc, the isotherms are smooth, and the region is labeled gas." width="70%"}
+![The pressure–volume diagram of a non-ideal gas, computed with the van der Waals equation in reduced units ($P/P_c$ and $\overline{V}/\overline{V}_c$). Below the critical temperature, the flat segments inside the gray region mark the coexistence of liquid and vapor.](img/ch11_vdw_isotherms.png){#fig-FigPVni fig-alt="Pressure-volume diagram of a van der Waals fluid in reduced units, with isotherms from T1 to T5. The critical isotherm Tc, in black, touches the top of a gray dome-shaped region labeled liquid plus vapor at the critical point, marked in indigo. Below Tc, the isotherms are flat inside the dome; the liquid region is to its left, and the vapor region is to its right. Above Tc, the isotherms are smooth, and the region is labeled gas." width="80%"}
 
 Let's now turn our attention to the $P\overline{V}$ phase diagram of a non-ideal gas, reported in @Fig-FigPVni. We can start the analysis from an isotherm at a high temperature. Since every gas will behave as an ideal gas at those conditions, the corresponding isotherms will look similar to those of an ideal gas ($T_5$ and $T_4$ in @Fig-FigPVni). Lowering the temperature, we start to see the deviation from ideality getting more prominent ($T_3$ in @Fig-FigPVni) until we reach a particular temperature called the critical temperature, $T_c$:
 
@@ -293,7 +293,7 @@ Let's now turn our attention to the $P\overline{V}$ phase diagram of a non-ideal
 *Critical Temperature:* The temperature above which no appearance of a second phase is observed, regardless of how high the pressure becomes.
 :::
 
-At the critical temperature and below, the gas liquefies when the pressure is increased, along the flat segments inside the green region of @Fig-FigPVni. For this reason, the liquefaction of a gas is called a *critical phenomenon*.
+At the critical temperature and below, the gas liquefies when the pressure is increased, along the flat segments inside the gray region of @Fig-FigPVni. For this reason, the liquefaction of a gas is called a *critical phenomenon*.
 
 The critical temperature is the coordinate of a unique point, called the **critical point**, that can be visualized in the three-dimensional $P,T,\overline{V}$ diagram of each gas (a surface whose slices at constant temperature are the isotherms of @Fig-FigPVni). The critical point has coordinates $\{T_c,P_c, \overline{V}_c\}$. These critical coordinates can be determined from the vdW equation at the inflection point of the critical isotherm, as:
 
