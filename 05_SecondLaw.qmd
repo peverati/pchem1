@@ -103,9 +103,20 @@ where the equal sign holds for reversible cycles exclusively, while the inequali
 
 We are now ready to use the Clausius inequality to understand spontaneity. Let's consider an isolated system that undergoes an irreversible transformation from state 1 to state 2, and then let's bring it back from state 2 to state 1 along a reversible path, as in @Fig-FigJexpC2.
 
-![Spontaneous and non-spontaneous transformations in a cycle.](img/ch5_spontaneity.png){#fig-FigJexpC2 fig-alt="Cycle between state 1 (pressure P1, volume V1) and state 2 (pressure P2, volume V2). The top arrow, from 1 to 2, is labeled irreversible and spontaneous with a green check mark. The bottom arrow, from 2 to 1, is labeled reversible and non-spontaneous with a dark red cross." width="75%"}
+![An irreversible transformation of an isolated system ($1 \rightarrow 2$), closed by a reversible path driven by the surroundings ($2 \rightarrow 1$), which we use to calculate $\Delta S$.](img/ch5_spontaneity.png){#fig-FigJexpC2 fig-alt="Cycle between state 1 (pressure P1, volume V1) and state 2 (pressure P2, volume V2). The top arrow, from 1 to 2, is labeled irreversible, with a green check mark and the words spontaneous, isolated, Q equals 0. The bottom arrow, from 2 to 1, is labeled reversible, with the words driven from outside, path used to calculate delta S." width="75%"}
 
-Think again of the Joule expansion (@Fig-FigJexpC): the gas rushes spontaneously into the vacuum ($1 \rightarrow 2$), yet never compresses itself back ($2 \rightarrow 1$). Returning it to state 1 requires compressing it from the outside.^[Strictly speaking, during the reversible compression the system cannot remain isolated, since returning reversibly to state 1 requires exchanging heat and work with the surroundings. That does not affect our conclusion: we use the reversible leg purely as a calculation tool to get $\Delta S$ between states 1 and 2, and because entropy is a state function, the result does not depend on how the return actually happens. This makes the derivation a plausibility argument rather than a formal proof, though it gives the exact result.] Because one leg of the cycle is irreversible, the cycle as a whole is irreversible, so the Clausius inequality (@eq-clausiusineq) gives:
+Before we do the math, let's notice that there are two different questions that we can ask about a process, and that it is easy to confuse them. The first is *whether* the process happens on its own, under the given conditions. A process that does is called **spontaneous**. The second is *how* the process happens: **reversibly**, through a sequence of equilibrium states, or **irreversibly**, through states that are not at equilibrium. Think again of the Joule expansion (@Fig-FigJexpC): the gas rushes spontaneously into the vacuum ($1 \rightarrow 2$), and it does so irreversibly. The gas, however, never compresses itself back ($2 \rightarrow 1$). To return it to state 1, we must break the isolation and compress it from the outside. We could do this in many ways, fast or slow, but we choose to do it reversibly, since the reversible path is the one that lets us calculate $\Delta S$ with @eq-dentropyint. The two questions are independent of each other, as summarized in @tbl-spontrev.
+
+| | Irreversible | Reversible |
+|:--|:--|:--|
+| **Spontaneous** (happens on its own) | The gas expands into the vacuum; heat flows from a hot body to a cold one. | Only as an ideal limit, when the driving force is infinitesimally small. |
+| **Driven** (needs the surroundings) | The gas is compressed quickly by a piston; a real refrigerator pumps heat from cold to hot. | The gas is compressed infinitely slowly; an ideal Carnot refrigerator. |
+
+: Two independent questions about a process: does it happen on its own, and does it happen reversibly? {#tbl-spontrev}
+
+Notice the reversible column. A reversible process always sits on the edge between the two rows, since an infinitesimal change in the conditions is enough to reverse its direction. This is why it is not correct to call a reversible process non-spontaneous: it is the boundary between spontaneous and non-spontaneous processes.
+
+Let's now go back to the cycle in @Fig-FigJexpC2.^[The system is not isolated during the return leg, but this does not affect our conclusion: we use the reversible leg purely as a calculation tool to get $\Delta S$ between states 1 and 2, and because entropy is a state function, the result does not depend on how the return actually happens. This makes the derivation a plausibility argument rather than a formal proof, though it gives the exact result.] Because one leg of the cycle is irreversible, the cycle as a whole is irreversible, so the Clausius inequality (@eq-clausiusineq) gives:
 
 $$
 \int_1^2 \frac{đQ_{\mathrm{IRR}}}{T} + \int_2^1 \frac{đQ_{\mathrm{REV}}}{T} < 0.
@@ -123,7 +134,13 @@ $$
 \Delta S > 0.
 $$ {#eq-secondlaweq}
 
-This simple inequality answers the question we left hanging in @sec-ThermodynamicCycles. Every spontaneous process in an isolated system is irreversible and increases entropy ($\Delta S > 0$). Notice that entropy can increase even when no heat is exchanged at all: in the Joule expansion, $Q = 0$, yet $\Delta S > 0$ because we calculate $\Delta S$ along a reversible path between the same two states, where heat *is* exchanged (we will compute the exact number in @sec-thirdlaw). Conversely, the reverse process would have $\Delta S < 0$, which is why a gas never spontaneously retreats into half of its container.
+This simple inequality answers the question we left hanging in @sec-ThermodynamicCycles, and it gives us a criterion for the first of our two questions. For an isolated system:
+
+1. **$\Delta S > 0$: the process is spontaneous.** It happens on its own, and it is always irreversible, as the Joule expansion.
+2. **$\Delta S = 0$: the process is reversible.** The system is at equilibrium, and an infinitesimal change is enough to push it in either direction.
+3. **$\Delta S < 0$: the process is non-spontaneous.** It never happens on its own, while its reverse does. This is why a gas never spontaneously retreats into half of its container.
+
+Notice that entropy can increase even when no heat is exchanged at all: in the Joule expansion, $Q = 0$, yet $\Delta S > 0$ because we calculate $\Delta S$ along a reversible path between the same two states, where heat *is* exchanged (we will compute the exact number in @sec-thirdlaw).
 
 Because the only truly isolated system is the universe as a whole, we can state the second law of thermodynamics in one sentence:
 

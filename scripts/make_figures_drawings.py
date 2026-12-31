@@ -179,8 +179,11 @@ def piston_cycle(path, top, bottom, extra=None):
 
 
 def spontaneity(ax):
-    line(ax, [-0.28, -0.08, 0.32], [1.18, 0.96, 1.5], GREEN, 3.0); text(ax, 0, 0.55, "spontaneous", color=GREEN, size=9.5)
-    line(ax, [-0.24, 0.24], [-1.42, -0.98], WINE, 3.0); line(ax, [-0.24, 0.24], [-0.98, -1.42], WINE, 3.0); text(ax, 0, -0.55, "non-spontaneous", color=WINE, size=9.5)
+    """Fig. 5.1: the top leg is what the isolated system does by itself; the bottom leg is a reversible path,
+    driven by the surroundings, used only to calculate Delta S (it is not labelled non-spontaneous)."""
+    line(ax, [-0.28, -0.08, 0.32], [1.33, 1.11, 1.65], GREEN, 3.0)
+    text(ax, 0, 0.72, "spontaneous", color=GREEN, size=9.5); text(ax, 0, 0.3, r"isolated, $Q=0$", size=8.5)
+    text(ax, 0, -0.42, "driven from outside", color=WINE, size=9.5); text(ax, 0, -0.84, r"path used to calculate $\Delta S$", size=8.5)
 
 
 piston_cycle(f"{out}/ch3_piston_cycle.png", "EXPANSION", "COMPRESSION")

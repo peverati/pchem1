@@ -632,17 +632,54 @@ dS = \frac{đQ_{\mathrm{REV}}}{T}.
 <section id="sec-secondlaw" class="level2" data-number="5.3">
 <h2 data-number="5.3" class="anchored" data-anchor-id="sec-secondlaw"><span class="header-section-number">5.3</span> The Second Law of Thermodynamics</h2>
 <p>We are now ready to use the Clausius inequality to understand spontaneity. Let’s consider an isolated system that undergoes an irreversible transformation from state 1 to state 2, and then let’s bring it back from state 2 to state 1 along a reversible path, as in <a href="#fig-FigJexpC2" class="quarto-xref">Fig.&nbsp;<span>5.1</span></a>.</p>
-<div id="fig-FigJexpC2" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Cycle between state 1 (pressure P1, volume V1) and state 2 (pressure P2, volume V2). The top arrow, from 1 to 2, is labeled irreversible and spontaneous with a green check mark. The bottom arrow, from 2 to 1, is labeled reversible and non-spontaneous with a dark red cross.">
+<div id="fig-FigJexpC2" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Cycle between state 1 (pressure P1, volume V1) and state 2 (pressure P2, volume V2). The top arrow, from 1 to 2, is labeled irreversible, with a green check mark and the words spontaneous, isolated, Q equals 0. The bottom arrow, from 2 to 1, is labeled reversible, with the words driven from outside, path used to calculate delta S.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-FigJexpC2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="img/ch5_spontaneity.png" class="img-fluid figure-img" style="width:75.0%" alt="Cycle between state 1 (pressure P1, volume V1) and state 2 (pressure P2, volume V2). The top arrow, from 1 to 2, is labeled irreversible and spontaneous with a green check mark. The bottom arrow, from 2 to 1, is labeled reversible and non-spontaneous with a dark red cross.">
+<img src="img/ch5_spontaneity.png" class="img-fluid figure-img" style="width:75.0%" alt="Cycle between state 1 (pressure P1, volume V1) and state 2 (pressure P2, volume V2). The top arrow, from 1 to 2, is labeled irreversible, with a green check mark and the words spontaneous, isolated, Q equals 0. The bottom arrow, from 2 to 1, is labeled reversible, with the words driven from outside, path used to calculate delta S.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-FigJexpC2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5.1: Spontaneous and non-spontaneous transformations in a cycle.
+Figure&nbsp;5.1: An irreversible transformation of an isolated system (<span class="math inline">\(1 \rightarrow 2\)</span>), closed by a reversible path driven by the surroundings (<span class="math inline">\(2 \rightarrow 1\)</span>), which we use to calculate <span class="math inline">\(\Delta S\)</span>.
 </figcaption>
 </figure>
 </div>
-<p>Think again of the Joule expansion (<a href="04_ThermodynamicCycles.html#fig-FigJexpC" class="quarto-xref">Fig.&nbsp;<span>4.1</span></a>): the gas rushes spontaneously into the vacuum (<span class="math inline">\(1 \rightarrow 2\)</span>), yet never compresses itself back (<span class="math inline">\(2 \rightarrow 1\)</span>). Returning it to state 1 requires compressing it from the outside.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> Because one leg of the cycle is irreversible, the cycle as a whole is irreversible, so the Clausius inequality (<a href="#eq-clausiusineq" class="quarto-xref">Eq.&nbsp;<span>5.12</span></a>) gives:</p>
+<p>Before we do the math, let’s notice that there are two different questions that we can ask about a process, and that it is easy to confuse them. The first is <em>whether</em> the process happens on its own, under the given conditions. A process that does is called <strong>spontaneous</strong>. The second is <em>how</em> the process happens: <strong>reversibly</strong>, through a sequence of equilibrium states, or <strong>irreversibly</strong>, through states that are not at equilibrium. Think again of the Joule expansion (<a href="04_ThermodynamicCycles.html#fig-FigJexpC" class="quarto-xref">Fig.&nbsp;<span>4.1</span></a>): the gas rushes spontaneously into the vacuum (<span class="math inline">\(1 \rightarrow 2\)</span>), and it does so irreversibly. The gas, however, never compresses itself back (<span class="math inline">\(2 \rightarrow 1\)</span>). To return it to state 1, we must break the isolation and compress it from the outside. We could do this in many ways, fast or slow, but we choose to do it reversibly, since the reversible path is the one that lets us calculate <span class="math inline">\(\Delta S\)</span> with <a href="#eq-dentropyint" class="quarto-xref">Eq.&nbsp;<span>5.8</span></a>. The two questions are independent of each other, as summarized in <a href="#tbl-spontrev" class="quarto-xref">Table&nbsp;<span>5.1</span></a>.</p>
+<div id="tbl-spontrev" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-spontrev-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5.1: Two independent questions about a process: does it happen on its own, and does it happen reversibly?
+</figcaption>
+<div aria-describedby="tbl-spontrev-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Irreversible</th>
+<th style="text-align: left;">Reversible</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Spontaneous</strong> (happens on its own)</td>
+<td style="text-align: left;">The gas expands into the vacuum; heat flows from a hot body to a cold one.</td>
+<td style="text-align: left;">Only as an ideal limit, when the driving force is infinitesimally small.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Driven</strong> (needs the surroundings)</td>
+<td style="text-align: left;">The gas is compressed quickly by a piston; a real refrigerator pumps heat from cold to hot.</td>
+<td style="text-align: left;">The gas is compressed infinitely slowly; an ideal Carnot refrigerator.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Notice the reversible column. A reversible process always sits on the edge between the two rows, since an infinitesimal change in the conditions is enough to reverse its direction. This is why it is not correct to call a reversible process non-spontaneous: it is the boundary between spontaneous and non-spontaneous processes.</p>
+<p>Let’s now go back to the cycle in <a href="#fig-FigJexpC2" class="quarto-xref">Fig.&nbsp;<span>5.1</span></a>.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> Because one leg of the cycle is irreversible, the cycle as a whole is irreversible, so the Clausius inequality (<a href="#eq-clausiusineq" class="quarto-xref">Eq.&nbsp;<span>5.12</span></a>) gives:</p>
 <p><span id="eq-qirrcycle1"><span class="math display">\[
 \int_1^2 \frac{đQ_{\mathrm{IRR}}}{T} + \int_2^1 \frac{đQ_{\mathrm{REV}}}{T} &lt; 0.
 \tag{5.13}\]</span></span></p>
@@ -654,7 +691,13 @@ Figure&nbsp;5.1: Spontaneous and non-spontaneous transformations in a cycle.
 <p><span id="eq-secondlaweq"><span class="math display">\[
 \Delta S &gt; 0.
 \tag{5.15}\]</span></span></p>
-<p>This simple inequality answers the question we left hanging in <a href="04_ThermodynamicCycles.html" class="quarto-xref"><span>Chapter 4</span></a>. Every spontaneous process in an isolated system is irreversible and increases entropy (<span class="math inline">\(\Delta S &gt; 0\)</span>). Notice that entropy can increase even when no heat is exchanged at all: in the Joule expansion, <span class="math inline">\(Q = 0\)</span>, yet <span class="math inline">\(\Delta S &gt; 0\)</span> because we calculate <span class="math inline">\(\Delta S\)</span> along a reversible path between the same two states, where heat <em>is</em> exchanged (we will compute the exact number in <a href="06_ThirdLaw.html" class="quarto-xref"><span>Chapter 6</span></a>). Conversely, the reverse process would have <span class="math inline">\(\Delta S &lt; 0\)</span>, which is why a gas never spontaneously retreats into half of its container.</p>
+<p>This simple inequality answers the question we left hanging in <a href="04_ThermodynamicCycles.html" class="quarto-xref"><span>Chapter 4</span></a>, and it gives us a criterion for the first of our two questions. For an isolated system:</p>
+<ol type="1">
+<li><strong><span class="math inline">\(\Delta S &gt; 0\)</span>: the process is spontaneous.</strong> It happens on its own, and it is always irreversible, as the Joule expansion.</li>
+<li><strong><span class="math inline">\(\Delta S = 0\)</span>: the process is reversible.</strong> The system is at equilibrium, and an infinitesimal change is enough to push it in either direction.</li>
+<li><strong><span class="math inline">\(\Delta S &lt; 0\)</span>: the process is non-spontaneous.</strong> It never happens on its own, while its reverse does. This is why a gas never spontaneously retreats into half of its container.</li>
+</ol>
+<p>Notice that entropy can increase even when no heat is exchanged at all: in the Joule expansion, <span class="math inline">\(Q = 0\)</span>, yet <span class="math inline">\(\Delta S &gt; 0\)</span> because we calculate <span class="math inline">\(\Delta S\)</span> along a reversible path between the same two states, where heat <em>is</em> exchanged (we will compute the exact number in <a href="06_ThirdLaw.html" class="quarto-xref"><span>Chapter 6</span></a>).</p>
 <p>Because the only truly isolated system is the universe as a whole, we can state the second law of thermodynamics in one sentence:</p>
 <div id="def-secondlawdef" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 5.2</strong></span> <em>Second Law of Thermodynamics:</em> For any spontaneous process, the entropy of the universe increases.</p>
@@ -678,11 +721,11 @@ Figure&nbsp;5.1: Spontaneous and non-spontaneous transformations in a cycle.
 <p>Many different microstates correspond to the same macrostate, since we can swap molecules around without changing the pressure or the temperature that we measure. The number of microstates that correspond to a given macrostate is called its <strong>multiplicity</strong>, and is indicated with <span class="math inline">\(\Omega\)</span>.</p>
 <section id="counting-microstates" class="level3" data-number="5.4.1">
 <h3 data-number="5.4.1" class="anchored" data-anchor-id="counting-microstates"><span class="header-section-number">5.4.1</span> Counting Microstates</h3>
-<p>Let’s see how this works with a simple example. Consider a box divided into two halves, left and right, containing just four molecules, which we label <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, <span class="math inline">\(c\)</span>, and <span class="math inline">\(d\)</span>. Each molecule can be in either half, and we consider as a macrostate the number of molecules in the left half. Listing every possible way of assigning each molecule to one of the two halves gives <a href="#tbl-microstates" class="quarto-xref">Table&nbsp;<span>5.1</span></a>:</p>
+<p>Let’s see how this works with a simple example. Consider a box divided into two halves, left and right, containing just four molecules, which we label <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, <span class="math inline">\(c\)</span>, and <span class="math inline">\(d\)</span>. Each molecule can be in either half, and we consider as a macrostate the number of molecules in the left half. Listing every possible way of assigning each molecule to one of the two halves gives <a href="#tbl-microstates" class="quarto-xref">Table&nbsp;<span>5.2</span></a>:</p>
 <div id="tbl-microstates" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-microstates-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;5.1: Microstates of four molecules in a box divided into two halves.
+Table&nbsp;5.2: Microstates of four molecules in a box divided into two halves.
 </figcaption>
 <div aria-describedby="tbl-microstates-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -903,7 +946,7 @@ S = k_B \ln \Omega,
 <hr>
 <ol>
 <li id="fn1"><p>In fact, we can integrate it directly: if <span class="math inline">\(C_V\)</span> is constant, <span class="math inline">\(\frac{đQ_{\mathrm{REV}}}{T} = d\left(nC_V \ln T + nR \ln V\right)\)</span>.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn2"><p>Strictly speaking, during the reversible compression the system cannot remain isolated, since returning reversibly to state 1 requires exchanging heat and work with the surroundings. That does not affect our conclusion: we use the reversible leg purely as a calculation tool to get <span class="math inline">\(\Delta S\)</span> between states 1 and 2, and because entropy is a state function, the result does not depend on how the return actually happens. This makes the derivation a plausibility argument rather than a formal proof, though it gives the exact result.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>The system is not isolated during the return leg, but this does not affect our conclusion: we use the reversible leg purely as a calculation tool to get <span class="math inline">\(\Delta S\)</span> between states 1 and 2, and because entropy is a state function, the result does not depend on how the return actually happens. This makes the derivation a plausibility argument rather than a formal proof, though it gives the exact result.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn3"><p>Positions and velocities are continuous quantities, so to count microstates classically we divide space into tiny cells and ask which cell each molecule occupies. Quantum mechanics, which we will study in P-Chem 2, makes this counting exact because molecular energy levels are discrete.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn4"><p>A better version of the analogy is that of a hotel with many identical rooms containing the same objects. The collection of all the unmade rooms in the morning has a higher entropy than the collection of the same rooms after the housekeepers have arranged all the objects in every room in exactly the same way.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
