@@ -65,7 +65,13 @@ def tint(color, strength=0.25):
     return tuple(1 - strength * (1 - c) for c in to_rgb(color))
 
 
-SIGN_MAP = LinearSegmentedColormap.from_list("coulomb6_sign", [tint(CYAN, 1), tint(CYAN, 0.5), "#FFFFFF", tint(WINE, 0.45), tint(WINE, 1)])
+# The standard Coulomb6 gradients for maps: cold for energies, warm for probabilities, sign for plus and minus (white is zero).
+COLD_MAP = LinearSegmentedColormap.from_list("coulomb6_cold", ["#1A0B4E", "#220C73", "#281498", "#3423B6", "#4038C8", "#3A50CB", "#2564C9", "#0076C4", "#0386BF",
+    "#3B95BD", "#62A3BB", "#7FB0BA", "#99BDB9", "#B0CAB8", "#C9D7B7", "#E3E5B5", "#FFF3B4"], 512)
+WARM_MAP = LinearSegmentedColormap.from_list("coulomb6_warm", ["#22020A", "#36050B", "#4F000C", "#69000D", "#83000E", "#98160C", "#AA2A06", "#BD3B00", "#D04C00",
+    "#E15C00", "#F46E0D", "#FF8428", "#FF9B42", "#FFB15C", "#FFC877", "#FFDE95", "#FFF3B4"], 512)
+SIGN_MAP = LinearSegmentedColormap.from_list("coulomb6_sign", ["#0A4560", "#005D82", "#0075A1", "#118DBB", "#46A5D3", "#76BEE7", "#A8D7F5", "#D7EDFC", "#FFFFFF",
+    "#FAE5E3", "#F2C6C4", "#E6A7A2", "#D78882", "#C76B63", "#B54F47", "#A1302B", "#8A010E"], 512)
 
 
 def new(width, height, *grid, **kw):
