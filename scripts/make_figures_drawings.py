@@ -81,12 +81,12 @@ def arc_text(ax, c, r, mid, s, size=9.5):
         pos += w
 
 
-def thermometer(ax, x, y, h, color):
-    """Bulb at (x, y), stem of length h."""
-    ax.plot([x, x], [y, y + h], "-", color=INK, lw=4.2, solid_capstyle="round", zorder=5)
-    ax.plot([x, x], [y, y + h], "-", color="white", lw=3.0, solid_capstyle="round", zorder=5)
-    ax.plot([x, x], [y, y + 0.6 * h], "-", color=color, lw=1.6, solid_capstyle="butt", zorder=5)
-    ax.plot(x, y, "o", ms=6.5, mfc=color, mec=INK, mew=0.6, zorder=5)
+def thermometer(ax, x, y, h, color, level=0.6):
+    """Bulb at (x, y), stem of length h, mercury up to the fraction level of the stem."""
+    ax.plot([x, x], [y, y + h], "-", color=INK, lw=3.2, solid_capstyle="round", zorder=5)
+    ax.plot([x, x], [y, y + h], "-", color="white", lw=2.1, solid_capstyle="round", zorder=5)
+    ax.plot([x, x], [y, y + level * h], "-", color=color, lw=1.1, solid_capstyle="butt", zorder=5)
+    ax.plot(x, y, "o", ms=5.2, mfc=color, mec=INK, mew=0.6, zorder=5)
 
 
 def inside_flasks(rng, n, both, R, d, x, y):
@@ -118,8 +118,8 @@ def joule(ax, x, y, opened, s=1.0, label=True, temp=r"$T_i$", f=1.0):
     else:
         line(ax, [X(xv)] * 2, [Y(yc - 0.14), Y(yc + 0.42)], lw=2.2 * f, zorder=5)
     line(ax, [X(xv - 0.17), X(xv + 0.17)], [Y(yc + 0.42)] * 2, lw=1.6 * f, zorder=5)
-    thermometer(ax, X(1.05 - 0.62), Y(1.90), 0.42 * s, HOT)
-    text(ax, X(0.56), Y(2.31), temp, ha="left", size=8.5)
+    thermometer(ax, X(0.31), Y(2.12), 0.32 * s, HOT)                          # clear of the flask
+    text(ax, X(0.43), Y(2.36), temp, ha="left", size=8.5)
     if label:
         text(ax, X(1.05), Y(0.35), "ideal gas", size=8); text(ax, X(1.05 + d), Y(0.35), "ideal gas" if opened else "vacuum", size=8)
 
@@ -163,7 +163,7 @@ def small_piston(ax, x, y, up):
     """Small beaker (0.8 wide) that shows the direction of the piston."""
     ax.add_patch(Rectangle((x - 0.12, y), 0.95, 1.0, fc="white", ec="none", zorder=1))
     lo, hi = 0.28, 0.62
-    piston(ax, x, y + (lo if up else hi), 0.8, 0.12, thick=0.1, color=GHOST, ec="#AAAAAA", z=1.5)
+    piston(ax, x, y + (lo if up else hi), 0.8, 0.95 - (lo if up else hi) + 0.12, thick=0.1, color=GHOST, ec="#AAAAAA", z=1.5)  # rod runs up behind the dark piston
     piston(ax, x, y + (hi if up else lo), 0.8, 0.95 - (hi if up else lo) + 0.12, thick=0.1); beaker(ax, x, y, 0.8, 1.0, lw=0.9)
     arr(ax, (x + 0.62, y + (lo if up else hi)), (x + 0.62, y + (hi if up else lo + 0.08)), CYAN if up else WINE, 1.2, 7, z=6)
 
@@ -203,7 +203,7 @@ def carnot_machine(path, engine, width):
     k = width / 0.8
     for x, col, name, T in [(-4.95, tint(HOT, 0.35), "hot\nreservoir", "$T_h$"), (3.05, tint(COLD, 0.45), "cold\nreservoir", "$T_l$")]:
         ax.add_patch(FancyBboxPatch((x, -2.2), 1.9, 4.4, boxstyle="round,pad=0,rounding_size=0.18", fc=col, ec=INK, lw=0.7, zorder=1))
-        text(ax, x + 0.95, 1.6, name, size=8.5); text(ax, x + 1.2, -1.3, T, size=10); thermometer(ax, x + 0.62, -1.6, 0.6, HOT if x < 0 else COLD)
+        text(ax, x + 0.95, 1.6, name, size=8.5); text(ax, x + 1.2, -1.3, T, size=10); thermometer(ax, x + 0.62, -1.6, 0.6, HOT if x < 0 else COLD, level=0.85 if x < 0 else 0.35)
     n = 16; th = np.linspace(0, 2 * np.pi, 4 * n, endpoint=False) + 0.05                       # gear
     r = np.where((np.arange(4 * n) % 4) < 2, 1.36, 1.2)
     ax.add_patch(Polygon(np.column_stack([r * np.cos(th), r * np.sin(th)]), fc="#17171A", ec="none", zorder=3))
